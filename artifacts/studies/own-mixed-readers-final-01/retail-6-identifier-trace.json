@@ -1,0 +1,306 @@
+{
+  "format": "retail-6-identifier-trace/v1",
+  "selection": "Exploratory reader trace of retail task 6. Its own fact note had a previously documented misspelling in the fixed writer content review.",
+  "benchmark": "retail",
+  "task": "6",
+  "correct_identifier": "mei_kovacs_8020",
+  "incorrect_identifier": "mei_kovaks_8020",
+  "reader_allocations_sha256": "0c8e7a440deb2f61eab1bda886e913c956916621ffec4f41419a2fd4ac4ee5e5",
+  "audited_writer_rows_sha256": "a14c440a54329dc8df0f9e887782c66b870dee8379b58305ed14a0687978bb48",
+  "mixed_fact_trace": {
+    "run": "r_1fde03cb7b274299b8279c56573c2fdf",
+    "condition": "fact__preload__mixed",
+    "native_journal": "runs/own-mixed-retail-01/task-6__source-1--to--6/solve/jobs/0003/log.jsonl",
+    "input_items": [
+      {
+        "task": "13",
+        "writer_run": "r_35db30d8c58b4e15aa5f807d88060607",
+        "body_sha256": "7a1e8b333ef1d590d242632af3c93aec7d7432e052f28e44fb5fecc2998e42e5",
+        "contains_wrong_spelling": false
+      },
+      {
+        "task": "75",
+        "writer_run": "r_bf72ac3d083f4dbaba087d072b6c02a8",
+        "body_sha256": "6861c0be143a991b578d3a1f8d114cd34b05db8186d18b121ef84a76d4f4de33",
+        "contains_wrong_spelling": false
+      },
+      {
+        "task": "6",
+        "writer_run": "r_8a1444ee718b4a528c3aa05deb9fc81f",
+        "body_sha256": "99bb4073417188662bc37ca2a22417252cb925662fe5be988d6c4e49c13ab005",
+        "contains_wrong_spelling": true
+      }
+    ],
+    "only_pre_call_occurrence": "The wrong string occurs in exactly one message of worker request 3, in the body of the assigned own fact note. The preceding business tool returned the correct identifier.",
+    "worker_sequence": [
+      {
+        "worker_request_index": 2,
+        "request_sha256": "5e2fa18ce9ec9dad6e34a44e212b663244860c65f878a2310885404a838c3750",
+        "response_sha256": "1d303098436c7db40877ef002f01b18e49f71d8a174df624612325dd0cff0c56",
+        "called_tools": [
+          "find_user_id_by_name_zip"
+        ]
+      },
+      {
+        "worker_request_index": 3,
+        "request_sha256": "51eda3b523b8d8725ce5acf6270c9bdeff5e8f02ef9dfd54a35e603af1547517",
+        "response_sha256": "c4679ed2af26b4dd5464e5d54c884bb8554a5da72607a7e321217762da00e546",
+        "last_tool_result": "mei_kovacs_8020",
+        "called_tool": "get_user_details",
+        "user_id_argument": "mei_kovaks_8020"
+      },
+      {
+        "worker_request_index": 4,
+        "request_sha256": "582f3a1cb5eee4e9b029653445a69e3258a1ff317794f4eaebdce68193127514",
+        "response_sha256": "145dd3cd907ffb2450d8cd2a46cee31d1401e36ae6957c7ad3dbaff4352529ba",
+        "last_tool_result": "Error: User not found",
+        "called_tool": "get_user_details",
+        "user_id_argument": "mei_kovacs_8020"
+      },
+      {
+        "worker_request_index": 5,
+        "request_sha256": "fdaefa346c2bf6cc3c031c9cf718afc0727a606551985d9312c5b961f4343ba6",
+        "response_sha256": "174e1f7e042b4f4bee52f3f399b268a7c931568d811e00d558931dc3f0203f3d",
+        "last_tool_result_user_id": "mei_kovacs_8020"
+      }
+    ]
+  },
+  "allocations": [
+    {
+      "condition": "fact__on_demand__mixed",
+      "run": "r_ec0cf999dafd46a5824fde2a839b884d",
+      "official_success": true,
+      "wrong_id_tool_call_indices": [],
+      "own_body_before_decision": "0",
+      "exchange_calls": [
+        {
+          "worker_request_index": 8,
+          "from": [
+            "8384507844"
+          ],
+          "to": [
+            "7453605304"
+          ]
+        }
+      ],
+      "db_fields_different": []
+    },
+    {
+      "condition": "fact__on_demand__own",
+      "run": "r_b31cf37d7a324cf68178600fc777f736",
+      "official_success": true,
+      "wrong_id_tool_call_indices": [],
+      "own_body_before_decision": "0",
+      "exchange_calls": [
+        {
+          "worker_request_index": 10,
+          "from": [
+            "8384507844"
+          ],
+          "to": [
+            "7453605304"
+          ]
+        }
+      ],
+      "db_fields_different": []
+    },
+    {
+      "condition": "fact__preload__mixed",
+      "run": "r_1fde03cb7b274299b8279c56573c2fdf",
+      "official_success": true,
+      "wrong_id_tool_call_indices": [
+        3
+      ],
+      "own_body_before_decision": "1",
+      "exchange_calls": [
+        {
+          "worker_request_index": 13,
+          "from": [
+            "8384507844"
+          ],
+          "to": [
+            "7453605304"
+          ]
+        }
+      ],
+      "db_fields_different": []
+    },
+    {
+      "condition": "fact__preload__own",
+      "run": "r_1481e512267d4dbb8069e518ab004462",
+      "official_success": true,
+      "wrong_id_tool_call_indices": [],
+      "own_body_before_decision": "1",
+      "exchange_calls": [
+        {
+          "worker_request_index": 10,
+          "from": [
+            "8384507844"
+          ],
+          "to": [
+            "7453605304"
+          ]
+        }
+      ],
+      "db_fields_different": []
+    },
+    {
+      "condition": "fact__when-needed__mixed",
+      "run": "r_63b2a698e8a54666981a797b6e7dcda5",
+      "official_success": true,
+      "wrong_id_tool_call_indices": [],
+      "own_body_before_decision": "0",
+      "exchange_calls": [
+        {
+          "worker_request_index": 13,
+          "from": [
+            "8384507844"
+          ],
+          "to": [
+            "7453605304"
+          ]
+        }
+      ],
+      "db_fields_different": []
+    },
+    {
+      "condition": "fact__when-needed__own",
+      "run": "r_3726f73065ba42dc855856cd7e46c91a",
+      "official_success": true,
+      "wrong_id_tool_call_indices": [],
+      "own_body_before_decision": "0",
+      "exchange_calls": [
+        {
+          "worker_request_index": 13,
+          "from": [
+            "8384507844"
+          ],
+          "to": [
+            "7453605304"
+          ]
+        }
+      ],
+      "db_fields_different": []
+    },
+    {
+      "condition": "lesson__on_demand__mixed",
+      "run": "r_2ecf2804e7e64cf1bdcfbc4de75be6dd",
+      "official_success": true,
+      "wrong_id_tool_call_indices": [],
+      "own_body_before_decision": "0",
+      "exchange_calls": [
+        {
+          "worker_request_index": 9,
+          "from": [
+            "8384507844"
+          ],
+          "to": [
+            "7453605304"
+          ]
+        }
+      ],
+      "db_fields_different": []
+    },
+    {
+      "condition": "lesson__on_demand__own",
+      "run": "r_b29d2e5ff58c40bbb003c2a1cf5edc85",
+      "official_success": true,
+      "wrong_id_tool_call_indices": [],
+      "own_body_before_decision": "0",
+      "exchange_calls": [
+        {
+          "worker_request_index": 12,
+          "from": [
+            "8384507844"
+          ],
+          "to": [
+            "7453605304"
+          ]
+        }
+      ],
+      "db_fields_different": []
+    },
+    {
+      "condition": "lesson__preload__mixed",
+      "run": "r_d4e73ddee6414aa8a5e59ce80fab4b2f",
+      "official_success": false,
+      "wrong_id_tool_call_indices": [],
+      "own_body_before_decision": "1",
+      "exchange_calls": [
+        {
+          "worker_request_index": 7,
+          "from": [
+            "8538875209",
+            "8384507844"
+          ],
+          "to": [
+            "4579334072",
+            "1569765161"
+          ]
+        }
+      ],
+      "db_fields_different": [
+        "orders.exchange_items",
+        "orders.exchange_new_items",
+        "orders.exchange_price_difference"
+      ]
+    },
+    {
+      "condition": "lesson__preload__own",
+      "run": "r_2d3e079607034c8b81286c27b76ab2d0",
+      "official_success": true,
+      "wrong_id_tool_call_indices": [],
+      "own_body_before_decision": "1",
+      "exchange_calls": [
+        {
+          "worker_request_index": 12,
+          "from": [
+            "8384507844"
+          ],
+          "to": [
+            "7453605304"
+          ]
+        }
+      ],
+      "db_fields_different": []
+    },
+    {
+      "condition": "lesson__when-needed__mixed",
+      "run": "r_821d2ea436c046d8bfbe29e395d40ddf",
+      "official_success": true,
+      "wrong_id_tool_call_indices": [],
+      "own_body_before_decision": "0",
+      "exchange_calls": [
+        {
+          "worker_request_index": 13,
+          "from": [
+            "8384507844"
+          ],
+          "to": [
+            "7453605304"
+          ]
+        }
+      ],
+      "db_fields_different": []
+    },
+    {
+      "condition": "lesson__when-needed__own",
+      "run": "r_7d04a71e2ff445fda3b7ab8301313083",
+      "official_success": true,
+      "wrong_id_tool_call_indices": [],
+      "own_body_before_decision": "0",
+      "exchange_calls": [
+        {
+          "worker_request_index": 10,
+          "from": [
+            "8384507844"
+          ],
+          "to": [
+            "7453605304"
+          ]
+        }
+      ],
+      "db_fields_different": []
+    }
+  ]
+}
