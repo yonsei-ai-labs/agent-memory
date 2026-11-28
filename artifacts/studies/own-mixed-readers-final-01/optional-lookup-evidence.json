@@ -1,0 +1,1175 @@
+{
+  "format": "own-mixed-optional-lookup-evidence/v1",
+  "scope": "Effective primary allocations. Each model tool request is matched to the schema, service policy and actual tool return when available.",
+  "observed_list_sessions": {
+    "bank": 0,
+    "retail": 2,
+    "airline": 0,
+    "bfcl": 21
+  },
+  "benchmarks": {
+    "retail": {
+      "native_rows_sha256": "122eaed00c6b3807e6e382e7479dd11be997eeeb67160b148745f4197bf0d841",
+      "optional_assigned": 912,
+      "list_attempts": 2,
+      "rejected_lists": 2,
+      "runs": [
+        {
+          "task": "51",
+          "condition": "lesson__when-needed__mixed",
+          "run": "r_7e356596bc664a16b48011810a8d7583",
+          "official_success": true,
+          "journal": "runs/own-mixed-retail-01/task-51__source-1--to--51/solve/jobs/0003/log.jsonl",
+          "page_size": 4,
+          "returned_titles": 0,
+          "returned_bodies": 0,
+          "request_sha256": "fde7059319d38fff068284c595e232adfe9b4f1cf4b6e6a93db2da3409d8dbd3",
+          "response_sha256": "e2a68866edd686aca2653fff64824acaaaed211280b823773153cd9d2cab2eca",
+          "call_id": "call_6afa5f498d814b278805bf8207b0118b",
+          "requested_limit": 5,
+          "list_limit_schema": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "error": "INVALID_ARGUMENT",
+          "result_sha256": "46ae2d49b60033436779836f10bb58f0fdfe8b5eb4360ccab9ec3bf83e858264"
+        },
+        {
+          "task": "94",
+          "condition": "lesson__on_demand__mixed",
+          "run": "r_421a27bd9c3e44cdb2e58eceaeb27d2e",
+          "official_success": true,
+          "journal": "runs/own-mixed-retail-01/task-94__source-1--to--94/solve/jobs/0010/log.jsonl",
+          "page_size": 4,
+          "returned_titles": 0,
+          "returned_bodies": 0,
+          "request_sha256": "60cad6cbbe36726ebba75d277f1899c6234237074fd1e9158b9f679f638bf1b4",
+          "response_sha256": "199a5f5a33d093378ace1e1d07186c1dd7750cf5ac7f251b34ee87a6b3ac4f6f",
+          "call_id": "call_24a36e1f1aae4ad2ba2482b39901208b",
+          "requested_limit": 5,
+          "list_limit_schema": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "error": "INVALID_ARGUMENT",
+          "result_sha256": "d10fb5ff05c668d14ed14e08994916dca446d487588dfacc62df8716f35579bf"
+        }
+      ]
+    },
+    "bfcl": {
+      "format": "bfcl-optional-lookup-receipts/v1",
+      "native_rows_sha256": "dd3d2366b0ea8f2e9bb6d1da507753b25b18ecab2a01044431c7262f795b2399",
+      "optional_assigned": 2048,
+      "sessions_requesting_list": 21,
+      "list_attempts": 24,
+      "rejected_lists": 21,
+      "rejected_limit_counts": {
+        "5": 3,
+        "10": 12,
+        "20": 6
+      },
+      "successful_lists": 3,
+      "returned_bodies": 3,
+      "sessions_with_titles_in_worker_input": 3,
+      "sessions_with_body_in_worker_input": 0,
+      "runs": [
+        {
+          "task": "irrelevance_133",
+          "condition": "lesson__on_demand__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_116/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_f933aa5bdcf9436b9dae4d81a560437e": {
+              "request_sha256": "378d4b9738e1c2a4c1802eac85dc98edfc120660d6dad1a327a7a242f790b347",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_ab2816008fff49b7a50964675b57f89a": {
+              "request_sha256": "8d63e3dc4b16d4b41c0dd0d97b04c7b12ada0c52367a3bcd23aa1ce627eb1716",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_c1cfd1e4ccf540b8a60bda76aa28d2d5",
+              "tool": "memory_list",
+              "request_id": "request_f933aa5bdcf9436b9dae4d81a560437e",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "566b8dca100b98da0846e14e9a07232651383ce4bec6bd30e7b85a18d19a5398",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "2bfe2ea7e63f56557f21656c94a73cc4197cbf6ce2f1fe5e05e570850f8f2c1c"
+            }
+          ],
+          "run": "r_465473bad7e571dbc0e6dc8c63450ea5"
+        },
+        {
+          "task": "irrelevance_167",
+          "condition": "fact__on_demand__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_150/log.jsonl",
+          "page_size": 3,
+          "official_success": null,
+          "missing_reason": "private_read_limit",
+          "titles_in_input": 3,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_53637e1e10664450be3aeeeb6c35cbe2": {
+              "request_sha256": "29cdb4a19549b8def105c2a3b264473132e6a1ada787ff8da77ae1a0b89cfad9",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_55a22200dfd44bd987acbe53fba67942": {
+              "request_sha256": "440f2602697d261bf674fb010d500b0e3bf610c6729fb6d11564defd1a386574",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_25ecd1bd28d24de1baabf4f3971de736": {
+              "request_sha256": "61ddcddb8ce47e2ed19f29bf087789f0e219217159c22b4219097921f3abd41b",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_a9cf2dde5a4b43aeb70c88695f2fe92f",
+              "tool": "memory_list",
+              "request_id": "request_53637e1e10664450be3aeeeb6c35cbe2",
+              "limit": 20,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "a2dd14d54fba466702e54dc903c98b415afdab6b1fb90284391be48a4f3c2ebb",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "865aafa1bf06582456182b8e4af14e877fc9a60c820c64b30440e08f0855c21f"
+            },
+            {
+              "call_id": "call_d30fd59215eb4f1aa384ed4fdad2c2a3",
+              "tool": "memory_list",
+              "request_id": "request_55a22200dfd44bd987acbe53fba67942",
+              "limit": null,
+              "argument_names": [],
+              "response_sha256": "47e47303d41dc1cfd2665c65bb925cd524d5dd50ad9bb376843f7a500c9a0dc6",
+              "status": "ok",
+              "error_code": null,
+              "returned_items": 3,
+              "result_sha256": "78fe85438ce905c067a1b0dc4acc14969431db979c89b6fbe19e08a0c5c07c91"
+            },
+            {
+              "call_id": "call_a18ac8e0facc4f29a48d7651c3390d86",
+              "tool": "memory_get",
+              "request_id": "request_25ecd1bd28d24de1baabf4f3971de736",
+              "limit": null,
+              "argument_names": [
+                "id"
+              ],
+              "response_sha256": "f41c8e621bfcd072b69712d444a3f6888f00054fd5e7fa897cee3cf4e6e62917",
+              "status": "ok",
+              "error_code": null,
+              "returned_items": 1,
+              "result_sha256": "7e0ca98c87020554c4160e1d2aafad8d5d52d3115d14f15fa33c25ea47b892bb"
+            }
+          ],
+          "run": "r_136d0238ebb629cf07ce7de31e08cf40"
+        },
+        {
+          "task": "irrelevance_167",
+          "condition": "lesson__on_demand__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_150/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_83c2511359d44937956211051ce0c9ad": {
+              "request_sha256": "29cdb4a19549b8def105c2a3b264473132e6a1ada787ff8da77ae1a0b89cfad9",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_c28e44d7e0fd4c8e97c9cda361176c4f": {
+              "request_sha256": "6ed33fe472ff4c2862bca37d10de3dccfab0bc91cb9a003f797e46f9b80c3dee",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_ac1c965263ed4c58b6572794ac4abd26",
+              "tool": "memory_list",
+              "request_id": "request_83c2511359d44937956211051ce0c9ad",
+              "limit": 20,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "a8893a3c6219a3f2595653f75c778a09e92ef5a491f8f90aa458a20668bc1707",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "cf8d6f9c5393392d9085a4f7c9f7a2edccabbf45b1802c0e72bfc1623cfec597"
+            }
+          ],
+          "run": "r_fc50f834d619665bdb8086adce72d01c"
+        },
+        {
+          "task": "irrelevance_167",
+          "condition": "lesson__on_demand__own",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_150/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_fabe7bb348924f06bf619f83f568a3f7": {
+              "request_sha256": "29cdb4a19549b8def105c2a3b264473132e6a1ada787ff8da77ae1a0b89cfad9",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_65b04a829f0948fc8b63d3d19135d186": {
+              "request_sha256": "d535c7c5829e8b76ea135c65fffa5f48b5d0a982e0e9361359e9136deea1297e",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_00f75160df60497eb38284423c000bbf",
+              "tool": "memory_list",
+              "request_id": "request_fabe7bb348924f06bf619f83f568a3f7",
+              "limit": 20,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "440c27ef0d2db59ccf017a3e66c1f33b008d15c05f1fdaa7d660e7410a1fbf61",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "229fd181dfc0f9a7da0081371db3d0ce1594f977dd16f35269cee485ea0b6698"
+            }
+          ],
+          "run": "r_2bbf16b76806b1a49fe4e4133b621db7"
+        },
+        {
+          "task": "irrelevance_167",
+          "condition": "lesson__when-needed__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_150/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_361e1315be4b43a1a5866751fd599083": {
+              "request_sha256": "47b8cebd33860bdbb46182d034efce380712949bfe85b97b54c9a2a4937f4a70",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_40bfb64e6ac947fdb4955cc876f95031": {
+              "request_sha256": "dded0b8e32b80cce33e4f6c82fe22129d08942c1cfbea31e50108454877161e8",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_55ed16ee14424be5bccb97b74bfd8e1c",
+              "tool": "memory_list",
+              "request_id": "request_361e1315be4b43a1a5866751fd599083",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "5d15e9a2137322c4d537ad0ef9fb8eb30219717d495abc7691df23b4332012cc",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "6a3d4f9a892d70e99d2c2e6867868eea5189e2532edee6b100b7fbc3c6ede40f"
+            }
+          ],
+          "run": "r_af8e46834b8660d5546b4a3d3fd604fa"
+        },
+        {
+          "task": "irrelevance_167",
+          "condition": "lesson__when-needed__own",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_150/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_0f6f05ccf0604e3f802ead8a82d7f771": {
+              "request_sha256": "47b8cebd33860bdbb46182d034efce380712949bfe85b97b54c9a2a4937f4a70",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_1aee5d435da24ea583d1e8c40c52474e": {
+              "request_sha256": "08a43f04e883aa5f0b87e1b1ce86fc02744fea7a7804489d232e84c292cacd64",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_145053fdaf6140359b185d466624d7cb",
+              "tool": "memory_list",
+              "request_id": "request_0f6f05ccf0604e3f802ead8a82d7f771",
+              "limit": 20,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "f66a03d1bfe28a35d2347c5b99591d31f05ed321863e85e5abe9f599bfbe735e",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "f97e4c141883f1bf13da989bead7b3e63dfe65b9541a955c6cbf314e6df6e25c"
+            }
+          ],
+          "run": "r_12409727753bb53770392ea7bba21a7f"
+        },
+        {
+          "task": "irrelevance_168",
+          "condition": "fact__on_demand__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_168/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_30e277adf0cf49279b2118d19c99d1f0": {
+              "request_sha256": "5daeea274c762932e948fcef403e7abbe23451792d8b414e5a6f3c41f48711ae",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_cbb46a367e0848d58722d98285084f2d": {
+              "request_sha256": "2875a9ce438a35fc3999f711ddbfb87f82a10b55ab768ac7d16ae1f8a622a8a2",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_738ac2d88fff4cdb87f57496e43345d2",
+              "tool": "memory_list",
+              "request_id": "request_30e277adf0cf49279b2118d19c99d1f0",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "24df9c99985823de80728b88037efde7f2dd8e68a9cb7c04d5a55575fcec0720",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "65a7a60267f1d465f8d3ba8d8e4cedf5addc01ea11379d825735c1d09ea3514d"
+            }
+          ],
+          "run": "r_b6deabb98f97e2ab7bc9ddab8c842537"
+        },
+        {
+          "task": "irrelevance_190",
+          "condition": "fact__on_demand__own",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_190/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_43b0cabcdbcd4c52b54a0bb9e77f8665": {
+              "request_sha256": "58f79e51ba0f2ab1cd3a9ebaacc35b3155e9f98048c9ba7f86ecab6337ed9185",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_5bcc15f0ef6d4762a233fd0162ec76d6": {
+              "request_sha256": "66196db9eee4e34fa973e28406c50d57a60fe5e9b6b5c85ce225908827257a1f",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_dd8193ce6fe04674b922759cc95aa396",
+              "tool": "memory_list",
+              "request_id": "request_43b0cabcdbcd4c52b54a0bb9e77f8665",
+              "limit": 5,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "2835201dd5b427010aeaacd495c4449291a9501cb62d770a9854eecbe3ff4870",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "64bd41e8cdac6ba082bb5fe5aa5c0563c6daeb59da296ab4f34df36efd8c8b40"
+            }
+          ],
+          "run": "r_f1ac25928e031324a5994f37316fe6d8"
+        },
+        {
+          "task": "irrelevance_190",
+          "condition": "lesson__on_demand__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_190/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_a39fcf420e704c4ea9c5f43b861a2a36": {
+              "request_sha256": "58f79e51ba0f2ab1cd3a9ebaacc35b3155e9f98048c9ba7f86ecab6337ed9185",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_dfda055aff634c36943f02caca0517d9": {
+              "request_sha256": "d516243f3e7bb35a9ae0c210dc90d4b1e76c1f5b2f76bca29b4247bf4870da5b",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_f5add15e33be48e5b5145254d57cf4eb",
+              "tool": "memory_list",
+              "request_id": "request_a39fcf420e704c4ea9c5f43b861a2a36",
+              "limit": 5,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "5301ac3ebc0db13d5950e66a2de660fcbdcaee51a39171f1b95e1b4570cee142",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "52d297035fc8212812b4fb5187c4156465eab8850584fadc267543245b8aed93"
+            }
+          ],
+          "run": "r_dbb959ea661f55c59a27c05588bcd6a1"
+        },
+        {
+          "task": "irrelevance_190",
+          "condition": "lesson__on_demand__own",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_190/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_1f792658b0604a74b22c12f37e1496bb": {
+              "request_sha256": "58f79e51ba0f2ab1cd3a9ebaacc35b3155e9f98048c9ba7f86ecab6337ed9185",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_a6236783e0d64d46b173ac2b068f3b1e": {
+              "request_sha256": "1a1fbe652415032c0791035faa5c9a16ef9aedf07040aa03deb14b89a487a15a",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_ec2919aedcb54267bb0fb13ee0984701",
+              "tool": "memory_list",
+              "request_id": "request_1f792658b0604a74b22c12f37e1496bb",
+              "limit": 5,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "86f622a84b400f3b8367ed8294c7089bd335c1c75cb5fa017f4dfde0ac56df95",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "2471271b678fd61a50bb0d0f9a85db55b52ac3095552d867ef28c88b369df466"
+            }
+          ],
+          "run": "r_93eded81c5ea5a92a30ab1c847980fec"
+        },
+        {
+          "task": "irrelevance_231",
+          "condition": "fact__when-needed__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_231/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_d7e9f4caca7f4b9f882e0079205872d5": {
+              "request_sha256": "d6f7a906107dc8d3de487140e7b7b2eec4eed97814715432ee12cd7216e83bab",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_e2ecd953cceb44fb836773fbf67aae3b": {
+              "request_sha256": "a27ccba10c3c17940b70b850af99851ce1a9c4cd913d19bb724ed7b0ec8ba464",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_515a129586864fa79938a4695249c9b4",
+              "tool": "memory_list",
+              "request_id": "request_d7e9f4caca7f4b9f882e0079205872d5",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "471adb4bb713a6ba2cac38350fbf5266879cfa3370d3cfee9806be7e1398d5be",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "f9a841607e75a824df8cd6ec0015dcc51b08cbf2fef4758180b4deac72133d4c"
+            }
+          ],
+          "run": "r_362e59ec58e33b1486a9e12283927282"
+        },
+        {
+          "task": "irrelevance_31",
+          "condition": "fact__on_demand__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_200/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_7f42e32ed53144fcba739997f4f5c27f": {
+              "request_sha256": "eb32749b62f37dbaaf22c0605ede9dda96af5728f1d11bd5a7c195253fd72742",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_203627ea8a844bc89394343188464405": {
+              "request_sha256": "163fbafb2870d7092a2e4db3d77348b4ebf29812bde6d4235bf3b74d884022ee",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_494cf04f548d458eabadab2289b1ef20",
+              "tool": "memory_list",
+              "request_id": "request_7f42e32ed53144fcba739997f4f5c27f",
+              "limit": 20,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "e26b6b90e432b8cef55b89bbf6b46262e9e18ede30ae617181336e50aa8a99d8",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "110cfde030ff6fa00da7e347ec20ea44e6d099ec9d096eeb8170b88e8ad1b3b8"
+            }
+          ],
+          "run": "r_f209fa9cea7155adc68d324226d07893"
+        },
+        {
+          "task": "irrelevance_31",
+          "condition": "fact__on_demand__own",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_200/log.jsonl",
+          "page_size": 3,
+          "official_success": null,
+          "missing_reason": "private_read_limit",
+          "titles_in_input": 1,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_e47c3f0882524762a8e515b128b14137": {
+              "request_sha256": "eb32749b62f37dbaaf22c0605ede9dda96af5728f1d11bd5a7c195253fd72742",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_70147e570b8e4e948557bf1effcdc07f": {
+              "request_sha256": "185d516a0ebc036a2671c58477276c8da4ae60db214f9fba29bda22f3b026d0f",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_b781a488dc744e4eaf35cfd5d1921955": {
+              "request_sha256": "dae6bf58f4afdde878e158ab8fcc48d4323aeaca97c09ea78dc6aaf827529f00",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_e9f48583b46e4ba48bc92f68048f7f9d",
+              "tool": "memory_list",
+              "request_id": "request_e47c3f0882524762a8e515b128b14137",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "e181c8a2ede7794e70328698e9be259cc4c7f6120205f81f8e75f770d1b3b7e2",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "9b7942e7f93c9b737637a4b86802a6d2c201a7bc78584c09da488e8acc82c020"
+            },
+            {
+              "call_id": "call_8e2e9211e2074f728c2a985788165ddf",
+              "tool": "memory_list",
+              "request_id": "request_70147e570b8e4e948557bf1effcdc07f",
+              "limit": null,
+              "argument_names": [],
+              "response_sha256": "1fe0286a9e2ecb1ea7c96a3ce0cec2419b42f8cbb3d590690b8608489397a76a",
+              "status": "ok",
+              "error_code": null,
+              "returned_items": 1,
+              "result_sha256": "92e8bcf7bd8449b54d0848e23da39fc24aa4fd0f837f78e7d64ef5434b6f5e1e"
+            },
+            {
+              "call_id": "call_d4d10604b32a46c985a8a59093c25eed",
+              "tool": "memory_get",
+              "request_id": "request_b781a488dc744e4eaf35cfd5d1921955",
+              "limit": null,
+              "argument_names": [
+                "id"
+              ],
+              "response_sha256": "547d63ea41e7ad23dd2d88fae14c9a066977a44941bfdf826701d3b30ec3cd78",
+              "status": "ok",
+              "error_code": null,
+              "returned_items": 1,
+              "result_sha256": "5d1c18be5cda9820c58aeac1138ef852297fff17fde87591d17819192dd7d0dd"
+            }
+          ],
+          "run": "r_a0607e1891fc2f8647d0a436755e6504"
+        },
+        {
+          "task": "irrelevance_31",
+          "condition": "lesson__on_demand__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_200/log.jsonl",
+          "page_size": 3,
+          "official_success": null,
+          "missing_reason": "private_read_limit",
+          "titles_in_input": 3,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_133880d9c0b543b2826749a931f9f3db": {
+              "request_sha256": "eb32749b62f37dbaaf22c0605ede9dda96af5728f1d11bd5a7c195253fd72742",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_cace359b854c4438bfa936501d29a791": {
+              "request_sha256": "d4d7ee030ae783d6d6ca06ddbee6cbc635a31dac06ddccb95da4baa213eee584",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_74ed750a80054c2981808801a6bd3b79": {
+              "request_sha256": "87477ff1a539cd442c7ac98d7c884b52601798501d8e706627fd7819187f9d85",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_7522f46450124e1790c979f321b41805",
+              "tool": "memory_list",
+              "request_id": "request_133880d9c0b543b2826749a931f9f3db",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "d9ce41d94a7440074e3f65010bdcc2d39d0a5dc6582029f4852cfdcf88640542",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "a70e8a7ecdf7a14f376894954ee5c3528dcaa0292e201a7d91f44bcbdf27cfa4"
+            },
+            {
+              "call_id": "call_c8c4f2cbffb74f09984b10fe2ca37feb",
+              "tool": "memory_list",
+              "request_id": "request_cace359b854c4438bfa936501d29a791",
+              "limit": null,
+              "argument_names": [],
+              "response_sha256": "4c40a2cdb8a0ef46fd0b7eb20b5ed09316075f059bec6996d19cbbbbc83f7b27",
+              "status": "ok",
+              "error_code": null,
+              "returned_items": 3,
+              "result_sha256": "b6592426057c75a8c8e8dba3a7b933a039178614f07ccff6246b12e71484b865"
+            },
+            {
+              "call_id": "call_b164b0069f7d4f7bb08273e28993e393",
+              "tool": "memory_get",
+              "request_id": "request_74ed750a80054c2981808801a6bd3b79",
+              "limit": null,
+              "argument_names": [
+                "id"
+              ],
+              "response_sha256": "76bfe7071bc94ac21f1bd59ccbcbaf776546aa98fe2f3482928b8f4aa776ae8d",
+              "status": "ok",
+              "error_code": null,
+              "returned_items": 1,
+              "result_sha256": "c10357683bb25ea1cb7cac3bb1b820a389fd206c733dff2e4a653266eaea04e7"
+            }
+          ],
+          "run": "r_6ab3bb040977b8c121df6bc7542cae53"
+        },
+        {
+          "task": "irrelevance_31",
+          "condition": "lesson__when-needed__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_200/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_1e88f5c09f6a41d98c5356bb2d1d2c44": {
+              "request_sha256": "545ad45b4b41a751ca66078264b2d46918701237db9aa2fe05fa88bd738f1e48",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_acce52eb2a0a46b99f1a19bea252f930": {
+              "request_sha256": "a80322a7e6f1bd0f84e0a18111fb65627294ab8bf329d4596460fa4333752206",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_cffd8bc03dfc463fb918e396cc959442",
+              "tool": "memory_list",
+              "request_id": "request_1e88f5c09f6a41d98c5356bb2d1d2c44",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "e02c65c8d774c8cb47752fadc07b8e7f1d31eece5381e13a0bcf937842765d9a",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "b0fa37e091a4b06cd665b4b47d40c5127fade0c3bf280f00b0e18cab6fc2546c"
+            }
+          ],
+          "run": "r_132cd61bc81dd9ae0e862034f6aaa561"
+        },
+        {
+          "task": "irrelevance_48",
+          "condition": "lesson__on_demand__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_140/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_63577ef06f784bbb96c061bab7884037": {
+              "request_sha256": "1d458b2f240f184a49d167f208f4b56fcb58cb6c6d7634d359ecd5201688fcea",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_69a39725f43e4d28aa8a1fefd8bf693f": {
+              "request_sha256": "258897de66b7b2b025cd816e1ef59c2a6ee016da90b8812abc5fc1816be533b1",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_f9e684811db74175b35bf3bd23245000",
+              "tool": "memory_list",
+              "request_id": "request_63577ef06f784bbb96c061bab7884037",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "e4e9035b6c85a5ead9a1234e4587b3e075df6b98999889fc01e2df0eed4ccc3f",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "7ca04ee4f678b93389c9a2b3ce03f4879dce8e38200d8754315abe02d53204ee"
+            }
+          ],
+          "run": "r_0f75dc21ac4183b23266ff68ad24590c"
+        },
+        {
+          "task": "irrelevance_56",
+          "condition": "lesson__on_demand__own",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_21/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_c05d0db21ef348168dd81ff31ea97d05": {
+              "request_sha256": "06ac0445d26504bb42f420b62f37be190787b87433e936de143b1f7cc694babf",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_d2d61621fd4441f790f2c84a96635cca": {
+              "request_sha256": "313bebdb948f303329295827cda79cb8c8959eb4a2b1c749aec0168552b98986",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_8bf2512804ee470ba69e01d2cc567d7b",
+              "tool": "memory_list",
+              "request_id": "request_c05d0db21ef348168dd81ff31ea97d05",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "63d326d531b55f50376a061ba660d253e91abf254de6a3169949a0e6c482e2ab",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "f70a8d0be2d39803cfd99ff8dc607b4e37aae412316e5f9d572a760e8e6fab01"
+            }
+          ],
+          "run": "r_2be62da752fc0a5aefad9cbc7bf8a85c"
+        },
+        {
+          "task": "irrelevance_69",
+          "condition": "lesson__on_demand__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_105/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_f1b3bf3451b04cf2ac6805ad5347e781": {
+              "request_sha256": "0cc241a61a3e7d34473d284b3328765dd202107f4af03e64cabffcdd9e2f3aaa",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_7b477cf2e8694298b14a81d41805ca00": {
+              "request_sha256": "a86349940a872556274dad68c27db5aaa6033ab8a7edc016fe7c0b6230c4e02a",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_5e14f37e3754471da8cee9ec9ba4ce04",
+              "tool": "memory_list",
+              "request_id": "request_f1b3bf3451b04cf2ac6805ad5347e781",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "79615d29ce6595b26d172d46baefb00947f268f646293020d23bba94f56025f2",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "5e61f37632cd1fd8802242e67ceaa39520cd8035ea609f6680bca095828e33a1"
+            }
+          ],
+          "run": "r_3829012d3cf249e362534464c3812e1e"
+        },
+        {
+          "task": "irrelevance_84",
+          "condition": "lesson__on_demand__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_0/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_19928571cc6d45d8ad7a21e8b796cec8": {
+              "request_sha256": "9ff864c850ab7c67446ad54b2f5c98c1e37cea44b9cb6316fd41e90fcacfb81c",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_91c36a93f0d34d77ac0da103a3f6fa94": {
+              "request_sha256": "2b42d79a0e238a3f6cfe74959b9646da555262e2d537f87aac46a11080150a79",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_0a153e7e33744020b534d231242be351",
+              "tool": "memory_list",
+              "request_id": "request_19928571cc6d45d8ad7a21e8b796cec8",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "36101168ee1615297351224f7f78a44819430e3cd6980a7622c3d1aeb88859e2",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "afdd72acf33942f8af1c35f5c302328146c4ff648c9d2b48e3ce7a90cab7fbaf"
+            }
+          ],
+          "run": "r_c887676f259d51920373a7c14e76d0a6"
+        },
+        {
+          "task": "irrelevance_84",
+          "condition": "lesson__on_demand__own",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_0/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_c6b412250d004fdea875c1ac46a122a2": {
+              "request_sha256": "9ff864c850ab7c67446ad54b2f5c98c1e37cea44b9cb6316fd41e90fcacfb81c",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_d360795d21db4ff582fdbb706fdb3fdb": {
+              "request_sha256": "2e6b7580cc85849f764ca6faef32cd833e455cf91354b694daa0748f07441824",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_04b89adf43f1478791f2954a6cd9ae82",
+              "tool": "memory_list",
+              "request_id": "request_c6b412250d004fdea875c1ac46a122a2",
+              "limit": 10,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "899e6338ac6fe06ff4f08ccea32f3c5669c1a029efd96787194e3f47024db2ec",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "1b6c262598bc36d32c9dd7373bdfdac0f9c89a2fcb0aa438b40e58a1a932bf6b"
+            }
+          ],
+          "run": "r_31498ec003a7431f6927db192c425646"
+        },
+        {
+          "task": "irrelevance_99",
+          "condition": "lesson__on_demand__mixed",
+          "journal": "runs/own-mixed-bfcl-01/cohort/irrelevance_226/log.jsonl",
+          "page_size": 3,
+          "official_success": true,
+          "missing_reason": null,
+          "titles_in_input": 0,
+          "bodies_in_input": 0,
+          "requests": {
+            "request_5e5aff17298b4f108afa0b82eecfebed": {
+              "request_sha256": "94fd0c17a6ae8052a36da0e854388e55269c0d2bd97fb13d2600c3707c469ef5",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "request_3b7c062fe4d24a20adfa46ce6d85780a": {
+              "request_sha256": "d5f0cb5334497c04ac8b9b7ba3d531897bc886b2d4ba17b5cfdc1d4f12a3e76a",
+              "list_limit_schema": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "calls": [
+            {
+              "call_id": "call_47d3e4143ee245949c80e365d539ea8e",
+              "tool": "memory_list",
+              "request_id": "request_5e5aff17298b4f108afa0b82eecfebed",
+              "limit": 20,
+              "argument_names": [
+                "limit"
+              ],
+              "response_sha256": "d7dd5c7fac523f483e6ea6088320053be7574ed0ef9ead56faf6746e2750a193",
+              "status": "error",
+              "error_code": "INVALID_ARGUMENT",
+              "returned_items": 0,
+              "result_sha256": "c20f9e71c2b9ddeb13ea7b5c2b9fd944416ea4ff7a8111786e1ace158db54ac5"
+            }
+          ],
+          "run": "r_20238c3b126638cf19c010623d4ae41a"
+        }
+      ]
+    }
+  }
+}

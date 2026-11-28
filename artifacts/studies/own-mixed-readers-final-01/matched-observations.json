@@ -1,0 +1,154 @@
+{
+  "format": "own-mixed-paired-observations/v1",
+  "reader_allocations_sha256": "0c8e7a440deb2f61eab1bda886e913c956916621ffec4f41419a2fd4ac4ee5e5",
+  "definition": {
+    "by_source_outcome": "Both official grades measured for own lesson, preload and on_demand. The denominator is the matched task within a first-pass-outcome stratum.",
+    "identical_unexposed_optional_families": "Four conditions for one task and one optional delivery mode, all graded, same first worker request hash, worker choices complete, zero memory tool calls, zero title and body exposure. Count groups with at least one success and at least one failure. A task can contribute separately to each delivery mode."
+  },
+  "benchmarks": {
+    "bank": {
+      "by_source_outcome": {
+        "True": {
+          "tasks": 5,
+          "start_success": 3,
+          "lookup_success": 3
+        },
+        "False": {
+          "tasks": 87,
+          "start_success": 8,
+          "lookup_success": 11
+        }
+      },
+      "identical_unexposed_optional_families": {
+        "on_demand": {
+          "registered": 97,
+          "eligible_groups": 89,
+          "successes_2_of_four": 5,
+          "groups_with_mixed_outcomes": 14,
+          "successes_1_of_four": 6,
+          "successes_0_of_four": 68,
+          "successes_4_of_four": 7,
+          "successes_3_of_four": 3
+        },
+        "when-needed": {
+          "registered": 97,
+          "eligible_groups": 93,
+          "successes_1_of_four": 6,
+          "groups_with_mixed_outcomes": 12,
+          "successes_0_of_four": 73,
+          "successes_2_of_four": 5,
+          "successes_4_of_four": 8,
+          "successes_3_of_four": 1
+        }
+      }
+    },
+    "retail": {
+      "by_source_outcome": {
+        "True": {
+          "tasks": 88,
+          "start_success": 76,
+          "lookup_success": 77
+        },
+        "False": {
+          "tasks": 26,
+          "start_success": 10,
+          "lookup_success": 10
+        }
+      },
+      "identical_unexposed_optional_families": {
+        "on_demand": {
+          "registered": 114,
+          "eligible_groups": 113,
+          "successes_4_of_four": 60,
+          "groups_with_mixed_outcomes": 45,
+          "successes_3_of_four": 20,
+          "successes_1_of_four": 11,
+          "successes_0_of_four": 8,
+          "successes_2_of_four": 14
+        },
+        "when-needed": {
+          "registered": 114,
+          "eligible_groups": 112,
+          "successes_4_of_four": 66,
+          "groups_with_mixed_outcomes": 40,
+          "successes_2_of_four": 13,
+          "successes_0_of_four": 6,
+          "successes_3_of_four": 19,
+          "successes_1_of_four": 8
+        }
+      }
+    },
+    "airline": {
+      "by_source_outcome": {
+        "True": {
+          "tasks": 30,
+          "start_success": 27,
+          "lookup_success": 27
+        },
+        "False": {
+          "tasks": 19,
+          "start_success": 7,
+          "lookup_success": 7
+        }
+      },
+      "identical_unexposed_optional_families": {
+        "on_demand": {
+          "registered": 50,
+          "eligible_groups": 48,
+          "successes_4_of_four": 22,
+          "groups_with_mixed_outcomes": 18,
+          "successes_2_of_four": 6,
+          "successes_3_of_four": 8,
+          "successes_1_of_four": 4,
+          "successes_0_of_four": 8
+        },
+        "when-needed": {
+          "registered": 50,
+          "eligible_groups": 49,
+          "successes_4_of_four": 25,
+          "groups_with_mixed_outcomes": 17,
+          "successes_2_of_four": 6,
+          "successes_3_of_four": 7,
+          "successes_0_of_four": 7,
+          "successes_1_of_four": 4
+        }
+      }
+    },
+    "bfcl": {
+      "by_source_outcome": {
+        "True": {
+          "tasks": 184,
+          "start_success": 183,
+          "lookup_success": 174
+        },
+        "False": {
+          "tasks": 72,
+          "start_success": 37,
+          "lookup_success": 21
+        }
+      },
+      "identical_unexposed_optional_families": {
+        "on_demand": {
+          "registered": 256,
+          "eligible_groups": 246,
+          "successes_4_of_four": 173,
+          "groups_with_mixed_outcomes": 29,
+          "successes_0_of_four": 44,
+          "successes_2_of_four": 10,
+          "successes_1_of_four": 9,
+          "successes_3_of_four": 10
+        },
+        "when-needed": {
+          "registered": 256,
+          "eligible_groups": 253,
+          "successes_4_of_four": 169,
+          "groups_with_mixed_outcomes": 38,
+          "successes_3_of_four": 17,
+          "successes_0_of_four": 46,
+          "successes_2_of_four": 14,
+          "successes_1_of_four": 7
+        }
+      }
+    }
+  }
+}
