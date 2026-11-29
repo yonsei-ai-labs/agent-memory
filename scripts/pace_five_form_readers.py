@@ -3,19 +3,77 @@
 import argparse
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+import fcntl
 from multiprocessing import get_context
 from pathlib import Path
+from time import sleep, time
 
 from agent_memory_eval.analysis.recorded_decisions import require
 from agent_memory_eval.contracts.core import canonical, digest
 from agent_memory_eval.contracts.validation import ROOT
 from agent_memory_eval.experiments.batch_recovery import stage_lease
 from agent_memory_eval.reproduction.freeze import implementation_identity
+from agent_memory_eval.study import lookup_execution
+from agent_memory_eval.study.adapters.tau_reader_operations import ReaderAdmission
 from agent_memory_eval.study.lookup_episode import resolve_models
-from agent_memory_eval.study.lookup_execution import _init_worker, _run_task
+from agent_memory_eval.study.lookup_execution import ConcurrentExpenses, _run_task
 from agent_memory_eval.study.records import fixed, read
 from agent_memory_eval.study.five_form_episode import run_episode
 from run_five_form_policy import STUDY, readers, registration
+
+
+SIMULATOR_SPACING_SECONDS = 0.75
+
+
+class PacedExpenses(ConcurrentExpenses):
+    """Hold a simulator wire before dispatch while its shared provider is throttling."""
+
+    def __init__(self, directory, reg, simulator):
+        super().__init__(directory, reg["max_usd"])
+        common = directory.parent.parent / "customer-simulator-admission"
+        common.mkdir(exist_ok=True)
+        control = reg["approval"]
+        self.admission = ReaderAdmission(directory, control["retry_http"], control["retry_cooldown_seconds"])
+        self.simulator_gate = ReaderAdmission(common, control["retry_http"], control["retry_cooldown_seconds"])
+        self.dispatch_clock = common / "last-dispatch"
+        self.simulator = simulator
+        self.is_simulator = False
+
+    def before(self, wire, model):
+        self.is_simulator = model["id"] == self.simulator
+        if self.is_simulator:
+            self.simulator_gate.before_episode()
+            with self.dispatch_clock.open("a+") as clock:
+                fcntl.flock(clock, fcntl.LOCK_EX)
+                clock.seek(0)
+                last = float(clock.read() or 0)
+                delay = min(SIMULATOR_SPACING_SECONDS, last + SIMULATOR_SPACING_SECONDS - time())
+                if delay > 0:
+                    sleep(delay)
+                clock.seek(0)
+                clock.truncate()
+                clock.write(str(time()))
+        super().before(wire, model)
+
+    def after(self, response):
+        if not self.is_simulator:
+            return super().after(response)
+        def record(*_):
+            self.simulator_gate.response(response)
+            return super(PacedExpenses, self).after(response)
+        return self.simulator_gate.run(record, None, None)
+
+
+def paced_episode(workspace, reg, task, arm, directory, guard, **kwargs):
+    try:
+        return run_episode(workspace, reg, task, arm, directory, guard, **kwargs)
+    finally:
+        guard.simulator_gate.close()
+
+
+def init_worker(workspace, directory, reg, models, judge):
+    guard = PacedExpenses(directory, reg, models["user_simulator"]["id"])
+    lookup_execution._CONTEXT = workspace, directory, reg, models, judge, guard, paced_episode
 
 
 def dispatch(workspace, domain):
@@ -38,15 +96,16 @@ def dispatch(workspace, domain):
     with stage_lease(directory):
         fixed(directory / "dispatch-policy.json", dict(registration_sha256=reg_hash, script_sha256=digest(Path(__file__).read_bytes()),
               initial=initial, minimum=1, maximum=maximum, consecutive_clean_tasks_for_increase=2,
-              transient_attempts_on_task_for_decrease=2, retry_codes=sorted(codes), scope="scheduling_only"))
+              transient_attempts_on_task_for_decrease=2, retry_codes=sorted(codes), shared_simulator_cooldown=True,
+              simulator_spacing_seconds=SIMULATOR_SPACING_SECONDS, scope="scheduling_only"))
         # Native attempts, conditions, HTTP wires, accounting and per-slot retries are those of the frozen reader.
         models, judge = resolve_models(workspace, reg)
         active_limit, clean = initial, 0
         capacity = directory / "dispatch-progress"
         capacity.mkdir(exist_ok=True)
         tasks = iter(t for t in ordered[1:] if not (capacity / (t + ".json")).exists())
-        with ProcessPoolExecutor(max_workers=maximum, mp_context=get_context("fork"), initializer=_init_worker,
-                                 initargs=(workspace, directory, reg, models, judge, run_episode)) as pool:
+        with ProcessPoolExecutor(max_workers=maximum, mp_context=get_context("fork"), initializer=init_worker,
+                                 initargs=(workspace, directory, reg, models, judge)) as pool:
             pending = {}
             while True:
                 while len(pending) < active_limit:
