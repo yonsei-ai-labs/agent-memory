@@ -1,0 +1,307 @@
+{
+  "format": "bfcl-five-form-partial-label-audit/v1",
+  "study": "bfcl-five-forms-45-01",
+  "status": "secondary_offline_diagnostic",
+  "frozen_scope": {
+    "selection": "Every target with fewer than three sealed primary labels in the original relevance-complete.json.",
+    "evidence": "Only original pre-reader grader requests and responses, their receipts, registered pools and selected free-form writer items.",
+    "validation": "The registered whole-packet parser reproduced each original rejection. Its original per-alias _candidate function then checked each submitted entry independently against that exact request.",
+    "secondary_rule": "Accept one secondary label when at least one attempt passes the original checks and every passing attempt has the same label. An alias with zero passing attempts or disagreeing passing labels remains unresolved.",
+    "official_primary": "The sealed primary ledger retains the complete three-alias packet requirement.",
+    "reader_outputs_accessed": false,
+    "new_provider_calls": 0,
+    "registration": {
+      "path": "runs/bfcl-five-forms-45-01/registration.json",
+      "sha256": "5a9d6eda03564cb7fc014dd9748174c044d5b00aa17ce5d59615a04a6ff6af33"
+    },
+    "protocol": {
+      "path": "protocols/diagnostics/bfcl-five-forms-45-01.json",
+      "sha256": "86c74155033a28d70c1bc34586e0b3cfaaf36c57a8c51799226f628a068b593e"
+    },
+    "roster": {
+      "path": "artifacts/analyses/20261129-bfcl-five-forms-coverage-45.csv",
+      "sha256": "08d8afe0f8f3f6495d720dc46988d47d2c3e19609aa9588c29fb0668a23f743f"
+    },
+    "primary_ledger": {
+      "path": "runs/bfcl-five-forms-45-01/relevance-complete.json",
+      "sha256": "d66370cfb15b7b20aa9bc70ea7cc1f6f32c0ce93c6db212977629e549d90208c"
+    },
+    "packet_validator_module": {
+      "path": "src/agent_memory_eval/study/bfcl_five_labels.py",
+      "sha256": "dc329ef08726970c82650fdace96a43b7c724fa430388aa8b22ffc7a76292685"
+    },
+    "candidate_validator_module": {
+      "path": "src/agent_memory_eval/study/five_form_relevance.py",
+      "sha256": "ea446d1a03efe3a5f30252b758b551ec12e9a385ad31992578dbaf77d6b012a5"
+    },
+    "hash_convention": "File hashes cover exact bytes. Packet and entry hashes cover canonical JSON.",
+    "receipt_paths": "runs/bfcl-five-forms-45-01/relevance/{target}/three/attempt-{attempt}/{request-1.json,response-1.json,result.json}",
+    "writer_identity_paths": "runs/bfcl-five-forms-45-01/write/{source}/free/selected.json"
+  },
+  "totals": {
+    "primary_targets": 45,
+    "primary_complete_packets": 43,
+    "primary_missing_packets": 2,
+    "primary_valid_labels": 129,
+    "primary_missing_labels": 6,
+    "reviewed_original_responses": 6,
+    "independently_valid_attempt_entries": 12,
+    "invalid_attempt_entries": 6,
+    "secondary_labels_by_value": {
+      "unrelated": 4
+    },
+    "secondary_conflicts": 0,
+    "unresolved_in_secondary": 2,
+    "labels_available_in_secondary": 133
+  },
+  "targets": {
+    "irrelevance_178": {
+      "primary_label_count": 0,
+      "primary_error": "Copy one exact memory excerpt and field name for A",
+      "selected_sha256": "2a201a2e5f02c988a02f4937d800918669dd305b47ef82a53b6dbeb98aa4c959",
+      "blinded_packet_sha256": "46ec13a859bd834fc33e0ceb13263afa5cbd63c0bd93fd359064df1c25b3bb2c",
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "request_sha256": "68d8d8ed9b1135a25e7be1f4c3167d0962d186febf6608644f33da207207cd58",
+          "response_sha256": "46ab9c9fea22fdcb8f33099129333006e5d9f88fa82cd96864d02ada67e8592b",
+          "attempt_result_sha256": "9b318612b8d5cdc637f1b9e179052358a74f7d1f043a62546f8eed5e704d4a12"
+        },
+        {
+          "attempt": 2,
+          "request_sha256": "a581f7ee5b84db4ee18e9f38c17f50c297bb75be8a5a1c59b18e6d4e9edfa5d4",
+          "response_sha256": "84abb3fc64a0f571cefcd2d2bc9b45fb0e851f7d0f1b3239f3e83fd53a2edf99",
+          "attempt_result_sha256": "96457c67c6c4d2657d56d64268c29de42970f2cd87823c259dbaa97d04d25108"
+        },
+        {
+          "attempt": 3,
+          "request_sha256": "117725505129d5dc4e92690909cf87604340a3f520304d3da9a985538c2f2e17",
+          "response_sha256": "0f7f786b910ac1fd3da66c090431973f87063995083f78c410bcc513f634fbf6",
+          "attempt_result_sha256": "6b4cc8496c9d579d58ddc2bac437da343ffb8e775cbe64bda592e9f8c2c34aa9"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_178",
+          "item_id": "m_a67f18b25e602a6d478fd71a9ec34a28",
+          "version_id": "v_46dd2e80df4151bbd993e1ebf70d79d4",
+          "writer_selected_sha256": "37a6a521b6c38fe3884bd23c91c771cf110c5498b9d87566cbd9b01a98f8eb56",
+          "attempts": [
+            {
+              "attempt": 1,
+              "submitted_basis": "different_request",
+              "entry_sha256": "f5caf93949a2254ffd065b53ae885b1193e328b807085545d8a2e3810bc24a0e",
+              "valid": false,
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 2,
+              "submitted_basis": "applicable_condition",
+              "entry_sha256": "cbfc4ebcdab3fea2d16ddc1ff74d723a00b3433346639396f26e270ef0d5ccdc",
+              "valid": false,
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 3,
+              "submitted_basis": "different_request",
+              "entry_sha256": "2eba4a4666d0395b4e0c08651707118481f985e14446d867698dce1b7b233b7b",
+              "valid": false,
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 0,
+          "unanimous_among_valid_attempts": null,
+          "secondary_label": null
+        },
+        "B": {
+          "source": "irrelevance_144",
+          "item_id": "m_f10904de2e8d174c524e45c2881a1141",
+          "version_id": "v_188ff9d146f81862724bcae209a83474",
+          "writer_selected_sha256": "8e29cf56d98bd5966ad5cdbf6964d4de70ae28684577ed9cc36506bcf198c012",
+          "attempts": [
+            {
+              "attempt": 1,
+              "submitted_basis": "different_request",
+              "entry_sha256": "907a90ba671dc61f2c35f247d5b9920b309ce7af319545ee591e4a18d66793a8",
+              "valid": true,
+              "validated_label": "unrelated"
+            },
+            {
+              "attempt": 2,
+              "submitted_basis": "different_request",
+              "entry_sha256": "a2e439f72fbf820f8e36469ff1eed96471345f14282fffc898e8f6f1df3e8e31",
+              "valid": true,
+              "validated_label": "unrelated"
+            },
+            {
+              "attempt": 3,
+              "submitted_basis": "different_request",
+              "entry_sha256": "7c51ecf85cacc15afa7f20851463119b425807a773eb3f99d1022bccf035ab9d",
+              "valid": true,
+              "validated_label": "unrelated"
+            }
+          ],
+          "valid_attempts": 3,
+          "unanimous_among_valid_attempts": true,
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "live_relevance_7-7-0",
+          "item_id": "m_8c5e411bed9a26bbb318f70a7c1e820e",
+          "version_id": "v_351e08434ad88257ed1c5dfc45926695",
+          "writer_selected_sha256": "5f4047c5309fe678239acdaa6ec4a1080b0506fd60e578d717d4bbbe4bf5b41d",
+          "attempts": [
+            {
+              "attempt": 1,
+              "submitted_basis": "different_request",
+              "entry_sha256": "4df7b1441217874cb6ecbade0dd6da1c6ee334d25276572c002f333f3e889042",
+              "valid": true,
+              "validated_label": "unrelated"
+            },
+            {
+              "attempt": 2,
+              "submitted_basis": "different_request",
+              "entry_sha256": "da32e6c83d096ec2690148ea908ba7f95a6f75a3f60888b46bb4f438e1b67921",
+              "valid": true,
+              "validated_label": "unrelated"
+            },
+            {
+              "attempt": 3,
+              "submitted_basis": "different_request",
+              "entry_sha256": "19dfa0ea07acb4410f4e07184947b5e72e22e37533aa8aa126bb2acb5b23c782",
+              "valid": true,
+              "validated_label": "unrelated"
+            }
+          ],
+          "valid_attempts": 3,
+          "unanimous_among_valid_attempts": true,
+          "secondary_label": "unrelated"
+        }
+      }
+    },
+    "irrelevance_91": {
+      "primary_label_count": 0,
+      "primary_error": "Copy one exact memory excerpt and field name for A",
+      "selected_sha256": "726f73fa67cc2371ef1f30a1079f487398768bd659897b63b01f91e16d70ff60",
+      "blinded_packet_sha256": "75f7873b45287c556a0d408767bb5f8534678d76956509a71f060c5955d919fb",
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "request_sha256": "b6579b5520d3f50c399cfdf9c71f290e0d1a8b5679ca35c8c7d9cbd14677d9e8",
+          "response_sha256": "3a30b78816d0a6db168125d50573085290b9f245287b19d856f10619dfa38778",
+          "attempt_result_sha256": "db83caa391dace24e2a581d01d609328bb5387a5eb9ced593b603ba166e7ea52"
+        },
+        {
+          "attempt": 2,
+          "request_sha256": "40732f33eebbbe2985bfed7499268b81377e5f031b9621fb54131dc5445f0ff2",
+          "response_sha256": "a6d6bbd8952e3babddaa36ddbc01861c19e216a4ed1b0eb5d1884753adbc2ac6",
+          "attempt_result_sha256": "2625bd909be518ae2aa8a64827ab4c52e47eba26303b622b2da061f3ebf3dae8"
+        },
+        {
+          "attempt": 3,
+          "request_sha256": "d476f1cc0310aafcc9e73e47a197e4d5a64c00830e4c41b69e74126e0673d930",
+          "response_sha256": "bdf7f985ac1def3d065b4dbb9e9f77988f6ec28b18a94e04a1f0ea2fc1c3220c",
+          "attempt_result_sha256": "f49a59b9b608fb4e5822388ac72c15dbde6523ba68a14ffabf758383c05d6a07"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_91",
+          "item_id": "m_70d7f66a5530e6447a163ed93490c2b5",
+          "version_id": "v_275518be80f32286079c2ca5b9463656",
+          "writer_selected_sha256": "72da0087efaec5b477e752bbaaf7ed6d3ad73ab44ba8529bf4fcc0c4bb595fd8",
+          "attempts": [
+            {
+              "attempt": 1,
+              "submitted_basis": "different_request",
+              "entry_sha256": "99eee5ffb238177f0a8282bff483ec2fe55f674a42eab035ebac45371240343a",
+              "valid": false,
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 2,
+              "submitted_basis": "different_request",
+              "entry_sha256": "17cc22111dec3fb338b36b497f8b41cb30e2e2610c42c1b793c39e03ff668e26",
+              "valid": false,
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 3,
+              "submitted_basis": "different_request",
+              "entry_sha256": "4b2d5599d44dcb5be7bb007846ac6b6c6339eb25fba3a097a22f9fb9fbaf367d",
+              "valid": false,
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 0,
+          "unanimous_among_valid_attempts": null,
+          "secondary_label": null
+        },
+        "B": {
+          "source": "irrelevance_96",
+          "item_id": "m_84101a562ce167195f1a002c04c74e43",
+          "version_id": "v_7b40543e824e9edabf6a7991568962f0",
+          "writer_selected_sha256": "ab934d281508b6555400c63bb8a72aebbf2e51cd3dd019837d645ee609845637",
+          "attempts": [
+            {
+              "attempt": 1,
+              "submitted_basis": "different_request",
+              "entry_sha256": "0a0b80222c9188733efeca620b0aec415a54abdddf0189b0dc7c35e5fb5dd845",
+              "valid": true,
+              "validated_label": "unrelated"
+            },
+            {
+              "attempt": 2,
+              "submitted_basis": "different_request",
+              "entry_sha256": "b5a4edff3734fa0fc2fc493b173a163a72d99593554efe94ecf4512c22e70fa5",
+              "valid": true,
+              "validated_label": "unrelated"
+            },
+            {
+              "attempt": 3,
+              "submitted_basis": "different_request",
+              "entry_sha256": "d053538df8a6e99d73b740d3feedb2fb07556974aca2111ff637aa4d9455e2b6",
+              "valid": true,
+              "validated_label": "unrelated"
+            }
+          ],
+          "valid_attempts": 3,
+          "unanimous_among_valid_attempts": true,
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "live_relevance_14-14-0",
+          "item_id": "m_c213cec9510eef3d01d9d540d2a62a4d",
+          "version_id": "v_34c46f3dd939d5ca591a6a871e4847c6",
+          "writer_selected_sha256": "0acd951004e6562cc73731fd84b6459b7d2da05ce7ab1224b638d206eb244ad5",
+          "attempts": [
+            {
+              "attempt": 1,
+              "submitted_basis": "different_request",
+              "entry_sha256": "a91de2182be9591ce3223eff566978796d932e1ece0349b09928d0a94b6e8677",
+              "valid": true,
+              "validated_label": "unrelated"
+            },
+            {
+              "attempt": 2,
+              "submitted_basis": "different_request",
+              "entry_sha256": "e4f3b227f45609ed742b78c27097953bb7eb4df948f933e9e1c63b07fe016893",
+              "valid": true,
+              "validated_label": "unrelated"
+            },
+            {
+              "attempt": 3,
+              "submitted_basis": "different_request",
+              "entry_sha256": "33b937396e48edc4236caf88f01810a36f07be7ad8fe9810f9c45f8c6bcce4ef",
+              "valid": true,
+              "validated_label": "unrelated"
+            }
+          ],
+          "valid_attempts": 3,
+          "unanimous_among_valid_attempts": true,
+          "secondary_label": "unrelated"
+        }
+      }
+    }
+  }
+}

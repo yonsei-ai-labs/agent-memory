@@ -1,0 +1,129 @@
+{
+  "format": "bfcl-native-five-form-choice/v1",
+  "id": "bfcl-five-forms-45-01",
+  "reference_frame": {
+    "path": "protocols/diagnostics/retail-airline-five-forms-01.json",
+    "sha256": "4e1f49957c098215d7dcc820786e76425e41fe8c5f7952d3fbdb4b8c406a849c"
+  },
+  "roster": {
+    "path": "artifacts/analyses/20261129-bfcl-five-forms-coverage-45.csv",
+    "sha256": "08d8afe0f8f3f6495d720dc46988d47d2c3e19609aa9588c29fb0668a23f743f"
+  },
+  "source_plan": {
+    "path": "protocols/studies/cohort/own-mixed-bfcl-01.json",
+    "sha256": "4be51cd597731bcc173bfad9854ca0a52ac4711edf964e71b4ed0061275e559d"
+  },
+  "source_registration": {
+    "path": "runs/own-mixed-bfcl-01/registration.json",
+    "sha256": "58eff0b9ad07b8ec6173d81c24037edb7d6d9e19871fa8f4aba2b7489e486477"
+  },
+  "first_pass_release": {
+    "path": "artifacts/studies/own-mixed-round1/writer-sources.json",
+    "sha256": "7180fb08bc401cd12889eb286736d13a66ecb58784b8275fac6767e45d320a53"
+  },
+  "forms_plan": {
+    "path": "protocols/studies/fresh/fresh-retail-r2.json",
+    "sha256": "ea8c40115755037afe01b3ce1148945176c8df56026ecfe17e197d2a9bc3af47"
+  },
+  "model_profile": {
+    "path": "protocols/models/project-standard-v1.json",
+    "sha256": "ef0ed266db31f8ed8fca4fb6321ae2907efb7755088d6f038e710e862f1f0da3"
+  },
+  "selection_rule": "All frozen candidate components containing at least one native live_relevance item; all members and original candidate order.",
+  "cohort": {
+    "questions": 45,
+    "live_relevance": 16,
+    "irrelevance": 29,
+    "components": 15,
+    "native_revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8"
+  },
+  "forms": [
+    "fact",
+    "episode",
+    "procedure",
+    "lesson",
+    "free"
+  ],
+  "arms": [
+    "fact",
+    "episode",
+    "procedure",
+    "lesson",
+    "free",
+    "select"
+  ],
+  "selection_form": "free",
+  "candidate_count": 3,
+  "preload_notice": "The following memory comes from prior experience handling similar function-use tasks.",
+  "lookup_tools": {
+    "memory_list": "Browse three titles from prior experiences handling similar function-use tasks. During this task you must read at least one experience in full before your final decision. Choose when it can inform your decision, call memory_list, select the most relevant experience, and call memory_get with its ID. Calling memory_list without arguments shows all three titles.",
+    "memory_get": "Read the full text of the experience you selected by ID. Consult at least one experience at the time you judge useful before your final function call or answer."
+  },
+  "max_private_rounds": 4,
+  "reserved_final_decision": true,
+  "judge_wire": {
+    "model": "openai/gpt-5.4-mini",
+    "provider": {
+      "only": [
+        "openai"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "max_completion_tokens": 4096,
+    "stream": false,
+    "seed": 20261129,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "primary_comparison": [
+    "free",
+    "select"
+  ],
+  "primary_metric": "Official BFCL V4 relevance (business function-call presence); compare on the same question, reporting call-required and call-unnecessary separately.",
+  "secondary_metrics": [
+    "four baseline transitions",
+    "first selected applicable among questions with one or more relevant candidates",
+    "uniform first-pick reference",
+    "actual body in decision input",
+    "business calls and their schema diagnostics",
+    "memory requests, tokens and cost"
+  ],
+  "uncertainty": {
+    "unit": "original linked candidate component",
+    "draws": 5000,
+    "seed": 20261118,
+    "interval": "paired percentile 95%; missing reported separately and as worst/best bounds"
+  },
+  "retries": {
+    "attempts": 3,
+    "cooldown_seconds": [
+      10,
+      35
+    ],
+    "transient_http": [
+      429,
+      500,
+      502,
+      503,
+      504
+    ],
+    "repair_writer_or_judge_format": true,
+    "retry_graded_readers": false
+  },
+  "stages": [
+    "write",
+    "relevance",
+    "read"
+  ],
+  "concurrency": {
+    "write": 12,
+    "relevance": 6,
+    "read": 10
+  },
+  "max_usd": "3.00"
+}
