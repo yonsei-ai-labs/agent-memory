@@ -3,15 +3,17 @@
 import argparse
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from datetime import datetime
 import fcntl
 from multiprocessing import get_context
 from pathlib import Path
 from time import sleep, time
 
-from agent_memory_eval.analysis.recorded_decisions import require
+from agent_memory_eval.analysis.recorded_decisions import RecordedDecisions, require
 from agent_memory_eval.contracts.core import canonical, digest
 from agent_memory_eval.contracts.validation import ROOT
 from agent_memory_eval.experiments.batch_recovery import stage_lease
+from agent_memory_eval.experiments.forms_supplement import cooldown_seconds
 from agent_memory_eval.reproduction.freeze import implementation_identity
 from agent_memory_eval.study import lookup_execution
 from agent_memory_eval.study.adapters.tau_reader_operations import ReaderAdmission
@@ -25,6 +27,19 @@ from run_five_form_policy import STUDY, readers, registration
 SIMULATOR_SPACING_SECONDS = 0.75
 
 
+class DomainAdmission(ReaderAdmission):
+    """The worker and native grader use a domain gate. Simulator replies use their shared wire gate."""
+
+    def __init__(self, path, controls, expenses):
+        path.mkdir(exist_ok=True)
+        super().__init__(path, controls["retry_http"], controls["retry_cooldown_seconds"])
+        self.expenses = expenses
+
+    def response(self, data):
+        if not self.expenses.is_simulator:
+            super().response(data)
+
+
 class PacedExpenses(ConcurrentExpenses):
     """Hold a simulator wire before dispatch while its shared provider is throttling."""
 
@@ -33,15 +48,20 @@ class PacedExpenses(ConcurrentExpenses):
         common = directory.parent.parent / "customer-simulator-admission"
         common.mkdir(exist_ok=True)
         control = reg["approval"]
-        self.admission = ReaderAdmission(directory, control["retry_http"], control["retry_cooldown_seconds"])
+        self.admission = DomainAdmission(directory / "worker-grader-admission", control, self)
         self.simulator_gate = ReaderAdmission(common, control["retry_http"], control["retry_cooldown_seconds"])
         self.dispatch_clock = common / "last-dispatch"
         self.simulator = simulator
         self.is_simulator = False
+        self.retry_simulator_after = 0
 
     def before(self, wire, model):
         self.is_simulator = model["id"] == self.simulator
         if self.is_simulator:
+            delay = self.retry_simulator_after - time()
+            if delay > 0:
+                sleep(delay)
+            self.retry_simulator_after = 0
             self.simulator_gate.before_episode()
             with self.dispatch_clock.open("a+") as clock:
                 fcntl.flock(clock, fcntl.LOCK_EX)
@@ -65,6 +85,23 @@ class PacedExpenses(ConcurrentExpenses):
 
 
 def paced_episode(workspace, reg, task, arm, directory, guard, **kwargs):
+    # Keep the individual slot's registered wait while other tasks can continue after
+    # the *same* upstream simulator provides a successful recovery probe.
+    guard.retry_simulator_after = 0
+    number = int(directory.name.split("-")[1])
+    if number in (2, 3):
+        prev = directory.parent / f"attempt-{number - 1}"
+        row = read(prev / "result.json")
+        journal = RecordedDecisions(prev, row["run_id"], row["log_sha256"])
+        end = journal.of_type("model.request_finished")[-1]
+        finish = end["payload"]
+        start = journal.starts[finish["request_id"]][0]["payload"]
+        if start["actor_role"] == "user_simulator" and finish.get("response_ref"):
+            error = journal.blobs.get(finish["response_ref"]).get("error") or {}
+            require(row["error_code"] == f"HTTP_{error.get('code')}", "Retry requires the confirmed simulator receipt")
+            received = datetime.fromisoformat(end["timestamp_utc"])
+            minimum = reg["approval"]["retry_cooldown_seconds"][number - 2]
+            guard.retry_simulator_after = received.timestamp() + cooldown_seconds(error, minimum, received)
     try:
         return run_episode(workspace, reg, task, arm, directory, guard, **kwargs)
     finally:
@@ -94,10 +131,20 @@ def dispatch(workspace, domain):
     initial = {"retail": 3, "airline": 2}[domain]
     # Retail consultations are long. Three can retain their places during the shared
     # simulator cooldown while the wire gate still admits a single recovery probe.
-    minimum = initial if domain == "retail" else 1
+    minimum = initial
     codes = {f"HTTP_{code}" for code in spec["retry_http"]}
     with stage_lease(directory):
-        fixed(directory / "dispatch-policy.json", dict(registration_sha256=reg_hash, script_sha256=digest(Path(__file__).read_bytes()),
+        handover = directory / "role-gate-handover.json"
+        receipt = read(handover)
+        require(receipt["benchmark"] == domain and receipt["native_attempts_in_flight"] == 0
+                and receipt["prior_dispatch_policy_sha256"] == digest((directory / "dispatch-policy.json").read_bytes())
+                and receipt["registration_file_sha256"] == digest((directory / "registration.json").read_bytes()),
+                "Handover must preserve the previous scheduler and frozen reader registration")
+        with (directory / "expenses.jsonl").open("rb") as ledger:
+            require(digest(ledger.read(receipt["expense_ledger_bytes"])) == receipt["expense_ledger_sha256"],
+                    "Existing expenses differ from the idle handover")
+        fixed(directory / "dispatch-role-gate.json", dict(registration_sha256=reg_hash, script_sha256=digest(Path(__file__).read_bytes()),
+              handover_sha256=digest(handover.read_bytes()), simulator_gate_scope="once per upstream provider",
               initial=initial, minimum=minimum, maximum=maximum, consecutive_clean_tasks_for_increase=2,
               transient_attempts_on_task_for_decrease=2, retry_codes=sorted(codes), shared_simulator_cooldown=True,
               simulator_spacing_seconds=SIMULATOR_SPACING_SECONDS, scope="scheduling_only"))
