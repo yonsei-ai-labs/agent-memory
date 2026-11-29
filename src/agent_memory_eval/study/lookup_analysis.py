@@ -96,20 +96,26 @@ def _public_words(content):
 
 def _speech_packet(run, choices, messages):
     """Mask arm, task, retrieval, outcome and note identity. Only native public turns can be annotated."""
-    speech = [(s['request_id'], s['response']['content']) for s in choices if s['choice'] == 'public_message']
+    speech = [(s['request_id'], s['response']['content']) for s in choices if s['choice'] == 'public_message'
+              and _public_words(s['response']['content']) not in END_SIGNALS]
     dialogue, ids = [], {}
     cursor = 0
+    customer_spoke = False
     for index, msg in enumerate(messages):
         words = _public_words(msg.get('content'))
         role = msg['role']
         if role not in {'assistant', 'user'} or msg.get('tool_calls') or not words or words in END_SIGNALS:
             continue
         turn = dict(turn=index, role=role, text=words)
-        if role == 'assistant' and cursor < len(speech) and speech[cursor][1] == msg.get('content'):
+        if role == 'user':
+            customer_spoke = True
+        if customer_spoke and role == 'assistant' and cursor < len(speech) and speech[cursor][1] == msg.get('content'):
             ids[index] = speech[cursor][0]
             turn['eligible'] = True
             cursor += 1
         dialogue.append(turn)
+    if cursor != len(speech):
+        return None, None
     if not ids:
         return None, ids
     packet = dict(case=digest(canonical(['optional-transfer-final-advice/v1', run]))[:20], dialogue=dialogue)
@@ -129,6 +135,8 @@ def _cutoff(benchmark, choices, result, messages, annotations):
     if result['termination_reason'] not in {'agent_stop', 'user_stop'} or not messages:
         return dict(kind='no_observed_terminal_decision', request_id=None), None
     packet, ids = _speech_packet(result['run_id'], choices, messages)
+    if ids is None:
+        return dict(kind='public_speech_alignment_unknown', request_id=None), None
     if not packet:
         return dict(kind='no_eligible_public_speech', request_id=None), None
     key = packet['case']
@@ -233,6 +241,27 @@ def _inspection(recording, choices, observed):
                 subsequent_worker_actions=timeline)
 
 
+def _malformed_calls(choices):
+    problems = []
+    for step in choices:
+        for index, call in enumerate((step['response'] or {}).get('tool_calls') or []):
+            fn = call['function']
+            text = fn['arguments']
+            try:
+                value = read_json(text.encode())
+            except ValueError as error:
+                reason = type(error).__name__
+            else:
+                if isinstance(value, dict):
+                    continue
+                reason = 'not_an_object'
+            problems.append(dict(request_id=step['request_id'], response_sha256=step['response_ref']['sha256'],
+                                 call_id=call['id'], name=fn['name'], reason=reason, argument_chars=len(text),
+                                 arguments_sha256=digest(text.encode()),
+                                 pointer=f'/choices/0/message/tool_calls/{index}/function/arguments'))
+    return problems
+
+
 def episode(folder, benchmark, task, arm, reg, annotations, reservations):
     result = read_json((folder / 'result.json').read_bytes())
     require((result['task_id'], result['arm']) == (task, arm), 'Result belongs to another allocation')
@@ -283,6 +312,7 @@ def episode(folder, benchmark, task, arm, reg, annotations, reservations):
     return dict(run_id=rec.run, session_id=result['session_id'], log_sha256=result['log_sha256'],
                 first_worker_request_sha256=result['first_worker_request_sha256'], official_success=result['official_success'],
                 termination=result['termination_reason'], error=result['error_code'], observed_coverage=complete,
+                partial_trajectory_ref=native['partial_trajectory_ref'], malformed_worker_calls=_malformed_calls(choices),
                 cutoff=cutoff, effort=effort, billing=billing, reported_usd=str(cost),
                 inspection=_inspection(rec, choices, evidence['inputs']), **evidence), packet
 
