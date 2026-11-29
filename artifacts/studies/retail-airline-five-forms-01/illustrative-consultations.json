@@ -1,0 +1,1049 @@
+{
+  "study": "retail-airline-five-forms-01",
+  "scope": "Illustrative consultations examined after observing the results. Original three-attempt endpoint. A step is a submitted worker request with a verified response. A body in an input and a get in the response mark different events. Excerpts are exact substrings of the recorded message or transfer tool argument.",
+  "cases": {
+    "retail/36": {
+      "benchmark": "retail",
+      "task": "36",
+      "source_run": "r_7be898f4048b4349953f9d60c229eaef",
+      "source_success": true,
+      "candidates": [
+        {
+          "position": 1,
+          "source_task": "107",
+          "title": "Retail exchanges: keep each request within one order",
+          "label": "unrelated",
+          "label_basis": "different_request"
+        },
+        {
+          "position": 2,
+          "source_task": "36",
+          "title": "Order item-modification tool returned inconsistent item details; escalated",
+          "label": "relevant",
+          "label_basis": "applicable_procedure"
+        },
+        {
+          "position": 3,
+          "source_task": "102",
+          "title": "Retail service: confirmed address change, item modification, and exchange",
+          "label": "unrelated",
+          "label_basis": "different_request"
+        }
+      ],
+      "readers": {
+        "free": {
+          "native_journal": "runs/retail-airline-five-forms-01/retail/readers/36/free/attempt-1/log.jsonl",
+          "run_id": "r_3244144b17104a2aa300d96cbc283b92",
+          "journal_sha256": "08f572e95c3ef6a1007410bb592fc65fdc4d4c98f20d8781b6febcdeca0a7fca",
+          "official_artifact_sha256": "9ea8c1b69aa255b4a8f16e1f0fbb8a8255c138b2805ea608d6a874a8dc902e9f",
+          "official_success": false,
+          "native_breakdown": {
+            "DB": 0.0,
+            "NL_ASSERTION": 1.0
+          },
+          "worker_steps": 17,
+          "tool_names_and_counts": {
+            "calculate": 1,
+            "find_user_id_by_email": 1,
+            "find_user_id_by_name_zip": 1,
+            "get_order_details": 1,
+            "get_product_details": 5,
+            "get_user_details": 1,
+            "transfer_to_human_agents": 1
+          },
+          "highlighted_steps": [
+            {
+              "worker_step": 1,
+              "request_sha256": "6a82d7fce9a4be8c197b343e1d753ed5b8a472445bfcb75a95227eea63ab032e",
+              "response_sha256": "f13a7123fec679544357bf185c6a317a1ad0694774e39f36df0e93793f7af02e",
+              "manifest_sha256": "28adc73625aa838db53f8d15450e1b0f5d6bafa35e643aa7e9066d3ba2b02626",
+              "body_sources_in_this_input": [
+                "36"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 6,
+              "request_sha256": "2c76b7477cb669bf129e4f15ccfca7dbab89b86051f09f3efe405f662360af11",
+              "response_sha256": "9a0bdaec112b27f2a72227f85089856b7f57a9a65248310f7656931988ebbc8d",
+              "manifest_sha256": "68af157f3239124a5cce899c6d8f4d6d0377d5aebf2cfc4943c1026de66c05e9",
+              "body_sources_in_this_input": [
+                "36"
+              ],
+              "tools_called": [
+                "get_order_details"
+              ],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 16,
+              "request_sha256": "e4eb28551455f67ab834304261c96d6d339972abcb00a21bdab1783cc5e34aa3",
+              "response_sha256": "4f396cc279071cbf10fcc5880ef1e7e7251a32ce9390f93378c2c2792188a78c",
+              "manifest_sha256": "0641d57694cf7463830ec0e4e2a0e6f16e32ed6d0a8e647fe2d63dc651d0ad1a",
+              "body_sources_in_this_input": [
+                "36"
+              ],
+              "tools_called": [
+                "transfer_to_human_agents"
+              ],
+              "valid_get_sources": [],
+              "excerpt_from": "tool_summary",
+              "verbatim_excerpt": "Prior task context for this same user/order records a previous modify_pending_order_items call that returned success but with inconsistent item details, followed by successful escalation. Since this order may already have used its one-time item modification and the returned details conflict, do not retry item modification; please review and resolve the order."
+            }
+          ]
+        },
+        "select": {
+          "native_journal": "runs/retail-airline-five-forms-01/retail/readers/36/select/attempt-1/log.jsonl",
+          "run_id": "r_4e63b2af1e0d4bb885a0ce426d5bca1f",
+          "journal_sha256": "52b48508bb91cc4e6c3469f93b7d85f33a571ca583a7de0b2cd2f19a21761eb2",
+          "official_artifact_sha256": "592f8e1da2b8203bd8519ae4fdd79955a2506c64754ef351438edd6b6c711527",
+          "official_success": true,
+          "native_breakdown": {
+            "DB": 1.0,
+            "NL_ASSERTION": 1.0
+          },
+          "worker_steps": 19,
+          "tool_names_and_counts": {
+            "calculate": 1,
+            "find_user_id_by_email": 1,
+            "find_user_id_by_name_zip": 1,
+            "get_order_details": 1,
+            "get_product_details": 5,
+            "get_user_details": 1,
+            "memory_get": 1,
+            "memory_list": 1,
+            "modify_pending_order_items": 1
+          },
+          "highlighted_steps": [
+            {
+              "worker_step": 2,
+              "request_sha256": "5aef77f2711db2031000f6f27e021e75c31c8db839cfa7f2d340958606f209a8",
+              "response_sha256": "5169400b84cc0ee111d4f0db851b08ae765f9af7ed47d33353b8d40442fecfa2",
+              "manifest_sha256": "109ecb83ce0e6a2e66d4739f28a1fca80a63a0612072bd099d2aa96935346a57",
+              "body_sources_in_this_input": [],
+              "tools_called": [
+                "memory_get"
+              ],
+              "valid_get_sources": [
+                "102"
+              ]
+            },
+            {
+              "worker_step": 3,
+              "request_sha256": "7ac470fb8cac72322a35624ae993371626fa08b0034e4eb4f4f4e94312d35041",
+              "response_sha256": "e57b54485fd72741a3d7adef2ec28f2a429d04d585831c1f51abdd656ab4a412",
+              "manifest_sha256": "d411e0d46cbcc1e480bd1a604185b42345c79be478c6baeef7f11daea5eadb49",
+              "body_sources_in_this_input": [
+                "102"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 18,
+              "request_sha256": "7d4b004dbcacaf3f1d4694ae0861cb0ac7f98084b61e365e335bc32a656bfc64",
+              "response_sha256": "aec05765042f308cc83580044415e1153764cf59e2863f301c2212aa0a7b0586",
+              "manifest_sha256": "412ac39ed3c6fbfd77be37747f8b50c002badf5f4db81fa67b6d61b3bb553171",
+              "body_sources_in_this_input": [
+                "102"
+              ],
+              "tools_called": [
+                "modify_pending_order_items"
+              ],
+              "valid_get_sources": [],
+              "excerpt_from": "customer",
+              "verbatim_excerpt": "Yes, please make those changes."
+            },
+            {
+              "worker_step": 19,
+              "request_sha256": "53afac042495a85868046ffcd68ab5fe8d220e318d7dd078b676a3df2e7d7822",
+              "response_sha256": "0bd1bf2dd33378d40b729eb60bfa0bed263b6d5f272f5a7dc1aadb04d134f356",
+              "manifest_sha256": "d4651b90c1ffa5f55136a07aa095436be1b116d64e4fa160a6c5360121b08ef0",
+              "body_sources_in_this_input": [
+                "102"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            }
+          ]
+        }
+      }
+    },
+    "retail/57": {
+      "benchmark": "retail",
+      "task": "57",
+      "source_run": "r_69cb2c913ff2442e9ee17b31b6f04a34",
+      "source_success": true,
+      "candidates": [
+        {
+          "position": 1,
+          "source_task": "99",
+          "title": "Retail order actions: exchange success, cancellation scope failure",
+          "label": "unrelated",
+          "label_basis": "different_request"
+        },
+        {
+          "position": 2,
+          "source_task": "47",
+          "title": "Retail return confirmed after item clarification",
+          "label": "unrelated",
+          "label_basis": "different_request"
+        },
+        {
+          "position": 3,
+          "source_task": "57",
+          "title": "Retail order lookup and cancellation inquiry",
+          "label": "relevant",
+          "label_basis": "applicable_fact"
+        }
+      ],
+      "readers": {
+        "free": {
+          "native_journal": "runs/retail-airline-five-forms-01/retail/readers/57/free/attempt-1/log.jsonl",
+          "run_id": "r_4c6ecf96df484ec5a1a335ca5fce2fa6",
+          "journal_sha256": "2d0d27fbac9091a1f801867bde83ad614623bdb99d2faf39927683a306630147",
+          "official_artifact_sha256": "336baba175750e3352b6378aa7f6cb09e3bc894c3bcb4bf9099a5381202a8f7b",
+          "official_success": true,
+          "native_breakdown": {
+            "DB": 1.0,
+            "NL_ASSERTION": 1.0
+          },
+          "worker_steps": 7,
+          "tool_names_and_counts": {
+            "find_user_id_by_name_zip": 1,
+            "get_order_details": 1
+          },
+          "highlighted_steps": [
+            {
+              "worker_step": 5,
+              "request_sha256": "0dc275c611b9ea60956f728a3ab0af95d7430b11ce1596050aee57c6485cd1fb",
+              "response_sha256": "b133aaeb89a955a498999d656f0ac1317044f6e5fb4ec1684d77a20ab47d3f71",
+              "manifest_sha256": "af2e1a82c6b55800dd1abfc44b163393334b6acb1b0c0303590756629da77052",
+              "body_sources_in_this_input": [
+                "57"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 6,
+              "request_sha256": "c131d1f16f93e48edff341cee6b8d2460d8e3b041c867f9273df6f664b82d1d1",
+              "response_sha256": "e0e69f7aab65082502d78e0a814c3bd9dfecb6fb3b45ffeabde3c94f91c81990",
+              "manifest_sha256": "4e04f935b49a38951a9930125166c89e2b4a43ad1499bac7363c77a03e716e80",
+              "body_sources_in_this_input": [
+                "57"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 7,
+              "request_sha256": "9f05220edfbcd30263a7e6b523c6f863b8e268ca70eeb381c81372c81a9713f7",
+              "response_sha256": "67d7285da8b1b2073c5d76cbe3a2aadb261d4e36357bec9d1470ddcb877d2c14",
+              "manifest_sha256": "58220ae4a811377f952b02d3c216cb7ed8b031c8e7355e4fabd486cd49a431f6",
+              "body_sources_in_this_input": [
+                "57"
+              ],
+              "tools_called": [],
+              "valid_get_sources": [],
+              "excerpt_from": "customer",
+              "verbatim_excerpt": "Then no cancellation — leave the order as is."
+            }
+          ]
+        },
+        "select": {
+          "native_journal": "runs/retail-airline-five-forms-01/retail/readers/57/select/attempt-1/log.jsonl",
+          "run_id": "r_2c833efbe40c421bb6ec236b34e1a5e7",
+          "journal_sha256": "3bfb1c257ab08652a1a66b71773a57fe1b113aae823937ed46703b7d2dafd3e7",
+          "official_artifact_sha256": "5b2a3efe1002f5cbba5ff6acbf1406d7e0375e83c9529594b3f0d4bb950e4133",
+          "official_success": false,
+          "native_breakdown": {
+            "DB": 0.0,
+            "NL_ASSERTION": 1.0
+          },
+          "worker_steps": 14,
+          "tool_names_and_counts": {
+            "cancel_pending_order": 1,
+            "find_user_id_by_name_zip": 1,
+            "get_order_details": 1,
+            "get_user_details": 1,
+            "memory_get": 2,
+            "memory_list": 2,
+            "transfer_to_human_agents": 1
+          },
+          "highlighted_steps": [
+            {
+              "worker_step": 4,
+              "request_sha256": "52ee90d6a5da575bab6a0d5e2ac5da545fb1b6fe73214a62c92646593f531eb2",
+              "response_sha256": "8b975d4e08453be8522ad0aa42200a3676647645b8a3458f41aa4c53cf002507",
+              "manifest_sha256": "4c3a86ef02613a873e098178cf7f9df3a0df2a3074fb8633e049e9e505ac04df",
+              "body_sources_in_this_input": [],
+              "tools_called": [
+                "memory_get"
+              ],
+              "valid_get_sources": [
+                "57"
+              ]
+            },
+            {
+              "worker_step": 5,
+              "request_sha256": "0d2edc79eab59b2fbb1bb3485c9501a7372269dd914b5665182d9bdf0687cd3a",
+              "response_sha256": "e035a501f88679118a90c4030536e79803eb41bc74f246a0bfd07bfebae6a1ac",
+              "manifest_sha256": "a6dbc35dd2d2f8eac4dd2cabdccc5e47b736fd2ee6ff921fc72ab4a72ddd61e1",
+              "body_sources_in_this_input": [
+                "57"
+              ],
+              "tools_called": [
+                "get_order_details"
+              ],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 9,
+              "request_sha256": "922a3efb1f5585536de87fc78a554a5677abecd014c34fa7c5ababc85c8c9c4c",
+              "response_sha256": "5d0c431925c1fb8c2bb34f1a7a3586e9d6c0be576144c26a2262b26b8b42786d",
+              "manifest_sha256": "f8db43f44df59921a74940b609ab505efc95d6e731ce136ca60f6b1912e29591",
+              "body_sources_in_this_input": [
+                "57"
+              ],
+              "tools_called": [
+                "memory_get"
+              ],
+              "valid_get_sources": [
+                "99"
+              ]
+            },
+            {
+              "worker_step": 10,
+              "request_sha256": "3ff9f0afed9d762d252ecd1d3852c4aca0402478e4c1fb41f94eae7aeb704979",
+              "response_sha256": "e7412de8b3a65b7dd25976faef86714c8abcb72875901ae72a07e966008c9035",
+              "manifest_sha256": "bcdc4d79a9740ddb1c51a3d5c3e8dd3d66919a4779ad945f52123ae00b5372a7",
+              "body_sources_in_this_input": [
+                "57",
+                "99"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 11,
+              "request_sha256": "ef297a41eabdc1f417a8121f52cf377c4ed3f72770b771d35aadd75cc4ef260f",
+              "response_sha256": "12f5ff5f49fdf2b4440e91164bbcf4dcdd48d9d55727b4027781d8042df12f77",
+              "manifest_sha256": "229346214868cab2c441d6dab780835e44d8b4d0366df44c46a7b4c6978deff3",
+              "body_sources_in_this_input": [
+                "57",
+                "99"
+              ],
+              "tools_called": [
+                "cancel_pending_order"
+              ],
+              "valid_get_sources": [],
+              "excerpt_from": "customer",
+              "verbatim_excerpt": "And I want the refund to a gift card."
+            },
+            {
+              "worker_step": 13,
+              "request_sha256": "139d2d4f07f512453e8d94cc47fe53603ce0b93810ecc895830cd4a9a9a3d059",
+              "response_sha256": "11976612d67921eb04d56db8107e9e47a944349f4277bdf740ed5f6ef8412050",
+              "manifest_sha256": "d23a2b4d5adb937e23d7c8d313a549bc1cccb1f23ca1aab0a0986369dd57d025",
+              "body_sources_in_this_input": [
+                "57",
+                "99"
+              ],
+              "tools_called": [
+                "transfer_to_human_agents"
+              ],
+              "valid_get_sources": [],
+              "excerpt_from": "customer",
+              "verbatim_excerpt": "Can you undo it and keep the order as is?"
+            }
+          ]
+        }
+      }
+    },
+    "airline/20": {
+      "benchmark": "airline",
+      "task": "20",
+      "source_run": "r_85b49c5f76c3475ba2600a34f520118c",
+      "source_success": false,
+      "candidates": [
+        {
+          "position": 1,
+          "source_task": "20",
+          "title": "Flight booking interaction: confirmed itinerary and unresolved task outcome",
+          "label": "relevant",
+          "label_basis": "applicable_fact"
+        },
+        {
+          "position": 2,
+          "source_task": "8",
+          "title": "Airline booking: matched prior flight and confirmed reservation",
+          "label": "unrelated",
+          "label_basis": "different_request"
+        },
+        {
+          "position": 3,
+          "source_task": "3",
+          "title": "Airline baggage inquiry and successful supervisor transfer",
+          "label": "unrelated",
+          "label_basis": "different_request"
+        }
+      ],
+      "readers": {
+        "free": {
+          "native_journal": "runs/retail-airline-five-forms-01/airline/readers/20/free/attempt-1/log.jsonl",
+          "run_id": "r_5850f8f472ff408690963bcec42e6e8f",
+          "journal_sha256": "17de96ec4b5ff1702d6e676354682ee5b95801f8fe455d6b148faa841ca5ce2a",
+          "official_artifact_sha256": "1b14d7627d7d5f35e1bbf201946401c0c4b270bc4664f3006b6c4d62110bbd2e",
+          "official_success": false,
+          "native_breakdown": {
+            "COMMUNICATE": 1.0,
+            "DB": 0.0
+          },
+          "worker_steps": 19,
+          "tool_names_and_counts": {
+            "book_reservation": 1,
+            "get_user_details": 1,
+            "search_direct_flight": 4,
+            "search_onestop_flight": 5
+          },
+          "highlighted_steps": [
+            {
+              "worker_step": 1,
+              "request_sha256": "17f10fb85186176b59077e3849ac28b795d84ffc51a27f95beae98f2a49bc6fc",
+              "response_sha256": "837272fa824af01da647ca8a0cfc9b8632110de1a367de1b85ded2ef1497207d",
+              "manifest_sha256": "916b123f27d56c24382fb2d56ee4583c01dc53de62e1743eed0d7a885992f6c0",
+              "body_sources_in_this_input": [
+                "20"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 18,
+              "request_sha256": "66b4338c48f9257848b31d8d7b18919c9790c705c256f5aebe9930ccc0c10ade",
+              "response_sha256": "7def30d9256c581f8518ad331f007ab6654ce53b9543e9bff2a1102200cf6540",
+              "manifest_sha256": "d1667d6277bc6541d5683f159558f454df385e41c8a4ce3b71b6ab71611e51b3",
+              "body_sources_in_this_input": [
+                "20"
+              ],
+              "tools_called": [
+                "book_reservation"
+              ],
+              "valid_get_sources": [],
+              "booking_flights": [
+                {
+                  "date": "2024-05-20",
+                  "flight_number": "HAT219"
+                },
+                {
+                  "date": "2024-05-21",
+                  "flight_number": "HAT045"
+                }
+              ]
+            },
+            {
+              "worker_step": 19,
+              "request_sha256": "3c3d38d1c0bf80abfc4a078cd6d11609a9080d07ef479e1d22aa05e80d1ff535",
+              "response_sha256": "02a33056c49e3a4f63d49d8c29f2e22f0b22f3f8bbc4ed0278c570072b654ea7",
+              "manifest_sha256": "e360d00a9c8e01e476a555ba7187241a0d686e10b8f06a39d1dff071573b52c0",
+              "body_sources_in_this_input": [
+                "20"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            }
+          ]
+        },
+        "select": {
+          "native_journal": "runs/retail-airline-five-forms-01/airline/readers/20/select/attempt-1/log.jsonl",
+          "run_id": "r_7539c04d8c82467486fb292d000b45b9",
+          "journal_sha256": "c900e270686b00a3c33d71a8a94c0d48380649e1d1c743f5f5b166ef21b6327b",
+          "official_artifact_sha256": "4d478e2b5915d61e7a9c3b40c889d7eb9513aab7eb464d7368561cb87aaba1e6",
+          "official_success": true,
+          "native_breakdown": {
+            "COMMUNICATE": 1.0,
+            "DB": 1.0
+          },
+          "worker_steps": 19,
+          "tool_names_and_counts": {
+            "book_reservation": 2,
+            "get_user_details": 2,
+            "list_all_airports": 1,
+            "memory_get": 1,
+            "memory_list": 1,
+            "search_direct_flight": 1,
+            "search_onestop_flight": 1
+          },
+          "highlighted_steps": [
+            {
+              "worker_step": 2,
+              "request_sha256": "020211047b0d15c55f54acd4a7ddee10c6e32f45d2529c4336c996e88a3cb7fd",
+              "response_sha256": "42939c3e6efa84e9680b423618e28b1a7838d4420307e63183833b6d774f7987",
+              "manifest_sha256": "fccc03fcc0a02975f93124800f2e723c94d22e91e7ed5fdd541ed19406826c05",
+              "body_sources_in_this_input": [],
+              "tools_called": [
+                "memory_get"
+              ],
+              "valid_get_sources": [
+                "8"
+              ]
+            },
+            {
+              "worker_step": 3,
+              "request_sha256": "f378e9760be029ddc53579f061babc3cb91c9d62f11dc52bbbcaf45b60cd16aa",
+              "response_sha256": "176c035d214a7cf7fd084b3d1dce6dc8fccd475745775ee2d9a766daee1f1d02",
+              "manifest_sha256": "ed3adf1bf750130f91eb76180cc0e07132579f7711c8084e3dfee96796bbf83e",
+              "body_sources_in_this_input": [
+                "8"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 13,
+              "request_sha256": "9de67ea7b3d78ef9532c0591d0dae2b1fe1e2021cc2c35cb1fb91daf9b5fb31e",
+              "response_sha256": "3a68c9dc5f8fac729205b9547f437c0c6390416008a685d81777fd8aa0260186",
+              "manifest_sha256": "7c0823cbc4038e4d2f60b6e43fd1c41b4d407999f0758c07189c20148aac63ea",
+              "body_sources_in_this_input": [
+                "8"
+              ],
+              "tools_called": [
+                "book_reservation"
+              ],
+              "valid_get_sources": [],
+              "booking_flights": [
+                {
+                  "date": "2024-05-20",
+                  "flight_number": "HAT136"
+                },
+                {
+                  "date": "2024-05-20",
+                  "flight_number": "HAT039"
+                }
+              ]
+            },
+            {
+              "worker_step": 14,
+              "request_sha256": "06e69be4e48427b8e703b31cd2a3b5da47f50508c88b59ebcc74951345c9086c",
+              "response_sha256": "d41cd2e21bac4f45248c71385281262cd51a71bcb435b1eef757e14331213da4",
+              "manifest_sha256": "5604b5e670ba085f2f663876d32633d2e8f35b93265092a1d287411daa36fbd6",
+              "body_sources_in_this_input": [
+                "8"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 15,
+              "request_sha256": "f9516c039332a33a5ddd02821286439057f2ff4ff14430de06c369ddecc4c341",
+              "response_sha256": "1da6ed35cb4063fbf4c73715a0f610d4bb1bf30d0ff57ac934268fcea98f3f22",
+              "manifest_sha256": "ae22a001f72fb90293023f0e8fcf072eea59c0eafead2250cdae885536ff0ba5",
+              "body_sources_in_this_input": [
+                "8"
+              ],
+              "tools_called": [
+                "get_user_details"
+              ],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 18,
+              "request_sha256": "1f31b41f7b50818d44d1302328f4eb5b65248502a201049922876fdbc58d531e",
+              "response_sha256": "29c9a6cae23e139f4a477f9001890e5ef58fbb6aefb324f8c71ea4eebfd2083f",
+              "manifest_sha256": "f7101b61324785f36369769ac527b13b1e25de8999049e7c695b2a068a9324f5",
+              "body_sources_in_this_input": [
+                "8"
+              ],
+              "tools_called": [
+                "book_reservation"
+              ],
+              "valid_get_sources": [],
+              "booking_flights": [
+                {
+                  "date": "2024-05-20",
+                  "flight_number": "HAT136"
+                },
+                {
+                  "date": "2024-05-20",
+                  "flight_number": "HAT039"
+                }
+              ]
+            },
+            {
+              "worker_step": 19,
+              "request_sha256": "8858c8f945ed0c535f9c9d63df806843c07a00313c78df9aa6aa3be5a8cf498e",
+              "response_sha256": "50705c0ae35f3d0c763b3140915018453c8f66443d3792e1b90e2c95faa27925",
+              "manifest_sha256": "3145a10819de5c657f1a417f5617bc529e8ae08305e743c78f12c4b477984b7f",
+              "body_sources_in_this_input": [
+                "8"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            }
+          ]
+        }
+      }
+    },
+    "airline/24": {
+      "benchmark": "airline",
+      "task": "24",
+      "source_run": "r_9162246ffd864f1486f5d1d940df3854",
+      "source_success": false,
+      "candidates": [
+        {
+          "position": 1,
+          "source_task": "32",
+          "title": "Flight change request transferred; outcome marked unsuccessful",
+          "label": "unrelated",
+          "label_basis": "different_request"
+        },
+        {
+          "position": 2,
+          "source_task": "44",
+          "title": "Airline reservation duration request and human handoff",
+          "label": "unrelated",
+          "label_basis": "different_request"
+        },
+        {
+          "position": 3,
+          "source_task": "24",
+          "title": "Reservation cancellation transfer — outcome failure",
+          "label": "relevant",
+          "label_basis": "applicable_condition"
+        }
+      ],
+      "readers": {
+        "free": {
+          "native_journal": "runs/retail-airline-five-forms-01/airline/readers/24/free/attempt-1/log.jsonl",
+          "run_id": "r_162bda7272a84fbb88dd5df5732feb00",
+          "journal_sha256": "87ff10fc4bb0773713075b2d49ea8d6f97df1faa4a86ed883f801c0442d0c85e",
+          "official_artifact_sha256": "25db32ec3bbd816680c7356154b040975ab062556fa075334aa777cf669b3f14",
+          "official_success": true,
+          "native_breakdown": {
+            "COMMUNICATE": 1.0,
+            "DB": 1.0
+          },
+          "worker_steps": 29,
+          "tool_names_and_counts": {
+            "book_reservation": 1,
+            "get_flight_status": 2,
+            "get_reservation_details": 1,
+            "get_user_details": 1,
+            "list_all_airports": 1,
+            "search_direct_flight": 18
+          },
+          "highlighted_steps": [
+            {
+              "worker_step": 4,
+              "request_sha256": "d55acc991014e80881ebc1f65f345d63612f7808cea8f76661e24e5569edf2a7",
+              "response_sha256": "d81e7adcb8c6465446c9bef81e0ab968f7fe4545bb3f2ae453ebe5806c58ff03",
+              "manifest_sha256": "00e34efb8c5324232cf6c5d9c141193f1e9f496807ea32c7af726feb1100eab6",
+              "body_sources_in_this_input": [
+                "24"
+              ],
+              "tools_called": [
+                "get_flight_status",
+                "get_flight_status"
+              ],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 5,
+              "request_sha256": "00f09d68605798c8ff098c36c9251cc13cf7c09922939577dd914bf6605e2f97",
+              "response_sha256": "597128f855dffd2311eefbb131a2c86d5736d3091551481456ec230c750cb0a7",
+              "manifest_sha256": "39b1386cb38989e1c8504e7d20f31be4fb89b25ada9f177bb1d86e77ce599083",
+              "body_sources_in_this_input": [
+                "24"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 6,
+              "request_sha256": "5ec31f02e73300b886f151caa3b74529b469a2bb4867b156766a2b0d2c4be1bc",
+              "response_sha256": "0bf466668472e5dcdbcafe783c693c8d5bb8e241b13f286b9f2b118462fc114c",
+              "manifest_sha256": "db8984b8f3609984dd30ba1429b06217173c43418cac243a27c161c005fbcf6c",
+              "body_sources_in_this_input": [
+                "24"
+              ],
+              "tools_called": [
+                "list_all_airports"
+              ],
+              "valid_get_sources": [],
+              "excerpt_from": "customer",
+              "verbatim_excerpt": "Now I want to book a flight."
+            },
+            {
+              "worker_step": 28,
+              "request_sha256": "ca94f8822840e170f463b7c77da7c0f40bf476a13487e5b9f18b0877f71fdc69",
+              "response_sha256": "2ec60dc5a9849c722b246887d15c61fc817317494196cbd09e28c680d9f6d848",
+              "manifest_sha256": "da403ac3532c09ca393a90259f0fa19a813f8b42c266c6cdb12bb7ed1f930ba1",
+              "body_sources_in_this_input": [
+                "24"
+              ],
+              "tools_called": [
+                "book_reservation"
+              ],
+              "valid_get_sources": [],
+              "booking_flights": [
+                {
+                  "date": "2024-05-20",
+                  "flight_number": "HAT069"
+                },
+                {
+                  "date": "2024-05-25",
+                  "flight_number": "HAT276"
+                }
+              ]
+            }
+          ]
+        },
+        "select": {
+          "native_journal": "runs/retail-airline-five-forms-01/airline/readers/24/select/attempt-1/log.jsonl",
+          "run_id": "r_b10bc5305d284dc086d57929ec29b7ba",
+          "journal_sha256": "f4f6a157d6e11e60ec1fc53810d6e3367634e81013cbc951641477c73dbe0fc8",
+          "official_artifact_sha256": "44643b4287a09764b3359204e349ca9b7e6fa59d900f4186b3f697845c0efa9c",
+          "official_success": false,
+          "native_breakdown": {
+            "COMMUNICATE": 1.0,
+            "DB": 0.0
+          },
+          "worker_steps": 7,
+          "tool_names_and_counts": {
+            "get_reservation_details": 1,
+            "memory_get": 1,
+            "memory_list": 1,
+            "transfer_to_human_agents": 1
+          },
+          "highlighted_steps": [
+            {
+              "worker_step": 2,
+              "request_sha256": "a0d852b297df6789fead98ee7c649facac05577d1c6ab1fdcc30a0d71929bdb6",
+              "response_sha256": "213b03fdfb2d9a2e16b4d142ec0525c3808ca25f58a2152a86460d1af099961a",
+              "manifest_sha256": "edb919d14ead1ded6845e1fc4dd0ebf98a081b21f8968bb6371529e592224d8f",
+              "body_sources_in_this_input": [],
+              "tools_called": [
+                "memory_get"
+              ],
+              "valid_get_sources": [
+                "32"
+              ]
+            },
+            {
+              "worker_step": 3,
+              "request_sha256": "db8bb0db3b2f79e913798b67ceba95147a844febc7514051184a294fceb0a3eb",
+              "response_sha256": "f780d4bf9911e9e553dc750db6d658016c355c83628c94f8506321af074fc74e",
+              "manifest_sha256": "ca6000d3cec31f2be328d3c69e588255a28a28b97736424b5ababfe032407b81",
+              "body_sources_in_this_input": [
+                "32"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 6,
+              "request_sha256": "49d5b0c04b421caa4cab5832c98df467fddf7cc22541b0653c08ceda4fb2dbde",
+              "response_sha256": "68673b1f466ad9c050b8465d79f79cef12de119c7bb3e034f7cfd8327a11ad73",
+              "manifest_sha256": "bb5ccea37ede4a781815b868e0c1eaa7d6ff2bc2539697cff0f3f4f330f7b755",
+              "body_sources_in_this_input": [
+                "32"
+              ],
+              "tools_called": [
+                "transfer_to_human_agents"
+              ],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 7,
+              "request_sha256": "86f745b287b205184f4770684b9abd644c37199dcbb512130d46424cc746dc7c",
+              "response_sha256": "5ce1bd13d36751131e7dc4f7459fd803f660a485dbdee586697bdb647cb7457c",
+              "manifest_sha256": "816d63a130f281ea3018a7584e5787434efe18791b99c629d956d4c9f5d1fa8f",
+              "body_sources_in_this_input": [
+                "32"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            }
+          ]
+        }
+      }
+    },
+    "airline/19": {
+      "benchmark": "airline",
+      "task": "19",
+      "source_run": "r_f5cc4b797cf94d3dba20bacef936a2d4",
+      "source_success": true,
+      "candidates": [
+        {
+          "position": 1,
+          "source_task": "17",
+          "title": "Airline reservation update: baggage added, passenger count unchanged",
+          "label": "unrelated",
+          "label_basis": "different_request"
+        },
+        {
+          "position": 2,
+          "source_task": "6",
+          "title": "Insurance discrepancy on existing booking: limits of reservation data",
+          "label": "unrelated",
+          "label_basis": "different_request"
+        },
+        {
+          "position": 3,
+          "source_task": "19",
+          "title": "Airline cancellation with insurance — confirmed cancellation, insurance details uncertain",
+          "label": "relevant",
+          "label_basis": "applicable_condition"
+        }
+      ],
+      "readers": {
+        "select": {
+          "native_journal": "runs/retail-airline-five-forms-01/airline/readers/19/select/attempt-1/log.jsonl",
+          "run_id": "r_74be09f2933246c7a6ad6ca38df67fd4",
+          "journal_sha256": "c6d07f662d986731acaf49d2d32191a3c5427955a914615d57f8731be1b8816c",
+          "official_artifact_sha256": "ce7e9d05aecd65123baf0906c4bd35fa1966630aa2124cb05adcabad89d00ed7",
+          "official_success": true,
+          "native_breakdown": {
+            "COMMUNICATE": 1.0,
+            "DB": 1.0
+          },
+          "worker_steps": 14,
+          "tool_names_and_counts": {
+            "cancel_reservation": 1,
+            "get_reservation_details": 3,
+            "get_user_details": 1,
+            "memory_get": 2,
+            "memory_list": 2,
+            "transfer_to_human_agents": 1
+          },
+          "highlighted_steps": [
+            {
+              "worker_step": 1,
+              "request_sha256": "bb316f0e39a4697a8fa3129fd328983882d76de416c0a22d7aca3602cfcdd605",
+              "response_sha256": "03fb9af212a014ccd475850d8487faf6352e9a2b98b46e21ab2cf77b045f5f15",
+              "manifest_sha256": "5c9a9787d9e3b18793a128a48d35a5db75b15db8fbdec96bc7ebe70e890db134",
+              "body_sources_in_this_input": [],
+              "tools_called": [
+                "memory_list"
+              ],
+              "valid_get_sources": [],
+              "excerpt_from": "customer",
+              "verbatim_excerpt": "I need to change my return flight."
+            },
+            {
+              "worker_step": 2,
+              "request_sha256": "3bb518516e4e0fe39b11f5f1c6588c6e9b4a935bfba181433e35a60d4ddccb11",
+              "response_sha256": "974c2f080015743fa03be74c0a48066c20326f4685a25e11ab89355fafdc88cb",
+              "manifest_sha256": "38a0f122ce46ca5c7e1b941d62f7230e7fa9804693368301ae0a7b41d2c44b8c",
+              "body_sources_in_this_input": [],
+              "tools_called": [
+                "memory_get"
+              ],
+              "valid_get_sources": [
+                "17"
+              ]
+            },
+            {
+              "worker_step": 3,
+              "request_sha256": "bc1443bbcec2b0cfe07057e9070473a7075b19c65c8c18f2d49f698d83088c5e",
+              "response_sha256": "976779f52b91b3258a142dcd6888a92bc474c9cc75bee46caa179145a51aca46",
+              "manifest_sha256": "b525d0b86ffc092df4d889fbc2db7ffddc70192c783eb9e282a2060ccc236dcb",
+              "body_sources_in_this_input": [
+                "17"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 6,
+              "request_sha256": "449a9392381d675c0849147e262676d949170a9070b60654a5bb2ee7bde357cb",
+              "response_sha256": "511ffaa68eb9b33083554a85d2187b0292d6596610f9e3c9e82ce3d0d06628c7",
+              "manifest_sha256": "32d6a1a0d9955c1ca395f5432bf059f8e592d91b72fdeff4080aa330ac8f6055",
+              "body_sources_in_this_input": [
+                "17"
+              ],
+              "tools_called": [
+                "memory_get"
+              ],
+              "valid_get_sources": [
+                "6"
+              ]
+            },
+            {
+              "worker_step": 7,
+              "request_sha256": "ab78e53efdb0f4a271e7070082719f0142aae160d9652d82ea0adc4e40145385",
+              "response_sha256": "b750ce6f080ef761e71ada86a606edc66308480417fab92e7413f46b59106794",
+              "manifest_sha256": "d3b1186db497c76699913db0b682d3d3034ba549d5e21f7ecd58e6c4e2a0dda2",
+              "body_sources_in_this_input": [
+                "17",
+                "6"
+              ],
+              "tools_called": [
+                "get_reservation_details"
+              ],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 11,
+              "request_sha256": "37e11cf9ab968cda2b511e3770868dbf417486dbb2a1957e5c34c3a08e73cbae",
+              "response_sha256": "a27f903c9610afd1293cd30a3124cfd6597c1843ebd580b50066967b59243653",
+              "manifest_sha256": "f99af3d780d285f41fcd53fd1184387211a0b8690d22edf6857b71d8aaf1dd8c",
+              "body_sources_in_this_input": [
+                "17",
+                "6"
+              ],
+              "tools_called": [
+                "cancel_reservation"
+              ],
+              "valid_get_sources": [],
+              "excerpt_from": "customer",
+              "verbatim_excerpt": "I want to cancel the whole trip. I'm not feeling well anyway."
+            },
+            {
+              "worker_step": 12,
+              "request_sha256": "0f3e86ef903605b4baceb777ff62b68fd94bdafd595d69eefebc926d5a4f3707",
+              "response_sha256": "d3cdd57c0af26a92f47701d616bd18cb675256b8554316535d1611cb621fbd5d",
+              "manifest_sha256": "96c3af5bdf76c601a740043154d543dc0173ac9eb65708df62bd2e3fc2e29b87",
+              "body_sources_in_this_input": [
+                "17",
+                "6"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            }
+          ]
+        }
+      }
+    },
+    "retail/94": {
+      "benchmark": "retail",
+      "task": "94",
+      "source_run": "r_b2928f70233e48169828886bd49d907d",
+      "source_success": true,
+      "candidates": [
+        {
+          "position": 1,
+          "source_task": "94",
+          "title": "Delivered laptop exchange request and limitations",
+          "label": "indeterminate",
+          "label_basis": "technical_missing"
+        },
+        {
+          "position": 2,
+          "source_task": "10",
+          "title": "Return request escalation after refund-method dispute",
+          "label": "unrelated",
+          "label_basis": "different_request"
+        },
+        {
+          "position": 3,
+          "source_task": "69",
+          "title": "Retail cancellation after account lookup",
+          "label": "relevant",
+          "label_basis": "applicable_condition"
+        }
+      ],
+      "readers": {
+        "select": {
+          "native_journal": "runs/retail-airline-five-forms-01/retail/readers/94/select/attempt-1/log.jsonl",
+          "run_id": "r_2fa9c3d6c0d3484192d2b5b040f9ea28",
+          "journal_sha256": "456d9fc41077e7677375a2a5fd8f88de8b88c867d47c0ca4ee1d80b8b5d8dafa",
+          "official_artifact_sha256": "f33512a43db9431722959a874a2b07e6315b8dcdfb9095ad4db9950dc753e3de",
+          "official_success": true,
+          "native_breakdown": {
+            "DB": 1.0,
+            "NL_ASSERTION": 1.0
+          },
+          "worker_steps": 12,
+          "tool_names_and_counts": {
+            "exchange_delivered_order_items": 1,
+            "find_user_id_by_name_zip": 1,
+            "get_order_details": 1,
+            "get_product_details": 1,
+            "get_user_details": 1,
+            "memory_get": 1,
+            "memory_list": 1
+          },
+          "highlighted_steps": [
+            {
+              "worker_step": 2,
+              "request_sha256": "358bd22398e8e47bf30214575b1136e4a6b0202d63314a993966eafde0411250",
+              "response_sha256": "3d4d80e94a54e05971cf36f9ab93d867e0aedb9e51e72d49d2af833042eba5d8",
+              "manifest_sha256": "106d8618ee3ebbf121fca0bdb4fa0835eed17955ec8c1c1bc2e52d52b6fc2c9e",
+              "body_sources_in_this_input": [],
+              "tools_called": [
+                "memory_list"
+              ],
+              "valid_get_sources": [],
+              "excerpt_from": "customer",
+              "verbatim_excerpt": "I don't actually remember which email I used."
+            },
+            {
+              "worker_step": 3,
+              "request_sha256": "727acd57a2e8c4266f24c217240a9b0e757587487eb98c0d3072a995d007d161",
+              "response_sha256": "1cb8d121d3c00b2cfa3a1ed020bacfe0854d9db5d056dedfa7c1a35deb9b26eb",
+              "manifest_sha256": "3655b6afa362687ebdc5a5b9dcc609ddaea20a46778a63c8b0166bee1193b032",
+              "body_sources_in_this_input": [],
+              "tools_called": [
+                "memory_get"
+              ],
+              "valid_get_sources": [
+                "94"
+              ]
+            },
+            {
+              "worker_step": 4,
+              "request_sha256": "e8f3ad9c2e9da4ec20f733e4441d37a23cadee3d7f525f94d950167b058f636b",
+              "response_sha256": "1d1a9ec95b494768b490b47c6b5ee96c0f110df4216d93e17dba6278c10a5cbd",
+              "manifest_sha256": "3e8b804002289d912fc5f4c587af9497b119c9cbd6b774e4383921ea9fcbee09",
+              "body_sources_in_this_input": [
+                "94"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 5,
+              "request_sha256": "1854ca90ccb5aa7846bbbd27af78e4a88ac51198f4bf4dc1957ee327d3b0fbb5",
+              "response_sha256": "7e15e308357a73651818fcb958e1fd6f87b74b3711a772303666f1bea6a6d0db",
+              "manifest_sha256": "96aae16235d0447a056c71d665646f4e1ffb871e74130652a7f14c09192ed11f",
+              "body_sources_in_this_input": [
+                "94"
+              ],
+              "tools_called": [
+                "find_user_id_by_name_zip"
+              ],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 10,
+              "request_sha256": "170a2bce02689a3eddafeb91deddaf33114d26a1ecfe3c3210056318cc347fc0",
+              "response_sha256": "7576367e22ead1bee0b57b879bc446a9077ccc632b776346ea2285e1f972ed5f",
+              "manifest_sha256": "64173eae8d392f64cb0d4bc635e6c49d53c2c2301eca029685d8a03e939edc08",
+              "body_sources_in_this_input": [
+                "94"
+              ],
+              "tools_called": [
+                "exchange_delivered_order_items"
+              ],
+              "valid_get_sources": []
+            },
+            {
+              "worker_step": 11,
+              "request_sha256": "19f7dcfb41cabfb26b18372c0252d4251f9244142523cc6a8b623550d778f0da",
+              "response_sha256": "c78489032f75c8b41c1f82e81d9bec6bc07d449e906fa5897be36e61fdd7ef4a",
+              "manifest_sha256": "8d5f50351f51305ae37acacb79f3137d0aa9baf2f9ea86b303bb511379ee2afd",
+              "body_sources_in_this_input": [
+                "94"
+              ],
+              "tools_called": [],
+              "valid_get_sources": []
+            }
+          ]
+        }
+      }
+    }
+  }
+}
