@@ -1,6 +1,16 @@
 # 문서 안내
 
-연구·방법·구현의 기준 문서를 역할별로 관리한다. 과거 초안 여러 개를 동시에 현재 설계로 사용하지 않는다.
+## 발표와 공식 벤치 결과
+
+| 찾을 내용 | 문서 |
+| --- | --- |
+| 최종 발표와 저장·조회 정책별 성적 | [발표자료 v0.5 (PPTX)](presentations/20261129-memory-policy-v0.5.pptx) · [실험 개요와 결과표](../README.md) |
+| 공식 리테일·항공의 다섯 기억 형식과 필수 조회 | [과제별 성공·실패, 조회 시점, 토큰·업무 호출](reports/20261129-retail-airline-five-forms.md) |
+| BFCL V4 함수 호출 필요성 판단 256문항 | [전체 결과와 비용](reports/20261129-bfcl-five-forms-256.md) · [먼저 수행한 45문항](reports/20261129-bfcl-five-forms-45.md) |
+| 뱅킹을 포함한 앞선 네 벤치의 사실형·교훈형 및 자기·혼합 기억 비교 | [공식 벤치 회고](reports/20261129-official-benchmark-retrospective.md) · [성패 전환별 분석](reports/20261129-own-mixed-transition-diagnosis.md) |
+| 항공·뱅킹에서 에이전트가 스스로 조회를 시작했는지 | [선택적 조회 실험](reports/20261129-optional-transfer.md) |
+
+## 연구와 설계
 
 | 읽을 내용 | 문서 |
 | --- | --- |
@@ -17,6 +27,12 @@
 | 모듈·도구·은행·벤치·상태·오류·재개 | [상세 설계](design/architecture.md) |
 | 단일 원본 로그·요청 출처·혼합 호출·v1.1 기준 | [코어 계약](design/core-contracts.md) |
 | 실제 입력·원본·사용량·채점·결측의 기록 | [기록 설계](design/recording.md) |
+
+## 구현과 재현
+
+| 읽을 내용 | 문서 |
+| --- | --- |
+| 실험 계획 작성, 과제 배정, 실행과 점수표 | [선언형 실험 계획과 공용 실행기](development/study-plans.md) |
 | 구현 순서와 단계별 완료 기준 | [개발 계획](development/roadmap.md) |
 | 과거 재현과 현재 코드 분리·journal 성능·공통 실행 기능·다음 기억 실험의 개선 순서 | [실험 계층 개선안](development/experiment-layer-improvement-plan.md) |
 | 고정 분석 commit·전용 환경·입력 사본으로 과거 세 실험을 재검증 | [과거 실험 재현 실행](development/historical-reproduction.md) |
@@ -29,6 +45,12 @@
 | 첫 구현 명세·가짜 실행·행동 검증의 요구 | [첫 구현 작업](development/first-implementation.md) |
 | 구현한 파일 코어·합성 실행 명령·검증 범위와 한계 | [오프라인 코어](development/offline-core.md) |
 | 실제 OpenRouter·Luna·τ² 단일 과제 연결과 사용량/비용 | [연결 확인](development/tau2-connection.md) |
+
+## 초기 실험과 개발 기록
+
+| 읽을 내용 | 문서 |
+| --- | --- |
+| 공식 리테일 과제에서 무기억·빈 기억 대조와 반복 간 변동 | [40과제 분석](reports/20261119-retail-full-forms.md) · [66과제 확장](reports/20261120-retail-sample-expansion.md) |
 | 발표·보고서의 네 장 구성 | [보고서 구성](handoff/report-outline.md) |
 | 실제 파일럿 결과의 해석·우선 보완·다음 2주 산출물 | [진행 보고서와 2주 계획](reports/20261114-progress-and-two-week-plan.md) |
 | 기존 9회 실행의 거절 설명·이관 근거·대안 제안 검토 | [업무 행동 사례 검토](reports/20261114-tau2-case-review.md) |
@@ -45,9 +67,14 @@
 | 세 과제·네 조건 48회 결과·실패 경로·시나리오 제시·한계 | [전달 비교 결과](reports/20261114-tau2-delivery-development-results.md) |
 | 자율 조회 0회의 도구 노출·원응답·라우팅·설계 가설 재점검 | [기억 조회 진단](reports/20261114-memory-retrieval-diagnosis.md) |
 | 실행 전에 고정한 과제·조건·은행·예산과 분석 범위 | [개발 파일럿 프로토콜](research/delivery-development-pilot.md) |
+
+## 출처와 보관 자료
+
+| 읽을 내용 | 문서 |
+| --- | --- |
 | 가져온 자료와 원본 연결·변환·제외 이유 | [이관 내역](migration.md) |
 | 기존 문헌 조사 표의 범위 | [문헌 자료](references/README.md) |
 | 이전 datasets·설계 자료의 보관 범위·라벨 의미·재사용 | [데이터 보관 안내](data/legacy-datasets.md) |
 | 팀 Google Drive의 실행 원본·압축 해시·다운로드와 복원 | [팀 원본 공유 안내](data/team-run-sharing.md) |
 
-설정 초안은 [protocols](../protocols/README.md), 형식 계약은 [schemas](../schemas/README.md), 합성 예시는 [tests](../tests/README.md)에 있다. 실제 무기억 연결 확인은 있으며 기억 정책 효과의 실증은 아직 없다.
+날짜별 실험과 재현 절차는 각 보고서에 있다. [전체 보고서](reports/) · [실험 설정](../protocols/README.md) · [형식 계약](../schemas/README.md) · [테스트 안내](../tests/README.md)
