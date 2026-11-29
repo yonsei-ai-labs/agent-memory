@@ -992,13 +992,31 @@ def _write_csv(path, rows):
                              for k, v in row.items()})
 
 
+def _transition_effort_rows(domain, summary):
+    rows = []
+    for endpoint, view in (("registered", summary), ("supplemented", summary["supplemented"])):
+        policies = [("no_memory", arm, info) for arm, info in view["arms"].items()]
+        policies.append(("free", "select", view["select_minus_free"]))
+        for reference, target, info in policies:
+            for transition in TRANSITIONS:
+                cell = info["transitions"][transition]
+                row = dict(benchmark=domain, endpoint=endpoint, reference=reference, target=target,
+                           transition=transition, graded_pairs=cell["count"])
+                for metric in METRICS:
+                    values = cell["measurements"]["delta_" + metric]
+                    for name in ("n", "median", "mean"):
+                        row[name + "_delta_" + metric] = values[name]
+                rows.append(row)
+    return rows
+
+
 def analyze(workspace, output, *, workers=4, allow_incomplete=False):
     workspace, output = Path(workspace).resolve(), Path(output).resolve()
     protocol = workspace / "protocols/diagnostics" / (STUDY + ".json")
     spec = read(protocol)
     require(workers >= 1 and spec["id"] == STUDY, "Invalid worker count or study")
     old, review, provenance = _baseline_inputs(workspace, spec)
-    all_rows, all_candidates, all_pairs, all_supplements = [], [], [], []
+    all_rows, all_candidates, all_pairs, all_supplements, effort_rows = [], [], [], [], []
     summary = dict(format="retail-airline-five-form-policy-analysis/v1", study=STUDY,
                    protocol_sha256=digest(protocol.read_bytes()), baseline_inputs=provenance, benchmarks={},
                    units=dict(token_scope="Worker and user simulator from first worker request; excludes opening generation and grading.",
@@ -1015,6 +1033,7 @@ def analyze(workspace, output, *, workers=4, allow_incomplete=False):
         all_candidates.extend(candidates)
         all_pairs.extend(pairs)
         all_supplements.extend(supplements)
+        effort_rows.extend(_transition_effort_rows(domain, local))
         summary["benchmarks"][domain] = local
     summary["original_complete"] = all(v["reader_stage_complete"] for v in summary["benchmarks"].values())
     summary["complete"] = all(v["supplemented_stage_complete"] for v in summary["benchmarks"].values())
@@ -1028,7 +1047,7 @@ def analyze(workspace, output, *, workers=4, allow_incomplete=False):
         tmp = Path(temp)
         files = {}
         datasets = [("reader-allocations.csv", all_rows), ("candidate-relevance.csv", all_candidates),
-                    ("free-vs-select-pairs.csv", all_pairs)]
+                    ("free-vs-select-pairs.csv", all_pairs), ("transition-effort.csv", effort_rows)]
         if all_supplements:
             datasets.append(("technical-supplements.csv", all_supplements))
         for name, entries in datasets:
