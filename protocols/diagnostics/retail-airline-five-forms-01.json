@@ -1,0 +1,93 @@
+{
+  "format": "agent-memory-native-experience-choice/v1",
+  "id": "retail-airline-five-forms-01",
+  "model_profile": {
+    "path": "protocols/models/project-standard-v1.json",
+    "sha256": "ef0ed266db31f8ed8fca4fb6321ae2907efb7755088d6f038e710e862f1f0da3"
+  },
+  "first_pass_release": {
+    "path": "artifacts/studies/own-mixed-round1/writer-sources.json",
+    "sha256": "7180fb08bc401cd12889eb286736d13a66ecb58784b8275fac6767e45d320a53"
+  },
+  "form_plan": {
+    "path": "protocols/studies/fresh/fresh-retail-r2.json",
+    "sha256": "ea8c40115755037afe01b3ce1148945176c8df56026ecfe17e197d2a9bc3af47"
+  },
+  "lookup_instruction": {
+    "path": "protocols/instructions/retail-airline-experience-lookup-v1.json",
+    "sha256": "2f49a7c41ab4cf790624836e640b71847281c53712a1706fddd863a0eefa0b3b"
+  },
+  "preload_notice": "The following memory comes from prior experience handling similar customer-support tasks.",
+  "forms": [
+    "fact",
+    "episode",
+    "procedure",
+    "lesson",
+    "free"
+  ],
+  "arms": [
+    "fact",
+    "episode",
+    "procedure",
+    "lesson",
+    "free",
+    "select"
+  ],
+  "selection_form": "free",
+  "candidate_count": 3,
+  "selection_required": true,
+  "primary_comparison": [
+    "free",
+    "select"
+  ],
+  "max_usd": "10.00",
+  "retry_http": [
+    429,
+    500,
+    502,
+    503,
+    504
+  ],
+  "retry_cooldown_seconds": [
+    30,
+    120,
+    600
+  ],
+  "max_attempts_per_slot": 3,
+  "benchmarks": {
+    "retail": {
+      "count": 114,
+      "plan": {
+        "path": "protocols/studies/cohort/own-mixed-retail-01.json",
+        "sha256": "f45ae1f7b8921b64dfca9c4a5c06397e5f6d22a9761b2808beca9f9a69dfc7c7"
+      },
+      "source_registration": {
+        "path": "runs/own-mixed-retail-01/registration.json",
+        "sha256": "92d58b3f3d5dec6701179f5a3eb76d4cb88cce9e266d605babe973e06518984e"
+      },
+      "writer_max_usd": "1.50",
+      "relevance_max_usd": "0.85",
+      "reader_max_usd": "4.90",
+      "writer_concurrency": 5,
+      "relevance_concurrency": 4,
+      "reader_concurrency": 8
+    },
+    "airline": {
+      "count": 50,
+      "plan": {
+        "path": "protocols/studies/cohort/own-mixed-airline-01.json",
+        "sha256": "1fcd47556c27293e12be64aefd1d85ac1ac46c0a1586f7bf3add63f19ce1662d"
+      },
+      "source_registration": {
+        "path": "runs/own-mixed-airline-01/registration.json",
+        "sha256": "45565018919f24a084d587a3425f32d97667ad347d9427716c578174b8ccd0ab"
+      },
+      "writer_max_usd": "0.70",
+      "relevance_max_usd": "0.45",
+      "reader_max_usd": "1.60",
+      "writer_concurrency": 3,
+      "relevance_concurrency": 3,
+      "reader_concurrency": 5
+    }
+  }
+}
