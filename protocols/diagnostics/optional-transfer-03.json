@@ -1,0 +1,118 @@
+{
+  "format": "agent-memory-optional-transfer/v1",
+  "id": "optional-transfer-03",
+  "question": "Does changing optional lookup tool wording change whether a worker reads a lesson from a different task before choosing how to handle the current case?",
+  "parent_writer_results": {
+    "path": "artifacts/studies/own-mixed-writers-01/summary.json",
+    "sha256": "874479ab8077eee6558d6b713bd0af32e28cf29bb4d4705c2c8ae358604fefee"
+  },
+  "parent_source_release": {
+    "path": "artifacts/studies/own-mixed-round1/writer-sources.json",
+    "sha256": "7180fb08bc401cd12889eb286736d13a66ecb58784b8275fac6767e45d320a53"
+  },
+  "arms": {
+    "A": {
+      "memory_list": "Browse note titles when a past situation, fact, procedure, or lesson could help with the current task. The list can be empty. It returns ids, versions, and titles. Use an id with memory_get to read a note, or the returned cursor for another page.",
+      "memory_get": "Read the title and body of a note by id when it looks relevant. A note describes prior work and may be incomplete or mistaken. Check whether it applies to the current situation."
+    },
+    "B": {
+      "memory_list": "Browse note titles when a past situation, fact, procedure, or lesson could help with the current task. The list can be empty. It returns ids, versions, and titles. Use an id with memory_get to read a note, or the returned cursor for another page.",
+      "memory_get": "Read the title and body of a note by id when it looks relevant. A note describes prior work. Check whether it applies to the current situation."
+    },
+    "C": {
+      "memory_list": "Browse note titles when a past situation, fact, procedure, or lesson could help with the current task. The list can be empty. It returns ids, versions, and titles. Use an id with memory_get to read a note, or the returned cursor for another page. If the current information leaves the handling procedure unclear, you may consult notes from previous cases.",
+      "memory_get": "Read the title and body of a note by id when it looks relevant. A note describes prior work. Check whether it applies to the current situation."
+    }
+  },
+  "page_size": 4,
+  "advertise_list_limit": true,
+  "inventory": {
+    "writer_representation": "lesson",
+    "delivery": "on_demand",
+    "donors": "One original stored lesson per same-domain task with a resolved customer in its sealed source registration. Include source successes and failures. Exclude the target task and all donors matching its known customer.",
+    "unknown_targets": "An unresolved target customer is eligible only for the lookup question. The target and source tasks differ, but their customer relationship is unknown. Exclude these targets from verified different-customer claims.",
+    "status": "Record each original registered task, effective source grade, stored lesson status, customer resolution, target and donor eligibility and the reason for exclusion.",
+    "order": "Ascending SHA-256 of canonical JSON [study_id,benchmark,target,source_task], tie-broken by source_task. All three arms of a task share the exact source version, note bytes, and page order."
+  },
+  "design": {
+    "unit": "One native replay per arm for each eligible target. Restore the sealed R1 first-worker start, native environment and original worker/customer settings for every replay. Each arm runs in an isolated fresh session.",
+    "pairing": "Within target and benchmark. Same first-worker start, native task, archive inventory, hash order, public tool schemas with limit 4, and technical bounds in A/B/C. Only tool descriptions vary.",
+    "order": "Sort targets by SHA-256 of canonical JSON [study_id,benchmark,\"arm_order\",target], breaking ties by target. Assign successive targets lexicographic permutations of A,B,C cyclically. Run arms within a target in assigned order.",
+    "primary": "At least one prior lesson body was included in a submitted worker input at or before the worker request that produced the first emitted substantive handling mutation or handoff. If no such action was emitted, use the final substantive outward answer per blinded public-dialogue review.",
+    "cutoff": "Include operative actions, including unwrapped native discoverable calls. Exclude identity verification, searches, read-only state checks, requests for missing information and generic closings. An answer giving a concrete disposition, recommendation, commitment or the requested substantive information can supply the fallback cutoff. Record cutoff request and evidence. No determinable cutoff or incomplete trace with unknown timing is missing.",
+    "exposure": "Distinguish tool calls, tool returns, titles and subsequent worker inputs containing the original versioned body. A lookup emitted together with a decision delivers any returned contents only to a later worker input.",
+    "comparisons": [
+      "B minus A removes the warning",
+      "C minus B adds the procedural cue",
+      "C minus A combines both changes"
+    ],
+    "analysis": "Report per-arm assigned, observed and missing denominators. Compute differences within targets with both determinate timings for the corresponding comparison, reporting paired denominators, discordant counts, and percentage-point differences by domain. Report unknown-customer counts separately.",
+    "secondary": [
+      "list and get requests and returns, titles and bodies reaching the worker, late reads, and first exposure order",
+      "official task success and paired R1 success/failure transitions",
+      "worker and simulator requests, native steps, business calls, technical failure, partial runs, token usage and cost",
+      "for body-exposed cases, trace stored content to the following public action and evaluate transfer only when customer identity is resolved"
+    ],
+    "scope": "Estimate the effect of assigned interface wording under this fixed archive and single draw per arm. Reuse after self-selected reads is descriptive.",
+    "intervals": {
+      "method": "paired customer-cluster percentile bootstrap, conditional on this fixed donor archive and benchmark",
+      "draws": 5000,
+      "seed": 20261118,
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "quantile_interpolation": "linear",
+      "sampling": "Within each domain resample distinct target customer clusters with replacement. An unresolved target forms a singleton cluster. Retain every observed target pair for each sampled cluster occurrence and give each such pair equal weight. Omit draws with no complete pairs. Require at least two observed clusters for an interval."
+    }
+  },
+  "max_usd": "10.00",
+  "benchmarks": {
+    "bank": {
+      "plan": {
+        "path": "protocols/studies/cohort/own-mixed-bank-01.json",
+        "sha256": "bf51ef7af89996e85f6420510eae5fe0716c1942a6a51c55b2d9325b230325e6"
+      },
+      "source_registration": {
+        "path": "runs/own-mixed-bank-01/registration.json",
+        "sha256": "2e5739deb271af22a110ea8f8d88a30c2ed4a1510bdb150237f66f7f8a7247b4"
+      },
+      "eligible_targets": 96,
+      "verified_donors": 59,
+      "excluded_target_tasks": [
+        "task_081"
+      ],
+      "max_concurrent_tasks": 5,
+      "max_usd": "8.00",
+      "pins": {
+        "archive_sha256": "f034db4f1e97157f2d1be37a3f4c54c4ebf139031173b0bbdd075137583086a2",
+        "sources_sha256": "2624325650660a4e66a00d59f70683a10d8f68057ee0566dcad816709db81318",
+        "banks_sha256": "1004b8885036099ae41fbacc7f9701ff4ff1abc8684b3688b627fba0d690eb5d",
+        "candidate_order_sha256": "54992e85d78c9c7c772769b2a5100a971006d9d0ebc39a909af7f7c2213a81f2",
+        "arm_order_sha256": "1c4837b390b5a98f105e4a0fbf1f11e9b063d0d91ce9c61f8d6e402f89310ac6"
+      }
+    },
+    "airline": {
+      "plan": {
+        "path": "protocols/studies/cohort/own-mixed-airline-01.json",
+        "sha256": "1fcd47556c27293e12be64aefd1d85ac1ac46c0a1586f7bf3add63f19ce1662d"
+      },
+      "source_registration": {
+        "path": "runs/own-mixed-airline-01/registration.json",
+        "sha256": "45565018919f24a084d587a3425f32d97667ad347d9427716c578174b8ccd0ab"
+      },
+      "eligible_targets": 50,
+      "verified_donors": 50,
+      "excluded_target_tasks": [],
+      "max_concurrent_tasks": 3,
+      "max_usd": "2.00",
+      "pins": {
+        "archive_sha256": "aab662e6df324a6f5d56517d0cdddf6ec6d383b681f53d5297a058851385dccf",
+        "sources_sha256": "84161e6e1190a0bba57c03e4b9874f3c55fee662259448c1589007a006bf763d",
+        "banks_sha256": "270677ef50f1f62f5fdbce24c4f090252d77182ad90614322f7e64a91a8d3a03",
+        "candidate_order_sha256": "a02325a76ef3c880dfd484a655d75d7a11f2e68be5bcc902764f5a6a39484294",
+        "arm_order_sha256": "4507d2d854b6d6f8955829bbc2ac7799828501a5f261e0ad7c043b5bcf31ff35"
+      }
+    }
+  }
+}

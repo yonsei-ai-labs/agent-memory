@@ -68,10 +68,11 @@ def _bank_input(arm, task_id, repetition, writer_bank, public_record, expected_h
     return [], 0
 
 
-def resolve_retrieval_pool(delivery, sources, task_id, repetition, target_hash, written_arms):
+def resolve_retrieval_pool(delivery, sources, task_id, repetition, target_hash, written_arms, *, other_tasks=False):
     """Import independent public writer versions in their preregistered order."""
     if (not isinstance(sources, list) or not sources or not delivery
-            or delivery.get("read_mode") not in {"on_demand", "preload"} or delivery.get("pool") not in {"own", "mixed"}
+            or delivery.get("read_mode") not in {"on_demand", "preload"}
+            or delivery.get("pool") not in ({"other_tasks"} if other_tasks else {"own", "mixed"})
             or delivery.get("sources_sha256") != digest(canonical(sources))):
         raise ContractError("Retrieval pool differs from its registered sources")
     items, lineage = [], []
@@ -89,11 +90,12 @@ def resolve_retrieval_pool(delivery, sources, task_id, repetition, target_hash, 
         if "source_tasks" in delivery:
             lineage[-1].update(source_run_id=bank["source_run_id"], source_log_sha256=bank["source_log_sha256"])
         lineage[-1]["heads"] = [[i["id"], i["version"]] for i in block]
+    target_sources = [b["public_context_sha256"] for b in lineage if b["task_id"] == task_id]
     if (any(len({b[k] for b in lineage}) != len(sources) for k in ("task_id", "run_id", "snapshot_id"))
-            or [b["public_context_sha256"] for b in lineage if b["task_id"] == task_id] != [target_hash]
-            or (delivery["pool"] == "own") != (len(sources) == 1)
+            or target_sources != ([] if other_tasks else [target_hash])
+            or (not other_tasks and (delivery["pool"] == "own") != (len(sources) == 1))
             or any(len({i[k] for i in items}) != len(items) for k in ("id", "version"))):
-        raise ContractError("Pool must contain the target and distinct independent source versions")
+        raise ContractError("Pool members differ from the assigned target relationship or independent versions")
     if "source_tasks" in delivery and [b["task_id"] for b in lineage] != delivery["source_tasks"]:
         raise ContractError("Cohort writer order differs from the registered source tasks")
     return items, lineage
@@ -272,7 +274,9 @@ def run_forms_solve(journal, *, arm, task_id, repetition, run_id, connection, pr
         raise ContractError("A forms solve needs its own new v1.2 journal")
     if not run_id or type(repetition) is not int or repetition < 1 or not isinstance(task_id, str) or not task_id:
         raise ContractError("Missing solve allocation identity")
-    if not isinstance(instruction, str) or (instruction != "" if arm == "no_memory" else not instruction.strip()):
+    lookup = (matched_trial or {}).get("other_task_lookup")
+    if not isinstance(instruction, str) or (instruction != "" if arm == "no_memory" or lookup is not None
+                                            else not instruction.strip()):
         raise ContractError("Memory arms require the common instruction and pure no-memory requires none")
     if preload_notice_version is not None and (arm == "no_memory" or delivery is not None):
         raise ContractError("Versioned preload notices require a start-of-session snapshot")
@@ -301,7 +305,8 @@ def run_forms_solve(journal, *, arm, task_id, repetition, run_id, connection, pr
     if writer_pool is not None or delivery and "pool" in delivery:
         if writer_bank is not None or source_task_id is not None or public_record is not None:
             raise ContractError("Pool and single-source inputs cannot be combined")
-        items, lineage = resolve_retrieval_pool(delivery, writer_pool, task_id, repetition, public_context_sha256, written_arms)
+        items, lineage = resolve_retrieval_pool(delivery, writer_pool, task_id, repetition, public_context_sha256,
+                                                written_arms, other_tasks=lookup is not None)
         revision = 0  # A composed read-only starting view has its own revision.
     else:
         items, revision = _bank_input(writer_condition, source_task_id or task_id, repetition, writer_bank, public_record,
@@ -314,10 +319,26 @@ def run_forms_solve(journal, *, arm, task_id, repetition, run_id, connection, pr
     if any(type(limits[k]) is not int or limits[k] < 0 for k in (
             "read_bank_items", "read_bank_payload_bytes", "read_bank_return_bytes")):
         raise ContractError("Read banks require finite item, payload and return-byte limits")
-    policy = MemoryPolicy(arm != "no_memory", "none", False, page_size=max(1, limits["read_bank_items"]),
+    item_cap, payload_cap = limits["read_bank_items"], limits["read_bank_payload_bytes"]
+    page_size = max(1, item_cap)
+    if lookup is not None:
+        if (not writer_pool or lineage is None or not isinstance(lookup, dict)
+                or delivery["read_mode"] != "on_demand" or delivery["writer"] != "lesson"
+                or set(delivery.get("tool_descriptions") or {}) != {"memory_list", "memory_get"}
+                or delivery.get("source_tasks") != lookup.get("source_tasks")
+                or delivery.get("sources_sha256") != lookup.get("sources_sha256")
+                or matched_trial.get("cohort") is not None or matched_trial.get("donor") is not None
+                or not matched_trial.get("source") or not matched_trial.get("task_start_mode")
+                or matched_trial["source"]["public_context_sha256"] != public_context_sha256
+                or matched_trial["source"]["run_id"] in {b["source_run_id"] for b in lineage}
+                or any(b["status"] != "completed" or len(b["heads"]) != 1 for b in lineage)
+                or lookup.get("page_size") != 4):
+            raise ContractError("Other-task lookup requires the registered independent opening and ordered lesson pool")
+        page_size, item_cap = lookup["page_size"], len(items)
+        payload_cap = sum(len(canonical({k: item[k] for k in ("title", "body")})) for item in items)
+    policy = MemoryPolicy(arm != "no_memory", "none", False, page_size=page_size,
                           read_mode=delivery["read_mode"] if delivery else ("none" if arm == "no_memory" else "preload"),
-                          max_items=limits["read_bank_items"],
-                          max_payload_bytes=limits["read_bank_payload_bytes"], max_return_bytes=limits["read_bank_return_bytes"])
+                          max_items=item_cap, max_payload_bytes=payload_cap, max_return_bytes=limits["read_bank_return_bytes"])
     transfer = matched_trial.get("donor") if matched_trial is not None else None
     cohort = matched_trial.get("cohort") if matched_trial is not None else None
     if cohort is not None:
@@ -343,9 +364,9 @@ def run_forms_solve(journal, *, arm, task_id, repetition, run_id, connection, pr
         from agent_memory_eval.experiments.first_pass_match import FirstPassMismatch
         from agent_memory_eval.runner.tau2_baseline import ScopedGuard, spend_guard
         if (first_pass_match is not None or (source_task_id is not None and transfer is None)
-                or (writer_pool is not None) != (cohort is not None)
+                or (writer_pool is not None) != (cohort is not None or lookup is not None)
                 or public_record is not None or preload_notice_version is not None or clients is None
-                or (policy.enabled and cohort is None and (writer_bank is None or delivery is None
+                or (policy.enabled and cohort is None and lookup is None and (writer_bank is None or delivery is None
                     or (transfer is None and public_context_sha256 != matched_trial.get("public_context_sha256"))))
                 or any(c.max_input_bytes != execution.max_input_bytes
                        or c.timeout_seconds != matched_trial["http_timeout_seconds"] for c in clients.values())):
@@ -424,7 +445,8 @@ def run_forms_solve(journal, *, arm, task_id, repetition, run_id, connection, pr
     native_calls = {}
     termination, grading = "runtime_error", "incomplete"
     try:
-        if bank_sizes and any(size > getattr(policy, "max_" + key) for key, size in bank_sizes.items()):
+        if bank_sizes and any(size > getattr(policy, "max_" + key) for key, size in bank_sizes.items()
+                              if lookup is None or key != "return_bytes"):
             raise SnapshotBudgetExceeded("Read bank exceeds its item, payload or return limit")
         orch = fresh_orchestrator(prepared)
         trial_wire = None
@@ -444,7 +466,8 @@ def run_forms_solve(journal, *, arm, task_id, repetition, run_id, connection, pr
             from agent_memory_eval.adapters.tau2_memory import Tau2MemoryBridge
             bridge = Tau2MemoryBridge(journal, ctx, orch, connection, models, local_guard, prepared[3], opener=opener,
                 execution_limits=bridge_limits, memory=memory, bank_id=bank, policy=policy,
-                solve_instruction=instruction, post_instruction="", read_descriptions=read_descriptions)
+                solve_instruction=instruction, post_instruction="", read_descriptions=read_descriptions,
+                advertise_list_limit=lookup is not None)
         else:
             bridge_type = _PreloadBridge if policy.enabled else Tau2Bridge
             bridge = bridge_type(journal, ctx, orch, connection, models, local_guard, prepared[3],

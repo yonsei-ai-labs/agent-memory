@@ -38,11 +38,13 @@ class NativeBusiness:
 
 
 class Tau2MemoryBridge(Tau2Bridge):
-    def __init__(self, *args, memory, bank_id, policy, solve_instruction, post_instruction, read_descriptions=None, **kwargs):
+    def __init__(self, *args, memory, bank_id, policy, solve_instruction, post_instruction, read_descriptions=None,
+                 advertise_list_limit=False, **kwargs):
         super().__init__(*args, **kwargs)
         self.memory, self.bank_id, self.policy = memory, bank_id, policy
         self.native_system = self.systems["worker"]
         self.read_descriptions = read_descriptions
+        self.schema_page_size = policy.page_size if advertise_list_limit else None
         if read_descriptions is not None:
             if (policy.read_mode != "on_demand" or policy.write_timing != "none" or post_instruction
                     or set(read_descriptions) != {"memory_list", "memory_get"}):
@@ -71,7 +73,7 @@ class Tau2MemoryBridge(Tau2Bridge):
         if actor == "user_simulator":
             return super().check_tools(actor, tools_schema)
         phase = "post_task_write" if actor == "writer" else "solve"
-        expected = memory_tools(self.policy.tools(phase), read_descriptions=self.read_descriptions)
+        expected = self.memory_schemas(phase)
         actual = [tool for tool in (tools_schema or []) if tool["function"]["name"].startswith("memory_")]
         if actual != expected:
             raise ContractError("Memory schemas differ from the allowed phase tools")
@@ -82,6 +84,10 @@ class Tau2MemoryBridge(Tau2Bridge):
         if self.ctx.phase == "solve":
             self.journal.append([self.ctx.event("business.transition", dict(origin=origin,
                 public_message_ref=self.journal.blobs.put(wire)))])
+
+    def memory_schemas(self, phase):
+        return memory_tools(self.policy.tools(phase), page_size=self.schema_page_size,
+                            read_descriptions=self.read_descriptions)
 
     def remember(self, index, native_wire, source):
         fingerprint = digest(canonical(native_wire))
@@ -156,7 +162,7 @@ class Tau2MemoryBridge(Tau2Bridge):
         wrapped = list(messages)
         wrapped[0] = messages[0].model_copy(update=dict(content=self.systems[actor]))
         approved_tools = list(tools or []) + [SimpleNamespace(openai_schema=schema)
-            for schema in memory_tools(self.policy.tools(phase), read_descriptions=self.read_descriptions)]
+            for schema in self.memory_schemas(phase)]
         answer = super().invoke(actor, messages=wrapped, tools=approved_tools or None, **kwargs)
         raw, source, _ = self.last_response
         # Native parsing reserializes arguments. Reuse the provider's original text

@@ -1,0 +1,25 @@
+{
+  "study_id": "optional-transfer-03",
+  "protocol_sha256": "7e4b2c557cab974c022011d171421d48220a8bb0b0bcfc565b66779f9abb8425",
+  "scope": "438 optional reader assignments and their registered transient retries only",
+  "maximum_usd": "10.00",
+  "domain_maximum_usd": {
+    "bank": "8.00",
+    "airline": "2.00"
+  },
+  "cap_basis": "Controller-selected ceiling within the user standing spend direction",
+  "spend_direction": "$10 까지 써도 되, 너가 판단할 때 막 $50씩 쓸거 아니면 안물어보고 해도 되.",
+  "execution_direction": "응 빠르게 보완해서 해줘~",
+  "retry_http": [
+    429,
+    502,
+    503,
+    504
+  ],
+  "retry_cooldown_seconds": [
+    120,
+    600,
+    1800
+  ],
+  "max_attempts_per_slot": 4
+}

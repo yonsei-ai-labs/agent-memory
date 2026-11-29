@@ -121,10 +121,10 @@ def _history(messages):
     return values
 
 
-def wire_verifier(match, policy, instruction, items, *, read_descriptions=None):
+def wire_verifier(match, policy, instruction, items, *, read_descriptions=None, schema_page_size=None):
     control = match["control"]
     settings = deepcopy(match["wire"])
-    tools = memory_tools(policy.tools("solve"), read_descriptions=read_descriptions)
+    tools = memory_tools(policy.tools("solve"), read_descriptions=read_descriptions, page_size=schema_page_size)
     if tools:
         settings["worker"]["tools"] = [*settings["worker"].get("tools", []), *tools]
     systems = dict(control["systems"])

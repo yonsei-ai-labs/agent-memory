@@ -85,7 +85,9 @@ def verify_trial(journal, ctx, spec, control, policy, instruction, items):
     journal.append([ctx.event("business.transition", dict(origin="matched_trial.native_control",
         control_ref=journal.blobs.put(control), receipt_ref=journal.blobs.put(receipt)))])
     match = dict(control=control, wire=settings, customer_opening_sha256=spec["customer_opening_sha256"])
-    return wire_verifier(match, policy, instruction, items, read_descriptions=query_descriptions(spec, policy))
+    page_size = policy.page_size if "other_task_lookup" in spec else None
+    return wire_verifier(match, policy, instruction, items, read_descriptions=query_descriptions(spec, policy),
+                         schema_page_size=page_size)
 
 
 def bind_task_start(journal, ctx, spec, control, bridge, modules, policy, instruction, items):
@@ -140,12 +142,14 @@ def source_receipt(folder, source, case, *, reconstruct_archived_start=False):
                     context_sha256=source.public_context_sha256, reconstruct_archived_start=reconstruct_archived_start)
 
 
-def target_opening_receipt(folder, row, case):
+def target_opening_receipt(folder, row, case, *, include_native=False):
     """Use only the target's sealed public opening, independently of its eventual grade."""
-    return _receipt(folder, case, row["task_id"], row["run_id"], row["result"]["log_sha256"])
+    return _receipt(folder, case, row["task_id"], row["run_id"], row["result"]["log_sha256"],
+                    include_native=include_native)
 
 
-def _receipt(folder, case, task, run, log_sha256, *, context_sha256=None, reconstruct_archived_start=False):
+def _receipt(folder, case, task, run, log_sha256, *, context_sha256=None, reconstruct_archived_start=False,
+             include_native=False):
     with _source(folder, log_sha256) as (scan, blobs, _, _):
         events = [e for e in scan["events"].values() if e["run_id"] == run]
         if context_sha256 is None:
@@ -195,6 +199,15 @@ def _receipt(folder, case, task, run, log_sha256, *, context_sha256=None, recons
             extra["first_worker_request_id"] = requests[1]["payload"]["request_id"]
             if context_sha256 is None:
                 context_sha256 = digest(start.public_input)
-    return dict(registration_sha256=receipt["registration_sha256"], native_sha256=receipt["native_sha256"],
+        if include_native:
+            state = blobs.get(scan["records"][-1]["state_ref"])
+            assignment = state["assignments"][run]
+            native_details = dict(control=control, models=blobs.get(assignment["model_routes_ref"]),
+                                  first_wire=blobs.get(requests[1]["payload"]["request_ref"]),
+                                  session_id=scan["starts"][run]["session_id"])
+            if "native_grade_limits" in assignment:
+                native_details["judge_model"] = blobs.get(assignment["native_grade_limits"]["model_ref"])
+    result = dict(registration_sha256=receipt["registration_sha256"], native_sha256=receipt["native_sha256"],
                 customer_opening_sha256=customer_opening, wire=settings, run_id=run,
                 log_sha256=log_sha256, public_context_sha256=context_sha256, **extra)
+    return (result, native_details) if include_native else result
