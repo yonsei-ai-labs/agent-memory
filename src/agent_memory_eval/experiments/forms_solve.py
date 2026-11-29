@@ -275,7 +275,10 @@ def run_forms_solve(journal, *, arm, task_id, repetition, run_id, connection, pr
     if not run_id or type(repetition) is not int or repetition < 1 or not isinstance(task_id, str) or not task_id:
         raise ContractError("Missing solve allocation identity")
     lookup = (matched_trial or {}).get("other_task_lookup")
-    if not isinstance(instruction, str) or (instruction != "" if arm == "no_memory" or lookup is not None
+    cohort = (matched_trial or {}).get("cohort")
+    cohort_page_size = (cohort or {}).get("catalog_page_size")
+    advertise_list_limit = lookup is not None or cohort_page_size is not None
+    if not isinstance(instruction, str) or (instruction != "" if arm == "no_memory" or advertise_list_limit
                                             else not instruction.strip()):
         raise ContractError("Memory arms require the common instruction and pure no-memory requires none")
     if preload_notice_version is not None and (arm == "no_memory" or delivery is not None):
@@ -321,6 +324,13 @@ def run_forms_solve(journal, *, arm, task_id, repetition, run_id, connection, pr
         raise ContractError("Read banks require finite item, payload and return-byte limits")
     item_cap, payload_cap = limits["read_bank_items"], limits["read_bank_payload_bytes"]
     page_size = max(1, item_cap)
+    if cohort_page_size is not None:
+        if (lookup is not None or lineage is None or delivery["read_mode"] != "on_demand"
+                or set(delivery.get("tool_descriptions") or {}) != {"memory_list", "memory_get"}
+                or type(cohort_page_size) is not int or not 1 <= cohort_page_size <= item_cap
+                or cohort_page_size != len(items)):
+            raise ContractError("The registered cohort catalog must fit on one advertised page")
+        page_size = cohort_page_size
     if lookup is not None:
         if (not writer_pool or lineage is None or not isinstance(lookup, dict)
                 or delivery["read_mode"] != "on_demand" or delivery["writer"] != "lesson"
@@ -340,7 +350,6 @@ def run_forms_solve(journal, *, arm, task_id, repetition, run_id, connection, pr
                           read_mode=delivery["read_mode"] if delivery else ("none" if arm == "no_memory" else "preload"),
                           max_items=item_cap, max_payload_bytes=payload_cap, max_return_bytes=limits["read_bank_return_bytes"])
     transfer = matched_trial.get("donor") if matched_trial is not None else None
-    cohort = matched_trial.get("cohort") if matched_trial is not None else None
     if cohort is not None:
         if transfer is not None or lineage is None or delivery is None:
             raise ContractError("Cohort delivery requires its registered pool and target opening")
@@ -467,7 +476,7 @@ def run_forms_solve(journal, *, arm, task_id, repetition, run_id, connection, pr
             bridge = Tau2MemoryBridge(journal, ctx, orch, connection, models, local_guard, prepared[3], opener=opener,
                 execution_limits=bridge_limits, memory=memory, bank_id=bank, policy=policy,
                 solve_instruction=instruction, post_instruction="", read_descriptions=read_descriptions,
-                advertise_list_limit=lookup is not None)
+                advertise_list_limit=advertise_list_limit)
         else:
             bridge_type = _PreloadBridge if policy.enabled else Tau2Bridge
             bridge = bridge_type(journal, ctx, orch, connection, models, local_guard, prepared[3],

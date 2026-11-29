@@ -80,17 +80,18 @@ class ConcurrentExpenses:
 _CONTEXT = None
 
 
-def _init_worker(workspace, directory, reg, models, judge):
+def _init_worker(workspace, directory, reg, models, judge, episode_fn=None):
     global _CONTEXT
+    if episode_fn is None:
+        from agent_memory_eval.study.lookup_episode import run_episode as episode_fn
     guard = ConcurrentExpenses(directory, reg['max_usd'])
     approval = reg['approval']
     guard.admission = ReaderAdmission(directory, approval['retry_http'], approval['retry_cooldown_seconds'])
-    _CONTEXT = workspace, directory, reg, models, judge, guard
+    _CONTEXT = workspace, directory, reg, models, judge, guard, episode_fn
 
 
 def _run_task(task):
-    from agent_memory_eval.study.lookup_episode import run_episode
-    workspace, domain, reg, models, judge, guard = _CONTEXT
+    workspace, domain, reg, models, judge, guard, run_episode = _CONTEXT
     for arm in reg['arm_orders'][task]:
         slot = domain / task / arm
         slot.mkdir(parents=True, exist_ok=True)
@@ -128,6 +129,23 @@ def _run_task(task):
     return task
 
 
+def run_reader_tasks(workspace, directory, reg, models, judge, tasks, *, episode_fn=None):
+    """Resume sealed slots in bounded native processes, with one expense ledger for the domain."""
+    width = reg['max_concurrent_tasks']
+    with ProcessPoolExecutor(max_workers=width, mp_context=multiprocessing.get_context('fork'), initializer=_init_worker,
+                             initargs=(workspace, directory, reg, models, judge, episode_fn)) as pool:
+        jobs = {pool.submit(_run_task, task) for task in tasks[:width]}
+        remaining = iter(tasks[width:])
+        while jobs:
+            done, jobs = wait(jobs, return_when=FIRST_COMPLETED)
+            for job in done:
+                print(reg['benchmark'], 'complete', job.result(), flush=True)
+            for _ in done:
+                task = next(remaining, None)
+                if task is not None:
+                    jobs.add(pool.submit(_run_task, task))
+
+
 def execute(workspace, root, bench, phase):
     from agent_memory_eval.study.lookup_catalog import prepare
     from agent_memory_eval.study.lookup_episode import resolve_models, run_episode
@@ -158,20 +176,7 @@ def execute(workspace, root, bench, phase):
         if phase == 'run':
             require((directory/'smoke.json').is_file() and read(directory/'smoke.json')['registration_sha256'] == digest(canonical(reg)),
                     'Verified smoke receipt is required')
-        width = reg['max_concurrent_tasks']
-        with ProcessPoolExecutor(max_workers=width, mp_context=multiprocessing.get_context('fork'), initializer=_init_worker,
-                                 initargs=(workspace, directory, reg, models, judge)) as pool:
-            batch = [first] if phase == 'smoke' else tasks
-            jobs = {pool.submit(_run_task, task) for task in batch[:width]}
-            remaining = iter(batch[width:])
-            while jobs:
-                done, jobs = wait(jobs, return_when=FIRST_COMPLETED)
-                for job in done:
-                    print(bench, 'complete', job.result(), flush=True)
-                for _ in done:
-                    task = next(remaining, None)
-                    if task is not None:
-                        jobs.add(pool.submit(_run_task, task))
+        run_reader_tasks(workspace, directory, reg, models, judge, [first] if phase == 'smoke' else tasks)
         if phase == 'smoke':
             logs, sessions = {}, set()
             for arm in reg['arm_orders'][first]:

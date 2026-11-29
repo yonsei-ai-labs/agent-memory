@@ -85,7 +85,7 @@ def verify_trial(journal, ctx, spec, control, policy, instruction, items):
     journal.append([ctx.event("business.transition", dict(origin="matched_trial.native_control",
         control_ref=journal.blobs.put(control), receipt_ref=journal.blobs.put(receipt)))])
     match = dict(control=control, wire=settings, customer_opening_sha256=spec["customer_opening_sha256"])
-    page_size = policy.page_size if "other_task_lookup" in spec else None
+    page_size = policy.page_size if "other_task_lookup" in spec else (spec.get("cohort") or {}).get("catalog_page_size")
     return wire_verifier(match, policy, instruction, items, read_descriptions=query_descriptions(spec, policy),
                          schema_page_size=page_size)
 
@@ -113,6 +113,9 @@ def bind_task_start(journal, ctx, spec, control, bridge, modules, policy, instru
             if actor == "worker":
                 if canonical(wire["messages"]) != canonical(messages):
                     raise TaskStartMismatch("First worker request differs outside the assigned memory")
+                expected = spec.get("expected_first_worker_sha256")
+                if expected is not None and digest(canonical(wire)) != expected:
+                    raise TaskStartMismatch("First worker dispatch differs from its registered opening and delivery")
                 bridge.verify_wire = verify
 
         bridge.verify_wire = verify_first
@@ -136,10 +139,11 @@ def source_task_start(control, events, requests, blobs):
                                blobs.get(customer["payload"]["request_ref"]), answer)
 
 
-def source_receipt(folder, source, case, *, reconstruct_archived_start=False):
+def source_receipt(folder, source, case, *, reconstruct_archived_start=False, include_native=False):
     """Accept a fresh measured source only from the registered case's source shard."""
     return _receipt(folder, case, source.task_id, source.source_run_id, source.source_log_sha256,
-                    context_sha256=source.public_context_sha256, reconstruct_archived_start=reconstruct_archived_start)
+                    context_sha256=source.public_context_sha256, reconstruct_archived_start=reconstruct_archived_start,
+                    include_native=include_native)
 
 
 def target_opening_receipt(folder, row, case, *, include_native=False):
