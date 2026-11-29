@@ -20,6 +20,7 @@ from agent_memory_eval.models.openrouter import OpenRouterClient
 from agent_memory_eval.recording.assets import asset_bytes
 from agent_memory_eval.study.adapters.tau_banking import judge_endpoint, modules_for
 from agent_memory_eval.study.adapters.tau_reader_operations import ReaderAdmission
+from agent_memory_eval.study.cohort import pool_sources
 from agent_memory_eval.study.lookup_execution import ConcurrentExpenses
 from agent_memory_eval.study.records import fixed, read
 from agent_memory_eval.study.transfer import OUTCOME_LINES
@@ -121,6 +122,7 @@ def _inputs(workspace, reg, spec, *, prospective):
             and len(tasks) == len(set(tasks)) and all(isinstance(t, str) and t.isdecimal() for t in tasks),
             "Expected registered native retail or airline targets")
     if prospective:
+        plan = read_json(asset_bytes(workspace, spec["benchmarks"][domain]["plan"]))
         require(len(tasks) == spec["benchmarks"][domain]["count"] and set(tasks) == set(reg["candidates"]),
                 "Prospective labels require the entire registered cohort")
     modules_for(str(workspace))
@@ -144,6 +146,9 @@ def _inputs(workspace, reg, spec, *, prospective):
                 "Official task, criteria or starting database differs from the registered first pass")
         donors = reg["candidates"][task_id]
         require(len(donors) == len(set(donors)) == 3 and task_id in donors, "Different candidate allocation")
+        if prospective:
+            require(list(donors) == pool_sources(plan, task_id) and all(d in population for d in donors),
+                    "Candidate identities or reader order differ from the registered source allocation")
         order = sorted(donors, key=lambda d: (digest(canonical([reg["id"], domain, "blind-judge-v1", task_id, d])), d))
         memories, identities = {}, {}
         for alias, donor in zip(_ALIASES, order, strict=True):
