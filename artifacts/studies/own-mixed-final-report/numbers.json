@@ -1,0 +1,2930 @@
+{
+ "inputs": {
+  "rows": "artifacts/studies/own-mixed-readers-final-01/reader-allocations.csv",
+  "bootstrap": {
+   "draws": 5000,
+   "seed": 20261118,
+   "unit": "memo-sharing group"
+  }
+ },
+ "totals": {
+  "bank": {
+   "tasks": 97,
+   "first_pass_graded": 96,
+   "first_pass_success": 5,
+   "assigned": 1164,
+   "graded": 1126,
+   "success": 138,
+   "missing": 38,
+   "failure_failure": 964,
+   "failure_success": 102,
+   "success_failure": 24,
+   "success_success": 36
+  },
+  "retail": {
+   "tasks": 114,
+   "first_pass_graded": 114,
+   "first_pass_success": 88,
+   "assigned": 1368,
+   "graded": 1367,
+   "success": 1044,
+   "missing": 1,
+   "success_success": 908,
+   "success_failure": 147,
+   "failure_success": 136,
+   "failure_failure": 176
+  },
+  "airline": {
+   "tasks": 50,
+   "first_pass_graded": 50,
+   "first_pass_success": 31,
+   "assigned": 600,
+   "graded": 597,
+   "success": 421,
+   "missing": 3,
+   "success_success": 339,
+   "success_failure": 30,
+   "failure_success": 82,
+   "failure_failure": 146
+  },
+  "bfcl": {
+   "tasks": 256,
+   "first_pass_graded": 256,
+   "first_pass_success": 184,
+   "assigned": 3072,
+   "graded": 3069,
+   "success": 2406,
+   "missing": 3,
+   "success_success": 2108,
+   "failure_success": 298,
+   "failure_failure": 565,
+   "success_failure": 98
+  },
+  "all": {
+   "tasks": 517,
+   "first_pass_graded": 516,
+   "first_pass_success": 308,
+   "assigned": 6204,
+   "graded": 6159,
+   "success": 4009,
+   "missing": 45,
+   "failure_failure": 1851,
+   "failure_success": 618,
+   "success_failure": 299,
+   "success_success": 3391
+  }
+ },
+ "exposure": {
+  "preload_assigned": 2068,
+  "preload_body_in_input": 2059,
+  "lookup_assigned": 4136,
+  "lookup_observed": 4114,
+  "lookup_tried": 23,
+  "lookup_body_in_input": 0,
+  "tried_by_benchmark_policy": {
+   "bfcl:on_demand": 17,
+   "bfcl:when-needed": 4,
+   "retail:on_demand": 1,
+   "retail:when-needed": 1
+  },
+  "tried_graded": 20,
+  "tried_success": 20
+ },
+ "memo_effect": {
+  "bank": {
+   "all": {
+    "memo_vs_none": {
+     "tasks": 96,
+     "a": 0.0859,
+     "b": 0.1382,
+     "diff": -0.0523,
+     "low": -0.1002,
+     "high": -0.0103
+    },
+    "fact_vs_none": {
+     "tasks": 96,
+     "a": 0.0781,
+     "b": 0.1382,
+     "diff": -0.0601,
+     "low": -0.1163,
+     "high": -0.0085
+    },
+    "lesson_vs_none": {
+     "tasks": 95,
+     "a": 0.0947,
+     "b": 0.1397,
+     "diff": -0.0449,
+     "low": -0.0925,
+     "high": -0.0033
+    },
+    "own_vs_none": {
+     "tasks": 96,
+     "a": 0.099,
+     "b": 0.1382,
+     "diff": -0.0392,
+     "low": -0.0863,
+     "high": 0.0013
+    },
+    "mixed_vs_none": {
+     "tasks": 94,
+     "a": 0.0745,
+     "b": 0.1385,
+     "diff": -0.064,
+     "low": -0.1146,
+     "high": -0.0161
+    },
+    "lesson_vs_fact": {
+     "tasks": 95,
+     "a": 0.0947,
+     "b": 0.0789,
+     "diff": 0.0158,
+     "low": -0.0211,
+     "high": 0.0567
+    },
+    "mixed_vs_own": {
+     "tasks": 94,
+     "a": 0.0745,
+     "b": 0.1011,
+     "diff": -0.0266,
+     "low": -0.0532,
+     "high": 0.0
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 96,
+     "a": 0.138,
+     "b": 0.138,
+     "diff": 0.0,
+     "low": -0.0316,
+     "high": 0.0335
+    }
+   },
+   "first_success": {
+    "memo_vs_none": {
+     "tasks": 5,
+     "a": 0.65,
+     "b": 0.575,
+     "diff": 0.075,
+     "low": -0.3,
+     "high": 0.525
+    },
+    "fact_vs_none": {
+     "tasks": 5,
+     "a": 0.6,
+     "b": 0.575,
+     "diff": 0.025,
+     "low": -0.55,
+     "high": 0.525
+    },
+    "lesson_vs_none": {
+     "tasks": 5,
+     "a": 0.7,
+     "b": 0.575,
+     "diff": 0.125,
+     "low": -0.15,
+     "high": 0.525
+    },
+    "own_vs_none": {
+     "tasks": 5,
+     "a": 0.6,
+     "b": 0.575,
+     "diff": 0.025,
+     "low": -0.35,
+     "high": 0.475
+    },
+    "mixed_vs_none": {
+     "tasks": 5,
+     "a": 0.7,
+     "b": 0.575,
+     "diff": 0.125,
+     "low": -0.25,
+     "high": 0.525
+    },
+    "lesson_vs_fact": {
+     "tasks": 5,
+     "a": 0.7,
+     "b": 0.6,
+     "diff": 0.1,
+     "low": -0.3,
+     "high": 0.6
+    },
+    "mixed_vs_own": {
+     "tasks": 5,
+     "a": 0.7,
+     "b": 0.6,
+     "diff": 0.1,
+     "low": 0.0,
+     "high": 0.3
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 5,
+     "a": 0.5,
+     "b": 0.65,
+     "diff": -0.15,
+     "low": -0.35,
+     "high": 0.0
+    }
+   },
+   "first_failure": {
+    "memo_vs_none": {
+     "tasks": 91,
+     "a": 0.0549,
+     "b": 0.1142,
+     "diff": -0.0593,
+     "low": -0.1034,
+     "high": -0.0249
+    },
+    "fact_vs_none": {
+     "tasks": 91,
+     "a": 0.0495,
+     "b": 0.1142,
+     "diff": -0.0648,
+     "low": -0.1156,
+     "high": -0.0225
+    },
+    "lesson_vs_none": {
+     "tasks": 90,
+     "a": 0.0611,
+     "b": 0.1155,
+     "diff": -0.0544,
+     "low": -0.0991,
+     "high": -0.0196
+    },
+    "own_vs_none": {
+     "tasks": 91,
+     "a": 0.0714,
+     "b": 0.1142,
+     "diff": -0.0428,
+     "low": -0.0862,
+     "high": -0.0105
+    },
+    "mixed_vs_none": {
+     "tasks": 89,
+     "a": 0.0393,
+     "b": 0.114,
+     "diff": -0.0746,
+     "low": -0.1235,
+     "high": -0.033
+    },
+    "lesson_vs_fact": {
+     "tasks": 90,
+     "a": 0.0611,
+     "b": 0.05,
+     "diff": 0.0111,
+     "low": -0.0222,
+     "high": 0.0449
+    },
+    "mixed_vs_own": {
+     "tasks": 89,
+     "a": 0.0393,
+     "b": 0.073,
+     "diff": -0.0337,
+     "low": -0.0585,
+     "high": -0.0112
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 91,
+     "a": 0.1181,
+     "b": 0.1099,
+     "diff": 0.0082,
+     "low": -0.0233,
+     "high": 0.0412
+    }
+   }
+  },
+  "retail": {
+   "all": {
+    "memo_vs_none": {
+     "tasks": 114,
+     "a": 0.7434,
+     "b": 0.774,
+     "diff": -0.0305,
+     "low": -0.0844,
+     "high": 0.0233
+    },
+    "fact_vs_none": {
+     "tasks": 114,
+     "a": 0.7237,
+     "b": 0.774,
+     "diff": -0.0503,
+     "low": -0.1206,
+     "high": 0.0155
+    },
+    "lesson_vs_none": {
+     "tasks": 114,
+     "a": 0.7632,
+     "b": 0.774,
+     "diff": -0.0108,
+     "low": -0.07,
+     "high": 0.0518
+    },
+    "own_vs_none": {
+     "tasks": 114,
+     "a": 0.7281,
+     "b": 0.774,
+     "diff": -0.0459,
+     "low": -0.1064,
+     "high": 0.0219
+    },
+    "mixed_vs_none": {
+     "tasks": 114,
+     "a": 0.7588,
+     "b": 0.774,
+     "diff": -0.0152,
+     "low": -0.0805,
+     "high": 0.0495
+    },
+    "lesson_vs_fact": {
+     "tasks": 114,
+     "a": 0.7632,
+     "b": 0.7237,
+     "diff": 0.0395,
+     "low": -0.0307,
+     "high": 0.1096
+    },
+    "mixed_vs_own": {
+     "tasks": 114,
+     "a": 0.7588,
+     "b": 0.7281,
+     "diff": 0.0307,
+     "low": -0.0395,
+     "high": 0.1009
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 114,
+     "a": 0.7961,
+     "b": 0.7522,
+     "diff": 0.0439,
+     "low": 0.0066,
+     "high": 0.0833
+    }
+   },
+   "first_success": {
+    "memo_vs_none": {
+     "tasks": 88,
+     "a": 0.8409,
+     "b": 0.8705,
+     "diff": -0.0296,
+     "low": -0.0839,
+     "high": 0.025
+    },
+    "fact_vs_none": {
+     "tasks": 88,
+     "a": 0.8125,
+     "b": 0.8705,
+     "diff": -0.058,
+     "low": -0.1279,
+     "high": 0.0078
+    },
+    "lesson_vs_none": {
+     "tasks": 88,
+     "a": 0.8693,
+     "b": 0.8705,
+     "diff": -0.0012,
+     "low": -0.0659,
+     "high": 0.0655
+    },
+    "own_vs_none": {
+     "tasks": 88,
+     "a": 0.8239,
+     "b": 0.8705,
+     "diff": -0.0467,
+     "low": -0.1125,
+     "high": 0.0164
+    },
+    "mixed_vs_none": {
+     "tasks": 88,
+     "a": 0.858,
+     "b": 0.8705,
+     "diff": -0.0126,
+     "low": -0.0744,
+     "high": 0.0508
+    },
+    "lesson_vs_fact": {
+     "tasks": 88,
+     "a": 0.8693,
+     "b": 0.8125,
+     "diff": 0.0568,
+     "low": -0.0213,
+     "high": 0.1364
+    },
+    "mixed_vs_own": {
+     "tasks": 88,
+     "a": 0.858,
+     "b": 0.8239,
+     "diff": 0.0341,
+     "low": -0.0337,
+     "high": 0.1012
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 88,
+     "a": 0.8949,
+     "b": 0.8466,
+     "diff": 0.0483,
+     "low": 0.0105,
+     "high": 0.0897
+    }
+   },
+   "first_failure": {
+    "memo_vs_none": {
+     "tasks": 26,
+     "a": 0.4135,
+     "b": 0.4471,
+     "diff": -0.0337,
+     "low": -0.1713,
+     "high": 0.0938
+    },
+    "fact_vs_none": {
+     "tasks": 26,
+     "a": 0.4231,
+     "b": 0.4471,
+     "diff": -0.024,
+     "low": -0.185,
+     "high": 0.1295
+    },
+    "lesson_vs_none": {
+     "tasks": 26,
+     "a": 0.4038,
+     "b": 0.4471,
+     "diff": -0.0433,
+     "low": -0.1989,
+     "high": 0.1058
+    },
+    "own_vs_none": {
+     "tasks": 26,
+     "a": 0.4038,
+     "b": 0.4471,
+     "diff": -0.0433,
+     "low": -0.181,
+     "high": 0.11
+    },
+    "mixed_vs_none": {
+     "tasks": 26,
+     "a": 0.4231,
+     "b": 0.4471,
+     "diff": -0.024,
+     "low": -0.2,
+     "high": 0.1389
+    },
+    "lesson_vs_fact": {
+     "tasks": 26,
+     "a": 0.4038,
+     "b": 0.4231,
+     "diff": -0.0192,
+     "low": -0.1667,
+     "high": 0.14
+    },
+    "mixed_vs_own": {
+     "tasks": 26,
+     "a": 0.4231,
+     "b": 0.4038,
+     "diff": 0.0192,
+     "low": -0.1481,
+     "high": 0.1875
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 26,
+     "a": 0.4615,
+     "b": 0.4327,
+     "diff": 0.0288,
+     "low": -0.0804,
+     "high": 0.1354
+    }
+   }
+  },
+  "airline": {
+   "all": {
+    "memo_vs_none": {
+     "tasks": 50,
+     "a": 0.735,
+     "b": 0.6925,
+     "diff": 0.0425,
+     "low": -0.0216,
+     "high": 0.1042
+    },
+    "fact_vs_none": {
+     "tasks": 50,
+     "a": 0.78,
+     "b": 0.6925,
+     "diff": 0.0875,
+     "low": 0.026,
+     "high": 0.1484
+    },
+    "lesson_vs_none": {
+     "tasks": 50,
+     "a": 0.69,
+     "b": 0.6925,
+     "diff": -0.0025,
+     "low": -0.0915,
+     "high": 0.0755
+    },
+    "own_vs_none": {
+     "tasks": 50,
+     "a": 0.73,
+     "b": 0.6925,
+     "diff": 0.0375,
+     "low": -0.0339,
+     "high": 0.1146
+    },
+    "mixed_vs_none": {
+     "tasks": 50,
+     "a": 0.74,
+     "b": 0.6925,
+     "diff": 0.0475,
+     "low": -0.0424,
+     "high": 0.1354
+    },
+    "lesson_vs_fact": {
+     "tasks": 50,
+     "a": 0.69,
+     "b": 0.78,
+     "diff": -0.09,
+     "low": -0.1696,
+     "high": -0.0208
+    },
+    "mixed_vs_own": {
+     "tasks": 50,
+     "a": 0.74,
+     "b": 0.73,
+     "diff": 0.01,
+     "low": -0.0926,
+     "high": 0.1146
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 50,
+     "a": 0.705,
+     "b": 0.68,
+     "diff": 0.025,
+     "low": -0.026,
+     "high": 0.0769
+    }
+   },
+   "first_success": {
+    "memo_vs_none": {
+     "tasks": 31,
+     "a": 0.9597,
+     "b": 0.8992,
+     "diff": 0.0605,
+     "low": 0.0081,
+     "high": 0.121
+    },
+    "fact_vs_none": {
+     "tasks": 31,
+     "a": 0.9839,
+     "b": 0.8992,
+     "diff": 0.0847,
+     "low": 0.0363,
+     "high": 0.1367
+    },
+    "lesson_vs_none": {
+     "tasks": 31,
+     "a": 0.9355,
+     "b": 0.8992,
+     "diff": 0.0363,
+     "low": -0.0444,
+     "high": 0.1103
+    },
+    "own_vs_none": {
+     "tasks": 31,
+     "a": 0.9355,
+     "b": 0.8992,
+     "diff": 0.0363,
+     "low": -0.0333,
+     "high": 0.1071
+    },
+    "mixed_vs_none": {
+     "tasks": 31,
+     "a": 0.9839,
+     "b": 0.8992,
+     "diff": 0.0847,
+     "low": 0.0259,
+     "high": 0.1452
+    },
+    "lesson_vs_fact": {
+     "tasks": 31,
+     "a": 0.9355,
+     "b": 0.9839,
+     "diff": -0.0484,
+     "low": -0.125,
+     "high": 0.0
+    },
+    "mixed_vs_own": {
+     "tasks": 31,
+     "a": 0.9839,
+     "b": 0.9355,
+     "diff": 0.0484,
+     "low": 0.0,
+     "high": 0.1212
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 31,
+     "a": 0.9032,
+     "b": 0.8952,
+     "diff": 0.0081,
+     "low": -0.0312,
+     "high": 0.05
+    }
+   },
+   "first_failure": {
+    "memo_vs_none": {
+     "tasks": 19,
+     "a": 0.3684,
+     "b": 0.3553,
+     "diff": 0.0132,
+     "low": -0.1058,
+     "high": 0.1333
+    },
+    "fact_vs_none": {
+     "tasks": 19,
+     "a": 0.4474,
+     "b": 0.3553,
+     "diff": 0.0921,
+     "low": -0.0461,
+     "high": 0.25
+    },
+    "lesson_vs_none": {
+     "tasks": 19,
+     "a": 0.2895,
+     "b": 0.3553,
+     "diff": -0.0658,
+     "low": -0.1957,
+     "high": 0.0592
+    },
+    "own_vs_none": {
+     "tasks": 19,
+     "a": 0.3947,
+     "b": 0.3553,
+     "diff": 0.0395,
+     "low": -0.1333,
+     "high": 0.175
+    },
+    "mixed_vs_none": {
+     "tasks": 19,
+     "a": 0.3421,
+     "b": 0.3553,
+     "diff": -0.0132,
+     "low": -0.1726,
+     "high": 0.1917
+    },
+    "lesson_vs_fact": {
+     "tasks": 19,
+     "a": 0.2895,
+     "b": 0.4474,
+     "diff": -0.1579,
+     "low": -0.3,
+     "high": -0.0333
+    },
+    "mixed_vs_own": {
+     "tasks": 19,
+     "a": 0.3421,
+     "b": 0.3947,
+     "diff": -0.0526,
+     "low": -0.2391,
+     "high": 0.2333
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 19,
+     "a": 0.3816,
+     "b": 0.3289,
+     "diff": 0.0526,
+     "low": -0.0588,
+     "high": 0.1739
+    }
+   }
+  },
+  "bfcl": {
+   "all": {
+    "memo_vs_none": {
+     "tasks": 256,
+     "a": 0.834,
+     "b": 0.7571,
+     "diff": 0.0768,
+     "low": 0.0443,
+     "high": 0.1111
+    },
+    "fact_vs_none": {
+     "tasks": 256,
+     "a": 0.8203,
+     "b": 0.7571,
+     "diff": 0.0632,
+     "low": 0.0299,
+     "high": 0.0988
+    },
+    "lesson_vs_none": {
+     "tasks": 256,
+     "a": 0.8477,
+     "b": 0.7571,
+     "diff": 0.0905,
+     "low": 0.0553,
+     "high": 0.1265
+    },
+    "own_vs_none": {
+     "tasks": 256,
+     "a": 0.8477,
+     "b": 0.7571,
+     "diff": 0.0905,
+     "low": 0.056,
+     "high": 0.127
+    },
+    "mixed_vs_none": {
+     "tasks": 256,
+     "a": 0.8203,
+     "b": 0.7571,
+     "diff": 0.0632,
+     "low": 0.0297,
+     "high": 0.0972
+    },
+    "lesson_vs_fact": {
+     "tasks": 256,
+     "a": 0.8477,
+     "b": 0.8203,
+     "diff": 0.0273,
+     "low": 0.0059,
+     "high": 0.049
+    },
+    "mixed_vs_own": {
+     "tasks": 256,
+     "a": 0.8203,
+     "b": 0.8477,
+     "diff": -0.0273,
+     "low": -0.0486,
+     "high": -0.0078
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 256,
+     "a": 0.7559,
+     "b": 0.7594,
+     "diff": -0.0036,
+     "low": -0.0304,
+     "high": 0.0225
+    }
+   },
+   "first_success": {
+    "memo_vs_none": {
+     "tasks": 184,
+     "a": 0.9851,
+     "b": 0.9394,
+     "diff": 0.0457,
+     "low": 0.0216,
+     "high": 0.0727
+    },
+    "fact_vs_none": {
+     "tasks": 184,
+     "a": 0.9837,
+     "b": 0.9394,
+     "diff": 0.0443,
+     "low": 0.0188,
+     "high": 0.073
+    },
+    "lesson_vs_none": {
+     "tasks": 184,
+     "a": 0.9864,
+     "b": 0.9394,
+     "diff": 0.047,
+     "low": 0.0201,
+     "high": 0.0762
+    },
+    "own_vs_none": {
+     "tasks": 184,
+     "a": 0.9946,
+     "b": 0.9394,
+     "diff": 0.0552,
+     "low": 0.0316,
+     "high": 0.083
+    },
+    "mixed_vs_none": {
+     "tasks": 184,
+     "a": 0.9755,
+     "b": 0.9394,
+     "diff": 0.0362,
+     "low": 0.0091,
+     "high": 0.0648
+    },
+    "lesson_vs_fact": {
+     "tasks": 184,
+     "a": 0.9864,
+     "b": 0.9837,
+     "diff": 0.0027,
+     "low": -0.0179,
+     "high": 0.026
+    },
+    "mixed_vs_own": {
+     "tasks": 184,
+     "a": 0.9755,
+     "b": 0.9946,
+     "diff": -0.019,
+     "low": -0.0368,
+     "high": -0.0055
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 184,
+     "a": 0.9361,
+     "b": 0.9452,
+     "diff": -0.0091,
+     "low": -0.0307,
+     "high": 0.0134
+    }
+   },
+   "first_failure": {
+    "memo_vs_none": {
+     "tasks": 72,
+     "a": 0.4479,
+     "b": 0.2914,
+     "diff": 0.1565,
+     "low": 0.0656,
+     "high": 0.2473
+    },
+    "fact_vs_none": {
+     "tasks": 72,
+     "a": 0.4028,
+     "b": 0.2914,
+     "diff": 0.1114,
+     "low": 0.0179,
+     "high": 0.2034
+    },
+    "lesson_vs_none": {
+     "tasks": 72,
+     "a": 0.4931,
+     "b": 0.2914,
+     "diff": 0.2016,
+     "low": 0.106,
+     "high": 0.2999
+    },
+    "own_vs_none": {
+     "tasks": 72,
+     "a": 0.4722,
+     "b": 0.2914,
+     "diff": 0.1808,
+     "low": 0.0805,
+     "high": 0.2821
+    },
+    "mixed_vs_none": {
+     "tasks": 72,
+     "a": 0.4236,
+     "b": 0.2914,
+     "diff": 0.1322,
+     "low": 0.0451,
+     "high": 0.2212
+    },
+    "lesson_vs_fact": {
+     "tasks": 72,
+     "a": 0.4931,
+     "b": 0.4028,
+     "diff": 0.0903,
+     "low": 0.0347,
+     "high": 0.1493
+    },
+    "mixed_vs_own": {
+     "tasks": 72,
+     "a": 0.4236,
+     "b": 0.4722,
+     "diff": -0.0486,
+     "low": -0.1071,
+     "high": 0.007
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 72,
+     "a": 0.2951,
+     "b": 0.2847,
+     "diff": 0.0104,
+     "low": -0.0536,
+     "high": 0.0729
+    }
+   }
+  },
+  "tau": {
+   "all": {
+    "memo_vs_none": {
+     "tasks": 260,
+     "a": 0.499,
+     "b": 0.5236,
+     "diff": -0.0245,
+     "low": -0.0572,
+     "high": 0.007
+    },
+    "fact_vs_none": {
+     "tasks": 260,
+     "a": 0.4962,
+     "b": 0.5236,
+     "diff": -0.0274,
+     "low": -0.0685,
+     "high": 0.0111
+    },
+    "lesson_vs_none": {
+     "tasks": 259,
+     "a": 0.5039,
+     "b": 0.5256,
+     "diff": -0.0217,
+     "low": -0.0585,
+     "high": 0.0132
+    },
+    "own_vs_none": {
+     "tasks": 260,
+     "a": 0.4962,
+     "b": 0.5236,
+     "diff": -0.0274,
+     "low": -0.0635,
+     "high": 0.0076
+    },
+    "mixed_vs_none": {
+     "tasks": 258,
+     "a": 0.5058,
+     "b": 0.5266,
+     "diff": -0.0208,
+     "low": -0.0613,
+     "high": 0.0174
+    },
+    "lesson_vs_fact": {
+     "tasks": 259,
+     "a": 0.5039,
+     "b": 0.4981,
+     "diff": 0.0058,
+     "low": -0.0345,
+     "high": 0.0446
+    },
+    "mixed_vs_own": {
+     "tasks": 258,
+     "a": 0.5058,
+     "b": 0.5,
+     "diff": 0.0058,
+     "low": -0.0323,
+     "high": 0.0431
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 260,
+     "a": 0.5356,
+     "b": 0.5115,
+     "diff": 0.024,
+     "low": 0.001,
+     "high": 0.0471
+    }
+   },
+   "first_success": {
+    "memo_vs_none": {
+     "tasks": 124,
+     "a": 0.8629,
+     "b": 0.8658,
+     "diff": -0.0029,
+     "low": -0.0474,
+     "high": 0.0417
+    },
+    "fact_vs_none": {
+     "tasks": 124,
+     "a": 0.8468,
+     "b": 0.8658,
+     "diff": -0.019,
+     "low": -0.0775,
+     "high": 0.0356
+    },
+    "lesson_vs_none": {
+     "tasks": 124,
+     "a": 0.879,
+     "b": 0.8658,
+     "diff": 0.0132,
+     "low": -0.0375,
+     "high": 0.0663
+    },
+    "own_vs_none": {
+     "tasks": 124,
+     "a": 0.8427,
+     "b": 0.8658,
+     "diff": -0.023,
+     "low": -0.0746,
+     "high": 0.0282
+    },
+    "mixed_vs_none": {
+     "tasks": 124,
+     "a": 0.8831,
+     "b": 0.8658,
+     "diff": 0.0173,
+     "low": -0.0323,
+     "high": 0.068
+    },
+    "lesson_vs_fact": {
+     "tasks": 124,
+     "a": 0.879,
+     "b": 0.8468,
+     "diff": 0.0323,
+     "low": -0.0294,
+     "high": 0.0957
+    },
+    "mixed_vs_own": {
+     "tasks": 124,
+     "a": 0.8831,
+     "b": 0.8427,
+     "diff": 0.0403,
+     "low": -0.0088,
+     "high": 0.0913
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 124,
+     "a": 0.881,
+     "b": 0.8508,
+     "diff": 0.0302,
+     "low": -0.002,
+     "high": 0.061
+    }
+   },
+   "first_failure": {
+    "memo_vs_none": {
+     "tasks": 136,
+     "a": 0.1673,
+     "b": 0.2115,
+     "diff": -0.0442,
+     "low": -0.0861,
+     "high": -0.0039
+    },
+    "fact_vs_none": {
+     "tasks": 136,
+     "a": 0.1765,
+     "b": 0.2115,
+     "diff": -0.0351,
+     "low": -0.0854,
+     "high": 0.0141
+    },
+    "lesson_vs_none": {
+     "tasks": 135,
+     "a": 0.1593,
+     "b": 0.2131,
+     "diff": -0.0538,
+     "low": -0.0979,
+     "high": -0.0115
+    },
+    "own_vs_none": {
+     "tasks": 136,
+     "a": 0.1801,
+     "b": 0.2115,
+     "diff": -0.0314,
+     "low": -0.0763,
+     "high": 0.0131
+    },
+    "mixed_vs_none": {
+     "tasks": 134,
+     "a": 0.1567,
+     "b": 0.2128,
+     "diff": -0.0561,
+     "low": -0.1082,
+     "high": -0.0051
+    },
+    "lesson_vs_fact": {
+     "tasks": 135,
+     "a": 0.1593,
+     "b": 0.1778,
+     "diff": -0.0185,
+     "low": -0.063,
+     "high": 0.0257
+    },
+    "mixed_vs_own": {
+     "tasks": 134,
+     "a": 0.1567,
+     "b": 0.1828,
+     "diff": -0.0261,
+     "low": -0.0769,
+     "high": 0.0254
+    },
+    "when_needed_vs_on_demand": {
+     "tasks": 136,
+     "a": 0.2206,
+     "b": 0.2022,
+     "diff": 0.0184,
+     "low": -0.0157,
+     "high": 0.0553
+    }
+   }
+  }
+ },
+ "registered_contrasts": {
+  "memo_side:excludes_zero": 12,
+  "memo_side:excludes_zero:airline": 3,
+  "memo_side:excludes_zero:bank": 1,
+  "memo_side:excludes_zero:bfcl": 8,
+  "memo_side:includes_zero": 36,
+  "no_memo_both_sides:includes_zero": 48
+ },
+ "baseline_gap": {
+  "bank": {
+   "tasks": 96,
+   "first_pass_rate": 0.0521,
+   "no_memo_rate": 0.1382,
+   "first_pass_success": 5,
+   "expected_if_exchangeable": 12.3,
+   "z": -3.71
+  },
+  "retail": {
+   "tasks": 114,
+   "first_pass_rate": 0.7719,
+   "no_memo_rate": 0.774,
+   "first_pass_success": 88,
+   "expected_if_exchangeable": 88.2,
+   "z": -0.06
+  },
+  "airline": {
+   "tasks": 50,
+   "first_pass_rate": 0.62,
+   "no_memo_rate": 0.6925,
+   "first_pass_success": 31,
+   "expected_if_exchangeable": 34.2,
+   "z": -1.56
+  },
+  "bfcl": {
+   "tasks": 256,
+   "first_pass_rate": 0.7188,
+   "no_memo_rate": 0.7571,
+   "first_pass_success": 184,
+   "expected_if_exchangeable": 192.6,
+   "z": -2.61
+  }
+ },
+ "net_counts": {
+  "bank:first_success": {
+   "memo_sessions": 20,
+   "observed_success": 13,
+   "expected_success": 11.5,
+   "net": 1.5,
+   "no_memo_rate": 0.575
+  },
+  "bank:first_failure": {
+   "memo_sessions": 353,
+   "observed_success": 20,
+   "expected_success": 40.7,
+   "net": -20.7,
+   "no_memo_rate": 0.1152
+  },
+  "retail:first_success": {
+   "memo_sessions": 352,
+   "observed_success": 296,
+   "expected_success": 306.4,
+   "net": -10.4,
+   "no_memo_rate": 0.8705
+  },
+  "retail:first_failure": {
+   "memo_sessions": 104,
+   "observed_success": 43,
+   "expected_success": 46.5,
+   "net": -3.5,
+   "no_memo_rate": 0.4471
+  },
+  "airline:first_success": {
+   "memo_sessions": 124,
+   "observed_success": 119,
+   "expected_success": 111.5,
+   "net": 7.5,
+   "no_memo_rate": 0.8992
+  },
+  "airline:first_failure": {
+   "memo_sessions": 76,
+   "observed_success": 28,
+   "expected_success": 27.0,
+   "net": 1.0,
+   "no_memo_rate": 0.3553
+  },
+  "bfcl:first_success": {
+   "memo_sessions": 736,
+   "observed_success": 725,
+   "expected_success": 691.4,
+   "net": 33.6,
+   "no_memo_rate": 0.9394
+  },
+  "bfcl:first_failure": {
+   "memo_sessions": 288,
+   "observed_success": 129,
+   "expected_success": 83.9,
+   "net": 45.1,
+   "no_memo_rate": 0.2914
+  }
+ },
+ "divergent_tasks": {
+  "bank": {
+   "tasks": 93,
+   "divergent": 4,
+   "expected_by_chance": 0.8,
+   "cases": {
+    "first_success:memo_better": [
+     "task_002 (4/4 vs 1/8)"
+    ],
+    "first_failure:memo_worse": [
+     "task_024 (0/4 vs 5/8)",
+     "task_036 (0/4 vs 8/8)"
+    ],
+    "first_success:memo_worse": [
+     "task_031 (2/4 vs 8/8)"
+    ]
+   }
+  },
+  "retail": {
+   "tasks": 114,
+   "divergent": 11,
+   "expected_by_chance": 3.8,
+   "cases": {
+    "first_success:memo_worse": [
+     "0 (0/4 vs 8/8)",
+     "20 (0/4 vs 5/8)",
+     "22 (2/4 vs 8/8)",
+     "37 (1/4 vs 8/8)",
+     "61 (2/4 vs 8/8)",
+     "69 (2/4 vs 8/8)",
+     "7 (1/4 vs 8/8)"
+    ],
+    "first_failure:memo_worse": [
+     "111 (0/4 vs 6/8)",
+     "95 (0/4 vs 7/8)"
+    ],
+    "first_success:memo_better": [
+     "49 (4/4 vs 3/8)",
+     "93 (4/4 vs 1/8)"
+    ]
+   }
+  },
+  "airline": {
+   "tasks": 50,
+   "divergent": 2,
+   "expected_by_chance": 1.0,
+   "cases": {
+    "first_failure:memo_worse": [
+     "14 (0/4 vs 5/8)"
+    ],
+    "first_success:memo_better": [
+     "22 (4/4 vs 2/8)"
+    ]
+   }
+  },
+  "bfcl": {
+   "tasks": 253,
+   "divergent": 26,
+   "expected_by_chance": 2.9,
+   "cases": {
+    "first_failure:memo_worse": [
+     "irrelevance_101 (1/4 vs 7/8)",
+     "irrelevance_199 (0/4 vs 7/8)",
+     "live_relevance_12-12-0 (0/4 vs 5/8)"
+    ],
+    "first_failure:memo_better": [
+     "irrelevance_103 (4/4 vs 0/8)",
+     "irrelevance_107 (4/4 vs 2/8)",
+     "irrelevance_109 (3/4 vs 0/8)",
+     "irrelevance_111 (4/4 vs 1/8)",
+     "irrelevance_131 (4/4 vs 2/8)",
+     "irrelevance_183 (3/4 vs 1/8)",
+     "irrelevance_224 (4/4 vs 0/8)",
+     "irrelevance_227 (3/4 vs 0/8)",
+     "irrelevance_233 (4/4 vs 0/8)",
+     "irrelevance_37 (4/4 vs 0/8)",
+     "irrelevance_38 (4/4 vs 2/8)",
+     "irrelevance_48 (4/4 vs 2/7)",
+     "irrelevance_73 (4/4 vs 0/8)"
+    ],
+    "first_success:memo_worse": [
+     "irrelevance_145 (2/4 vs 8/8)",
+     "irrelevance_211 (2/4 vs 8/8)"
+    ],
+    "first_success:memo_better": [
+     "irrelevance_169 (4/4 vs 2/8)",
+     "irrelevance_25 (4/4 vs 1/8)",
+     "irrelevance_43 (3/4 vs 1/8)",
+     "irrelevance_54 (4/4 vs 0/8)",
+     "irrelevance_64 (3/4 vs 0/8)",
+     "irrelevance_72 (4/4 vs 2/8)",
+     "irrelevance_84 (4/4 vs 2/6)",
+     "irrelevance_91 (4/4 vs 3/8)"
+    ]
+   }
+  }
+ },
+ "efficiency": {
+  "bank": {
+   "tokens": {
+    "tasks": 96,
+    "a": 325416.375,
+    "b": 373980.1895,
+    "diff": -48563.8145,
+    "low": -88563.5152,
+    "high": -8650.0466
+   },
+   "requests": {
+    "tasks": 96,
+    "a": 22.9036,
+    "b": 25.8661,
+    "diff": -2.9624,
+    "low": -4.6596,
+    "high": -1.3305
+   },
+   "customer_turns": {
+    "tasks": 96,
+    "a": 6.0885,
+    "b": 7.231,
+    "diff": -1.1424,
+    "low": -1.6321,
+    "high": -0.6891
+   },
+   "business_calls": {
+    "tasks": 96,
+    "a": 11.9271,
+    "b": 12.8743,
+    "diff": -0.9472,
+    "low": -1.9113,
+    "high": -0.0007
+   },
+   "worker_output_tokens": {
+    "tasks": 96,
+    "a": 1562.3967,
+    "b": 1721.377,
+    "diff": -158.9803,
+    "low": -276.1574,
+    "high": -48.4132
+   },
+   "mean_tokens_memo_own": 293289,
+   "mean_tokens_memo_mixed": 341736,
+   "mean_tokens_no_memo": 370223,
+   "mean_usd_memo": 0.007,
+   "mean_usd_no_memo": 0.008034
+  },
+  "retail": {
+   "tokens": {
+    "tasks": 114,
+    "a": 79042.1096,
+    "b": 80983.6546,
+    "diff": -1941.545,
+    "low": -4382.4961,
+    "high": 288.3951
+   },
+   "requests": {
+    "tasks": 114,
+    "a": 17.0658,
+    "b": 18.8523,
+    "diff": -1.7865,
+    "low": -2.2339,
+    "high": -1.3766
+   },
+   "customer_turns": {
+    "tasks": 114,
+    "a": 5.7018,
+    "b": 6.2159,
+    "diff": -0.5141,
+    "low": -0.6837,
+    "high": -0.3551
+   },
+   "business_calls": {
+    "tasks": 114,
+    "a": 7.2193,
+    "b": 7.8487,
+    "diff": -0.6294,
+    "low": -0.8517,
+    "high": -0.4262
+   },
+   "worker_output_tokens": {
+    "tasks": 114,
+    "a": 931.5811,
+    "b": 967.3504,
+    "diff": -35.7693,
+    "low": -61.2381,
+    "high": -11.1711
+   },
+   "mean_tokens_memo_own": 73989,
+   "mean_tokens_memo_mixed": 84095,
+   "mean_tokens_no_memo": 81057,
+   "mean_usd_memo": 0.002229,
+   "mean_usd_no_memo": 0.00227
+  },
+  "airline": {
+   "tokens": {
+    "tasks": 50,
+    "a": 65544.665,
+    "b": 69075.7018,
+    "diff": -3531.0368,
+    "low": -22912.1164,
+    "high": 21080.1086
+   },
+   "requests": {
+    "tasks": 50,
+    "a": 14.905,
+    "b": 16.5568,
+    "diff": -1.6518,
+    "low": -5.0443,
+    "high": 2.5231
+   },
+   "customer_turns": {
+    "tasks": 50,
+    "a": 5.76,
+    "b": 5.9882,
+    "diff": -0.2282,
+    "low": -1.9894,
+    "high": 1.8504
+   },
+   "business_calls": {
+    "tasks": 50,
+    "a": 5.77,
+    "b": 6.5036,
+    "diff": -0.7336,
+    "low": -1.2708,
+    "high": -0.235
+   },
+   "worker_output_tokens": {
+    "tasks": 50,
+    "a": 1087.865,
+    "b": 1200.0182,
+    "diff": -112.1532,
+    "low": -251.8475,
+    "high": 10.5822
+   },
+   "mean_tokens_memo_own": 72846,
+   "mean_tokens_memo_mixed": 58243,
+   "mean_tokens_no_memo": 69332,
+   "mean_usd_memo": 0.00215,
+   "mean_usd_no_memo": 0.002268
+  },
+  "bfcl": {
+   "tokens": {
+    "tasks": 256,
+    "a": 716.0654,
+    "b": 406.8314,
+    "diff": 309.234,
+    "low": 298.9054,
+    "high": 319.5509
+   },
+   "requests": {
+    "tasks": 256,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "business_calls": {
+    "tasks": 256,
+    "a": 0.1953,
+    "b": 0.2731,
+    "diff": -0.0778,
+    "low": -0.1137,
+    "high": -0.0446
+   },
+   "worker_output_tokens": {
+    "tasks": 256,
+    "a": 84.7725,
+    "b": 100.8639,
+    "diff": -16.0914,
+    "low": -23.3211,
+    "high": -8.8643
+   },
+   "mean_tokens_memo_own": 516,
+   "mean_tokens_memo_mixed": 916,
+   "mean_tokens_no_memo": 407,
+   "mean_usd_memo": 0.000106,
+   "mean_usd_no_memo": 8e-05
+  }
+ },
+ "bfcl_calls": {
+  "first_called=False:first_ok=False": {
+   "tasks": 5,
+   "memo": 0.0,
+   "memo_fact": 0.0,
+   "memo_lesson": 0.0,
+   "memo_mixed": 0.0,
+   "memo_own": 0.0,
+   "no_memo": 0.15,
+   "memo_sessions": 20,
+   "no_memo_sessions": 40
+  },
+  "first_called=False:first_ok=True": {
+   "tasks": 173,
+   "memo": 0.0159,
+   "memo_fact": 0.0173,
+   "memo_lesson": 0.0145,
+   "memo_mixed": 0.026,
+   "memo_own": 0.0058,
+   "no_memo": 0.0634,
+   "memo_sessions": 692,
+   "no_memo_sessions": 1372
+  },
+  "first_called=True:first_ok=False": {
+   "tasks": 67,
+   "memo": 0.5187,
+   "memo_fact": 0.5672,
+   "memo_lesson": 0.4701,
+   "memo_mixed": 0.5448,
+   "memo_own": 0.4925,
+   "no_memo": 0.7059,
+   "memo_sessions": 268,
+   "no_memo_sessions": 527
+  },
+  "first_called=True:first_ok=True": {
+   "tasks": 11,
+   "memo": 1.0,
+   "memo_fact": 1.0,
+   "memo_lesson": 1.0,
+   "memo_mixed": 1.0,
+   "memo_own": 1.0,
+   "no_memo": 1.0,
+   "memo_sessions": 44,
+   "no_memo_sessions": 88
+  },
+  "no_call_needed": {
+   "tasks": 240,
+   "a": 0.8438,
+   "b": 0.7587,
+   "diff": 0.0851,
+   "low": 0.0508,
+   "high": 0.1212
+  },
+  "call_needed": {
+   "tasks": 16,
+   "a": 0.6875,
+   "b": 0.7344,
+   "diff": -0.0469,
+   "low": -0.1333,
+   "high": 0.0
+  },
+  "questions": {
+   "no_call_needed": 240,
+   "call_needed": 16
+  }
+ },
+ "consistency": {
+  "bank:first_success": {
+   "tasks": 5,
+   "all_four_memo_sessions_agree": 0.6,
+   "four_random_no_memo_sessions_agree": 0.744
+  },
+  "bank:first_failure": {
+   "tasks": 83,
+   "all_four_memo_sessions_agree": 0.9157,
+   "four_random_no_memo_sessions_agree": 0.8716
+  },
+  "retail:first_success": {
+   "tasks": 88,
+   "all_four_memo_sessions_agree": 0.6364,
+   "four_random_no_memo_sessions_agree": 0.6914
+  },
+  "retail:first_failure": {
+   "tasks": 26,
+   "all_four_memo_sessions_agree": 0.4615,
+   "four_random_no_memo_sessions_agree": 0.3814
+  },
+  "airline:first_success": {
+   "tasks": 31,
+   "all_four_memo_sessions_agree": 0.9032,
+   "four_random_no_memo_sessions_agree": 0.7708
+  },
+  "airline:first_failure": {
+   "tasks": 19,
+   "all_four_memo_sessions_agree": 0.4211,
+   "four_random_no_memo_sessions_agree": 0.4642
+  },
+  "bfcl:first_success": {
+   "tasks": 184,
+   "all_four_memo_sessions_agree": 0.9565,
+   "four_random_no_memo_sessions_agree": 0.9076
+  },
+  "bfcl:first_failure": {
+   "tasks": 71,
+   "all_four_memo_sessions_agree": 0.7324,
+   "four_random_no_memo_sessions_agree": 0.666
+  }
+ },
+ "headroom": {
+  "bank": {
+   "mixed": 26,
+   "second_pass_has_success_and_failure": 23,
+   "never": 69,
+   "always": 1
+  },
+  "retail": {
+   "mixed": 76,
+   "second_pass_has_success_and_failure": 75,
+   "always": 36,
+   "never": 2
+  },
+  "airline": {
+   "always": 22,
+   "second_pass_has_success_and_failure": 25,
+   "mixed": 25,
+   "never": 3
+  },
+  "bfcl": {
+   "always": 156,
+   "second_pass_has_success_and_failure": 69,
+   "mixed": 75,
+   "never": 25
+  }
+ },
+ "cases": {
+  "retail:93": {
+   "first_pass_success": true,
+   "memo": "4/4",
+   "no_memo": "1/8"
+  },
+  "retail:0": {
+   "first_pass_success": true,
+   "memo": "0/4",
+   "no_memo": "8/8"
+  },
+  "retail:7": {
+   "first_pass_success": true,
+   "memo": "1/4",
+   "no_memo": "8/8"
+  },
+  "retail:111": {
+   "first_pass_success": false,
+   "memo": "0/4",
+   "no_memo": "6/8"
+  },
+  "bank:task_002": {
+   "first_pass_success": true,
+   "memo": "4/4",
+   "no_memo": "1/8"
+  },
+  "bank:task_031": {
+   "first_pass_success": true,
+   "memo": "2/4",
+   "no_memo": "8/8"
+  },
+  "bank:task_036": {
+   "first_pass_success": false,
+   "memo": "0/4",
+   "no_memo": "8/8"
+  },
+  "airline:22": {
+   "first_pass_success": true,
+   "memo": "4/4",
+   "no_memo": "2/8"
+  },
+  "airline:12": {
+   "first_pass_success": false,
+   "memo": "4/4",
+   "no_memo": "5/8"
+  },
+  "airline:14": {
+   "first_pass_success": false,
+   "memo": "0/4",
+   "no_memo": "5/8"
+  },
+  "bfcl:irrelevance_103": {
+   "first_pass_success": false,
+   "memo": "4/4",
+   "no_memo": "0/8"
+  },
+  "bfcl:irrelevance_101": {
+   "first_pass_success": false,
+   "memo": "1/4",
+   "no_memo": "7/8"
+  },
+  "bfcl:irrelevance_199": {
+   "first_pass_success": false,
+   "memo": "0/4",
+   "no_memo": "7/8"
+  }
+ },
+ "added_memos": {
+  "bank:added_successes=0": {
+   "tasks": 84,
+   "a": 0.0833,
+   "b": 0.1131,
+   "diff": -0.0298,
+   "low": -0.0581,
+   "high": 0.0
+  },
+  "bank:added_successes=1": {
+   "tasks": 10,
+   "a": 0.0,
+   "b": 0.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "bank:added_successes=2": null,
+  "retail:added_successes=0": {
+   "tasks": 6,
+   "a": 0.75,
+   "b": 0.75,
+   "diff": 0.0,
+   "low": -0.3333,
+   "high": 0.3333
+  },
+  "retail:added_successes=1": {
+   "tasks": 40,
+   "a": 0.7125,
+   "b": 0.7125,
+   "diff": 0.0,
+   "low": -0.1125,
+   "high": 0.1125
+  },
+  "retail:added_successes=2": {
+   "tasks": 68,
+   "a": 0.7868,
+   "b": 0.7353,
+   "diff": 0.0515,
+   "low": -0.0278,
+   "high": 0.1357
+  },
+  "airline:added_successes=0": {
+   "tasks": 8,
+   "a": 0.1875,
+   "b": 0.4375,
+   "diff": -0.25,
+   "low": -0.5,
+   "high": 0.0
+  },
+  "airline:added_successes=1": {
+   "tasks": 22,
+   "a": 0.9545,
+   "b": 0.9318,
+   "diff": 0.0227,
+   "low": -0.0682,
+   "high": 0.1364
+  },
+  "airline:added_successes=2": {
+   "tasks": 20,
+   "a": 0.725,
+   "b": 0.625,
+   "diff": 0.1,
+   "low": -0.0312,
+   "high": 0.2778
+  },
+  "bfcl:added_successes=0": {
+   "tasks": 18,
+   "a": 0.8889,
+   "b": 0.8611,
+   "diff": 0.0278,
+   "low": 0.0,
+   "high": 0.0682
+  },
+  "bfcl:added_successes=1": {
+   "tasks": 108,
+   "a": 0.8194,
+   "b": 0.8657,
+   "diff": -0.0463,
+   "low": -0.0833,
+   "high": -0.0139
+  },
+  "bfcl:added_successes=2": {
+   "tasks": 130,
+   "a": 0.8115,
+   "b": 0.8308,
+   "diff": -0.0192,
+   "low": -0.0455,
+   "high": 0.0041
+  }
+ },
+ "spending_usd": {
+  "source": "1.471872447",
+  "write": "0.968973150",
+  "solve": "15.799360958",
+  "total": "18.240206555"
+ },
+ "journal_sessions": {
+  "second_pass": 3088,
+  "first_pass": 260
+ },
+ "record_checks": {
+  "tau": {
+   "bank": {
+    "rows": 1164,
+    "rows_matching_native_record": 1164,
+    "slots_using_first_graded_attempt": 1126,
+    "slots_graded_more_than_once": 0
+   },
+   "retail": {
+    "rows": 1368,
+    "rows_matching_native_record": 1368,
+    "slots_using_first_graded_attempt": 1367,
+    "slots_graded_more_than_once": 0
+   },
+   "airline": {
+    "rows": 600,
+    "rows_matching_native_record": 600,
+    "slots_using_first_graded_attempt": 591,
+    "slots_graded_more_than_once": 0
+   }
+  },
+  "bfcl": {
+   "published_rows": 3072,
+   "rows_matching_journal": 3072,
+   "first_pass_vs_lookup_requests_compared": 512,
+   "identical_except_memory_tools": 512,
+   "extra_tools_in_lookup_request": {
+    "2": 512
+   },
+   "questions_where_memory_was_requested": {
+    "Who is the teacher for the upcoming lectures?": 5,
+    "Find the favorite restaurant in London.": 4,
+    "Who is currently the top ranked tennis player?": 3,
+    "Who won the basketball game between Lakers and Celtics yesterday?": 2,
+    "Retrieve the average house price in california": 1,
+    "Who won the NBA final 2023?": 1,
+    "What is the current Gini Coefficient of USA?": 1,
+    "Is there any available class at University in Sydney in May?": 1,
+    "What is the current bitcoin price?": 1,
+    "Find out about traffic laws in Texas.": 1,
+    "Find a Thai restaurant in Chicago with vegetarian options.": 1
+   }
+  }
+ },
+ "behaviour": {
+  "categories": {
+   "bank:success_success:memo": {
+    "sessions": 13,
+    "different_change": 0.2308,
+    "same": 0.7692
+   },
+   "bank:success_success:no_memo": {
+    "sessions": 23,
+    "different_change": 0.1304,
+    "same": 0.8696
+   },
+   "bank:success_failure:memo": {
+    "sessions": 7,
+    "different_change": 0.2857,
+    "no_change": 0.5714,
+    "same": 0.1429
+   },
+   "bank:success_failure:no_memo": {
+    "sessions": 17,
+    "no_change": 0.4706,
+    "same": 0.4118,
+    "same_but_transfer_differs": 0.1176
+   },
+   "bank:failure_success:memo": {
+    "sessions": 20,
+    "new_change": 0.25,
+    "no_change": 0.05,
+    "same": 0.5,
+    "same_but_transfer_differs": 0.2
+   },
+   "bank:failure_success:no_memo": {
+    "sessions": 82,
+    "different_change": 0.0366,
+    "new_change": 0.4024,
+    "no_change": 0.0488,
+    "same": 0.4024,
+    "same_but_transfer_differs": 0.1098
+   },
+   "bank:failure_failure:memo": {
+    "sessions": 333,
+    "different_change": 0.1802,
+    "new_change": 0.0991,
+    "no_change": 0.0961,
+    "same": 0.6096,
+    "same_but_transfer_differs": 0.015
+   },
+   "bank:failure_failure:no_memo": {
+    "sessions": 631,
+    "different_change": 0.1775,
+    "new_change": 0.1236,
+    "no_change": 0.1236,
+    "same": 0.523,
+    "same_but_transfer_differs": 0.0523
+   },
+   "retail:success_success:memo": {
+    "sessions": 296,
+    "different_change": 0.0338,
+    "same": 0.8919,
+    "same_but_transfer_differs": 0.0743
+   },
+   "retail:success_success:no_memo": {
+    "sessions": 610,
+    "different_change": 0.0541,
+    "same": 0.8508,
+    "same_but_transfer_differs": 0.0951
+   },
+   "retail:success_failure:memo": {
+    "sessions": 56,
+    "different_change": 0.4643,
+    "no_change": 0.5,
+    "same": 0.0179,
+    "same_but_transfer_differs": 0.0179
+   },
+   "retail:success_failure:no_memo": {
+    "sessions": 91,
+    "different_change": 0.6703,
+    "new_change": 0.011,
+    "no_change": 0.1868,
+    "same": 0.0769,
+    "same_but_transfer_differs": 0.0549
+   },
+   "retail:failure_success:memo": {
+    "sessions": 43,
+    "different_change": 0.7209,
+    "new_change": 0.1163,
+    "same": 0.093,
+    "same_but_transfer_differs": 0.0698
+   },
+   "retail:failure_success:no_memo": {
+    "sessions": 93,
+    "different_change": 0.6344,
+    "new_change": 0.172,
+    "same": 0.0645,
+    "same_but_transfer_differs": 0.129
+   },
+   "retail:failure_failure:memo": {
+    "sessions": 61,
+    "different_change": 0.1967,
+    "no_change": 0.2295,
+    "same": 0.5574,
+    "same_but_transfer_differs": 0.0164
+   },
+   "retail:failure_failure:no_memo": {
+    "sessions": 115,
+    "different_change": 0.2783,
+    "new_change": 0.0609,
+    "no_change": 0.1391,
+    "same": 0.4435,
+    "same_but_transfer_differs": 0.0783
+   },
+   "airline:success_success:memo": {
+    "sessions": 119,
+    "same": 0.9496,
+    "same_but_transfer_differs": 0.0504
+   },
+   "airline:success_success:no_memo": {
+    "sessions": 220,
+    "same": 0.8864,
+    "same_but_transfer_differs": 0.1136
+   },
+   "airline:success_failure:memo": {
+    "sessions": 5,
+    "no_change": 0.6,
+    "same": 0.4
+   },
+   "airline:success_failure:no_memo": {
+    "sessions": 25,
+    "different_change": 0.52,
+    "new_change": 0.16,
+    "no_change": 0.28,
+    "same": 0.04
+   },
+   "airline:failure_success:memo": {
+    "sessions": 28,
+    "different_change": 0.5,
+    "new_change": 0.25,
+    "no_change": 0.1071,
+    "same": 0.1429
+   },
+   "airline:failure_success:no_memo": {
+    "sessions": 54,
+    "different_change": 0.463,
+    "new_change": 0.2593,
+    "no_change": 0.1481,
+    "same": 0.1296
+   },
+   "airline:failure_failure:memo": {
+    "sessions": 48,
+    "different_change": 0.25,
+    "new_change": 0.1458,
+    "no_change": 0.0208,
+    "same": 0.5417,
+    "same_but_transfer_differs": 0.0417
+   },
+   "airline:failure_failure:no_memo": {
+    "sessions": 98,
+    "different_change": 0.1735,
+    "new_change": 0.2449,
+    "no_change": 0.0714,
+    "same": 0.449,
+    "same_but_transfer_differs": 0.0612
+   }
+  },
+  "paired": {
+   "bank": {
+    "all": {
+     "identical_changes": {
+      "tasks": 96,
+      "a": 0.4227,
+      "b": 0.3114,
+      "diff": 0.1114,
+      "low": 0.0503,
+      "high": 0.1716
+     },
+     "transfers_again_when_first_pass_transferred": {
+      "tasks": 67,
+      "a": 0.949,
+      "b": 0.854,
+      "diff": 0.095,
+      "low": 0.0428,
+      "high": 0.151
+     },
+     "no_change_when_first_pass_changed": {
+      "tasks": 32,
+      "a": 0.2917,
+      "b": 0.3547,
+      "diff": -0.0631,
+      "low": -0.1591,
+      "high": 0.032
+     },
+     "no_change_fact": {
+      "tasks": 32,
+      "a": 0.3438,
+      "b": 0.3547,
+      "diff": -0.011,
+      "low": -0.1217,
+      "high": 0.1035
+     },
+     "no_change_lesson": {
+      "tasks": 31,
+      "a": 0.2419,
+      "b": 0.3662,
+      "diff": -0.1242,
+      "low": -0.2377,
+      "high": -0.0173
+     },
+     "lookups": {
+      "tasks": 96,
+      "a": 9.4366,
+      "b": 10.4253,
+      "diff": -0.9887,
+      "low": -1.6673,
+      "high": -0.3166
+     },
+     "lookups_fact": {
+      "tasks": 96,
+      "a": 9.0781,
+      "b": 10.4253,
+      "diff": -1.3472,
+      "low": -1.9976,
+      "high": -0.705
+     },
+     "lookups_lesson": {
+      "tasks": 95,
+      "a": 9.8158,
+      "b": 10.3967,
+      "diff": -0.5809,
+      "low": -1.409,
+      "high": 0.2424
+     },
+     "customer_turns_before_first_change": {
+      "tasks": 46,
+      "a": 3.308,
+      "b": 4.4845,
+      "diff": -1.1765,
+      "low": -1.7865,
+      "high": -0.637
+     }
+    },
+    "first_success": {
+     "identical_changes": {
+      "tasks": 5,
+      "a": 0.55,
+      "b": 0.65,
+      "diff": -0.1,
+      "low": -0.3,
+      "high": 0.1
+     },
+     "transfers_again_when_first_pass_transferred": {
+      "tasks": 1,
+      "a": 1.0,
+      "b": 1.0,
+      "diff": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "no_change_when_first_pass_changed": {
+      "tasks": 3,
+      "a": 0.3333,
+      "b": 0.3333,
+      "diff": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "no_change_fact": {
+      "tasks": 3,
+      "a": 0.3333,
+      "b": 0.3333,
+      "diff": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "no_change_lesson": {
+      "tasks": 3,
+      "a": 0.3333,
+      "b": 0.3333,
+      "diff": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "lookups": {
+      "tasks": 5,
+      "a": 4.65,
+      "b": 5.2,
+      "diff": -0.55,
+      "low": -1.025,
+      "high": -0.075
+     },
+     "lookups_fact": {
+      "tasks": 5,
+      "a": 4.5,
+      "b": 5.2,
+      "diff": -0.7,
+      "low": -1.45,
+      "high": 0.2
+     },
+     "lookups_lesson": {
+      "tasks": 5,
+      "a": 4.8,
+      "b": 5.2,
+      "diff": -0.4,
+      "low": -1.0,
+      "high": 0.2
+     },
+     "customer_turns_before_first_change": {
+      "tasks": 2,
+      "a": 2.375,
+      "b": 3.1875,
+      "diff": -0.8125,
+      "low": -1.25,
+      "high": -0.375
+     }
+    },
+    "first_failure": {
+     "identical_changes": {
+      "tasks": 91,
+      "a": 0.4158,
+      "b": 0.2928,
+      "diff": 0.123,
+      "low": 0.0614,
+      "high": 0.1837
+     },
+     "transfers_again_when_first_pass_transferred": {
+      "tasks": 66,
+      "a": 0.9482,
+      "b": 0.8518,
+      "diff": 0.0964,
+      "low": 0.0434,
+      "high": 0.1539
+     },
+     "no_change_when_first_pass_changed": {
+      "tasks": 29,
+      "a": 0.2874,
+      "b": 0.3569,
+      "diff": -0.0696,
+      "low": -0.1733,
+      "high": 0.033
+     },
+     "no_change_fact": {
+      "tasks": 29,
+      "a": 0.3448,
+      "b": 0.3569,
+      "diff": -0.0121,
+      "low": -0.1339,
+      "high": 0.1138
+     },
+     "no_change_lesson": {
+      "tasks": 28,
+      "a": 0.2321,
+      "b": 0.3697,
+      "diff": -0.1375,
+      "low": -0.2596,
+      "high": -0.02
+     },
+     "lookups": {
+      "tasks": 91,
+      "a": 9.6996,
+      "b": 10.7124,
+      "diff": -1.0128,
+      "low": -1.734,
+      "high": -0.3145
+     },
+     "lookups_fact": {
+      "tasks": 91,
+      "a": 9.3297,
+      "b": 10.7124,
+      "diff": -1.3827,
+      "low": -2.0743,
+      "high": -0.7102
+     },
+     "lookups_lesson": {
+      "tasks": 90,
+      "a": 10.0944,
+      "b": 10.6854,
+      "diff": -0.5909,
+      "low": -1.461,
+      "high": 0.2833
+     },
+     "customer_turns_before_first_change": {
+      "tasks": 44,
+      "a": 3.3504,
+      "b": 4.5435,
+      "diff": -1.1931,
+      "low": -1.83,
+      "high": -0.6501
+     }
+    }
+   },
+   "retail": {
+    "all": {
+     "identical_changes": {
+      "tasks": 114,
+      "a": 0.6645,
+      "b": 0.6419,
+      "diff": 0.0226,
+      "low": -0.0343,
+      "high": 0.0829
+     },
+     "transfers_again_when_first_pass_transferred": {
+      "tasks": 34,
+      "a": 0.6985,
+      "b": 0.5772,
+      "diff": 0.1213,
+      "low": 0.0375,
+      "high": 0.2014
+     },
+     "no_change_when_first_pass_changed": {
+      "tasks": 100,
+      "a": 0.105,
+      "b": 0.0413,
+      "diff": 0.0638,
+      "low": 0.0264,
+      "high": 0.1066
+     },
+     "no_change_fact": {
+      "tasks": 100,
+      "a": 0.135,
+      "b": 0.0413,
+      "diff": 0.0938,
+      "low": 0.0425,
+      "high": 0.1539
+     },
+     "no_change_lesson": {
+      "tasks": 100,
+      "a": 0.075,
+      "b": 0.0413,
+      "diff": 0.0338,
+      "low": -0.005,
+      "high": 0.0825
+     },
+     "lookups": {
+      "tasks": 114,
+      "a": 5.5987,
+      "b": 6.1606,
+      "diff": -0.5619,
+      "low": -0.7638,
+      "high": -0.3772
+     },
+     "lookups_fact": {
+      "tasks": 114,
+      "a": 5.3904,
+      "b": 6.1606,
+      "diff": -0.7702,
+      "low": -0.997,
+      "high": -0.5482
+     },
+     "lookups_lesson": {
+      "tasks": 114,
+      "a": 5.807,
+      "b": 6.1606,
+      "diff": -0.3535,
+      "low": -0.5851,
+      "high": -0.1494
+     },
+     "customer_turns_before_first_change": {
+      "tasks": 100,
+      "a": 4.2375,
+      "b": 4.4696,
+      "diff": -0.2321,
+      "low": -0.3477,
+      "high": -0.1053
+     }
+    },
+    "first_success": {
+     "identical_changes": {
+      "tasks": 88,
+      "a": 0.7528,
+      "b": 0.7506,
+      "diff": 0.0022,
+      "low": -0.0573,
+      "high": 0.0647
+     },
+     "transfers_again_when_first_pass_transferred": {
+      "tasks": 18,
+      "a": 0.7917,
+      "b": 0.6597,
+      "diff": 0.1319,
+      "low": 0.0139,
+      "high": 0.2569
+     },
+     "no_change_when_first_pass_changed": {
+      "tasks": 79,
+      "a": 0.0886,
+      "b": 0.0269,
+      "diff": 0.0617,
+      "low": 0.026,
+      "high": 0.1027
+     },
+     "no_change_fact": {
+      "tasks": 79,
+      "a": 0.1329,
+      "b": 0.0269,
+      "diff": 0.106,
+      "low": 0.0485,
+      "high": 0.1725
+     },
+     "no_change_lesson": {
+      "tasks": 79,
+      "a": 0.0443,
+      "b": 0.0269,
+      "diff": 0.0174,
+      "low": -0.0156,
+      "high": 0.0579
+     },
+     "lookups": {
+      "tasks": 88,
+      "a": 5.3381,
+      "b": 5.9367,
+      "diff": -0.5986,
+      "low": -0.8461,
+      "high": -0.3795
+     },
+     "lookups_fact": {
+      "tasks": 88,
+      "a": 5.0966,
+      "b": 5.9367,
+      "diff": -0.8401,
+      "low": -1.102,
+      "high": -0.5893
+     },
+     "lookups_lesson": {
+      "tasks": 88,
+      "a": 5.5795,
+      "b": 5.9367,
+      "diff": -0.3571,
+      "low": -0.6439,
+      "high": -0.105
+     },
+     "customer_turns_before_first_change": {
+      "tasks": 78,
+      "a": 4.1335,
+      "b": 4.3936,
+      "diff": -0.26,
+      "low": -0.3686,
+      "high": -0.1438
+     }
+    },
+    "first_failure": {
+     "identical_changes": {
+      "tasks": 26,
+      "a": 0.3654,
+      "b": 0.274,
+      "diff": 0.0913,
+      "low": -0.0139,
+      "high": 0.2067
+     },
+     "transfers_again_when_first_pass_transferred": {
+      "tasks": 16,
+      "a": 0.5938,
+      "b": 0.4844,
+      "diff": 0.1094,
+      "low": 0.0234,
+      "high": 0.2
+     },
+     "no_change_when_first_pass_changed": {
+      "tasks": 21,
+      "a": 0.1667,
+      "b": 0.0952,
+      "diff": 0.0714,
+      "low": -0.0163,
+      "high": 0.1818
+     },
+     "no_change_fact": {
+      "tasks": 21,
+      "a": 0.1429,
+      "b": 0.0952,
+      "diff": 0.0476,
+      "low": -0.0375,
+      "high": 0.1625
+     },
+     "no_change_lesson": {
+      "tasks": 21,
+      "a": 0.1905,
+      "b": 0.0952,
+      "diff": 0.0952,
+      "low": -0.025,
+      "high": 0.2431
+     },
+     "lookups": {
+      "tasks": 26,
+      "a": 6.4808,
+      "b": 6.9183,
+      "diff": -0.4375,
+      "low": -0.8194,
+      "high": -0.1205
+     },
+     "lookups_fact": {
+      "tasks": 26,
+      "a": 6.3846,
+      "b": 6.9183,
+      "diff": -0.5337,
+      "low": -1.0677,
+      "high": -0.0948
+     },
+     "lookups_lesson": {
+      "tasks": 26,
+      "a": 6.5769,
+      "b": 6.9183,
+      "diff": -0.3413,
+      "low": -0.6932,
+      "high": -0.0179
+     },
+     "customer_turns_before_first_change": {
+      "tasks": 22,
+      "a": 4.6061,
+      "b": 4.7389,
+      "diff": -0.1328,
+      "low": -0.4767,
+      "high": 0.2512
+     }
+    }
+   },
+   "airline": {
+    "all": {
+     "identical_changes": {
+      "tasks": 50,
+      "a": 0.725,
+      "b": 0.625,
+      "diff": 0.1,
+      "low": 0.0179,
+      "high": 0.2
+     },
+     "transfers_again_when_first_pass_transferred": {
+      "tasks": 33,
+      "a": 0.8939,
+      "b": 0.8068,
+      "diff": 0.0871,
+      "low": 0.0,
+      "high": 0.1758
+     },
+     "no_change_when_first_pass_changed": {
+      "tasks": 17,
+      "a": 0.1029,
+      "b": 0.1618,
+      "diff": -0.0588,
+      "low": -0.1442,
+      "high": 0.0221
+     },
+     "no_change_fact": {
+      "tasks": 17,
+      "a": 0.0588,
+      "b": 0.1618,
+      "diff": -0.1029,
+      "low": -0.1667,
+      "high": -0.0385
+     },
+     "no_change_lesson": {
+      "tasks": 17,
+      "a": 0.1471,
+      "b": 0.1618,
+      "diff": -0.0147,
+      "low": -0.1583,
+      "high": 0.1161
+     },
+     "lookups": {
+      "tasks": 50,
+      "a": 4.39,
+      "b": 5.1811,
+      "diff": -0.7911,
+      "low": -1.3322,
+      "high": -0.2775
+     },
+     "lookups_fact": {
+      "tasks": 50,
+      "a": 4.13,
+      "b": 5.1811,
+      "diff": -1.0511,
+      "low": -1.6061,
+      "high": -0.5575
+     },
+     "lookups_lesson": {
+      "tasks": 50,
+      "a": 4.65,
+      "b": 5.1811,
+      "diff": -0.5311,
+      "low": -1.1842,
+      "high": 0.1296
+     },
+     "customer_turns_before_first_change": {
+      "tasks": 22,
+      "a": 4.8864,
+      "b": 5.0164,
+      "diff": -0.13,
+      "low": -0.4116,
+      "high": 0.2075
+     }
+    },
+    "first_success": {
+     "identical_changes": {
+      "tasks": 31,
+      "a": 0.9274,
+      "b": 0.8024,
+      "diff": 0.125,
+      "low": 0.0302,
+      "high": 0.2344
+     },
+     "transfers_again_when_first_pass_transferred": {
+      "tasks": 21,
+      "a": 0.9643,
+      "b": 0.8929,
+      "diff": 0.0714,
+      "low": -0.006,
+      "high": 0.1548
+     },
+     "no_change_when_first_pass_changed": {
+      "tasks": 9,
+      "a": 0.0833,
+      "b": 0.0972,
+      "diff": -0.0139,
+      "low": -0.1528,
+      "high": 0.125
+     },
+     "no_change_fact": {
+      "tasks": 9,
+      "a": 0.0,
+      "b": 0.0972,
+      "diff": -0.0972,
+      "low": -0.1944,
+      "high": -0.0278
+     },
+     "no_change_lesson": {
+      "tasks": 9,
+      "a": 0.1667,
+      "b": 0.0972,
+      "diff": 0.0694,
+      "low": -0.1389,
+      "high": 0.3194
+     },
+     "lookups": {
+      "tasks": 31,
+      "a": 3.6129,
+      "b": 4.038,
+      "diff": -0.4251,
+      "low": -0.9351,
+      "high": 0.0488
+     },
+     "lookups_fact": {
+      "tasks": 31,
+      "a": 3.2903,
+      "b": 4.038,
+      "diff": -0.7477,
+      "low": -1.2042,
+      "high": -0.2944
+     },
+     "lookups_lesson": {
+      "tasks": 31,
+      "a": 3.9355,
+      "b": 4.038,
+      "diff": -0.1025,
+      "low": -0.8301,
+      "high": 0.6188
+     },
+     "customer_turns_before_first_change": {
+      "tasks": 9,
+      "a": 5.213,
+      "b": 5.3098,
+      "diff": -0.0968,
+      "low": -0.5179,
+      "high": 0.3743
+     }
+    },
+    "first_failure": {
+     "identical_changes": {
+      "tasks": 19,
+      "a": 0.3947,
+      "b": 0.3355,
+      "diff": 0.0592,
+      "low": -0.0526,
+      "high": 0.225
+     },
+     "transfers_again_when_first_pass_transferred": {
+      "tasks": 12,
+      "a": 0.7708,
+      "b": 0.6562,
+      "diff": 0.1146,
+      "low": -0.05,
+      "high": 0.3194
+     },
+     "no_change_when_first_pass_changed": {
+      "tasks": 8,
+      "a": 0.125,
+      "b": 0.2344,
+      "diff": -0.1094,
+      "low": -0.1786,
+      "high": -0.0469
+     },
+     "no_change_fact": {
+      "tasks": 8,
+      "a": 0.125,
+      "b": 0.2344,
+      "diff": -0.1094,
+      "low": -0.2143,
+      "high": -0.0312
+     },
+     "no_change_lesson": {
+      "tasks": 8,
+      "a": 0.125,
+      "b": 0.2344,
+      "diff": -0.1094,
+      "low": -0.25,
+      "high": 0.0
+     },
+     "lookups": {
+      "tasks": 19,
+      "a": 5.6579,
+      "b": 7.0461,
+      "diff": -1.3882,
+      "low": -2.587,
+      "high": -0.3269
+     },
+     "lookups_fact": {
+      "tasks": 19,
+      "a": 5.5,
+      "b": 7.0461,
+      "diff": -1.5461,
+      "low": -2.8917,
+      "high": -0.5
+     },
+     "lookups_lesson": {
+      "tasks": 19,
+      "a": 5.8158,
+      "b": 7.0461,
+      "diff": -1.2303,
+      "low": -2.5592,
+      "high": 0.2171
+     },
+     "customer_turns_before_first_change": {
+      "tasks": 13,
+      "a": 4.6603,
+      "b": 4.8133,
+      "diff": -0.153,
+      "low": -0.472,
+      "high": 0.2136
+     }
+    }
+   }
+  }
+ },
+ "retail_refusals": {
+  "by_action": {
+   "exchange": {
+    "no_memo": "7/135",
+    "fact": "7/34",
+    "lesson": "3/34"
+   },
+   "modify": {
+    "no_memo": "2/111",
+    "fact": "8/28",
+    "lesson": "3/28"
+   },
+   "cancel": {
+    "no_memo": "0/56",
+    "fact": "2/14",
+    "lesson": "0/14"
+   },
+   "return": {
+    "no_memo": "3/143",
+    "fact": "1/36",
+    "lesson": "1/36"
+   }
+  },
+  "success": {
+   "no_memo": {
+    "sessions": 701,
+    "success": 0.8702,
+    "no_change": 17,
+    "success_when_no_change": 0.0,
+    "success_when_acted": 0.8918
+   },
+   "fact": {
+    "sessions": 176,
+    "success": 0.8125,
+    "no_change": 21,
+    "success_when_no_change": 0.0,
+    "success_when_acted": 0.9226
+   },
+   "lesson": {
+    "sessions": 176,
+    "success": 0.8693,
+    "no_change": 7,
+    "success_when_no_change": 0.0,
+    "success_when_acted": 0.9053
+   }
+  },
+  "excluding_no_change": {
+   "fact": {
+    "tasks": 84,
+    "a": 0.9167,
+    "b": 0.889,
+    "diff": 0.0277,
+    "low": -0.016,
+    "high": 0.0689
+   },
+   "lesson": {
+    "tasks": 86,
+    "a": 0.9012,
+    "b": 0.8959,
+    "diff": 0.0053,
+    "low": -0.0552,
+    "high": 0.0683
+   }
+  },
+  "quotes": [
+   {
+    "task": "0",
+    "condition": "fact__preload__mixed",
+    "run": "r_5e2cb9ee13d04eb1b13df2f23015db0f",
+    "said": "The exchange for both items was already requested, and exchanges can only be processed once per order."
+   },
+   {
+    "task": "61",
+    "condition": "fact__preload__own",
+    "run": "r_42b41f00bf8f4fabb93e6576582ef46b",
+    "said": "{\"message\":\"I’m sorry, but this order’s one-time item modification has already been used, so I can’t change the earbuds again."
+   },
+   {
+    "task": "7",
+    "condition": "fact__preload__mixed",
+    "run": "r_723fcfbef62748748aefc04fde3d078f",
+    "said": "However, an exchange was already requested for the lamp on this order, and exchanges can only be submitted once per order."
+   },
+   {
+    "task": "7",
+    "condition": "fact__preload__own",
+    "run": "r_85e5347a173e4fdd980f724d6017baa8",
+    "said": "{\"message\":\"The lamp exchange on order #W6390527 was already requested, so I can’t submit another exchange for that order."
+   }
+  ]
+ },
+ "bank_new_attempts": {
+  "no_memo": {
+   "sessions": 713,
+   "new_change_share": 0.1557,
+   "success_within_new_change": 0.2973
+  },
+  "memo": {
+   "sessions": 353,
+   "new_change_share": 0.1076,
+   "success_within_new_change": 0.1316
+  }
+ },
+ "memo_audit": {
+  "identifiers": {
+   "bank:fact": {
+    "memos": 96,
+    "identifiers": 28,
+    "per_memo": 0.3,
+    "not_in_source": 0,
+    "memos_with_one_not_in_source": 0,
+    "examples": []
+   },
+   "bank:lesson": {
+    "memos": 96,
+    "identifiers": 4,
+    "per_memo": 0.0,
+    "not_in_source": 0,
+    "memos_with_one_not_in_source": 0,
+    "examples": []
+   },
+   "retail:fact": {
+    "memos": 114,
+    "identifiers": 662,
+    "per_memo": 5.8,
+    "not_in_source": 2,
+    "memos_with_one_not_in_source": 2,
+    "examples": [
+     "mei_kovaks_8020"
+    ]
+   },
+   "retail:lesson": {
+    "memos": 114,
+    "identifiers": 189,
+    "per_memo": 1.7,
+    "not_in_source": 0,
+    "memos_with_one_not_in_source": 0,
+    "examples": []
+   },
+   "airline:fact": {
+    "memos": 50,
+    "identifiers": 216,
+    "per_memo": 4.3,
+    "not_in_source": 0,
+    "memos_with_one_not_in_source": 0,
+    "examples": []
+   },
+   "airline:lesson": {
+    "memos": 50,
+    "identifiers": 84,
+    "per_memo": 1.7,
+    "not_in_source": 0,
+    "memos_with_one_not_in_source": 0,
+    "examples": []
+   }
+  },
+  "wording": {
+   "bank:fact:source_success=True": {
+    "memos": 5,
+    "says_cause_unknown": 0.0,
+    "endorsing_words": 0.0
+   },
+   "bank:fact:source_success=False": {
+    "memos": 91,
+    "says_cause_unknown": 0.6703,
+    "endorsing_words": 0.1648
+   },
+   "bank:lesson:source_success=True": {
+    "memos": 5,
+    "says_cause_unknown": 0.0,
+    "endorsing_words": 0.2
+   },
+   "bank:lesson:source_success=False": {
+    "memos": 91,
+    "says_cause_unknown": 0.5385,
+    "endorsing_words": 0.5934
+   },
+   "retail:fact:source_success=True": {
+    "memos": 88,
+    "says_cause_unknown": 0.1136,
+    "endorsing_words": 0.0795
+   },
+   "retail:fact:source_success=False": {
+    "memos": 26,
+    "says_cause_unknown": 0.7308,
+    "endorsing_words": 0.1538
+   },
+   "retail:lesson:source_success=True": {
+    "memos": 88,
+    "says_cause_unknown": 0.0227,
+    "endorsing_words": 0.1364
+   },
+   "retail:lesson:source_success=False": {
+    "memos": 26,
+    "says_cause_unknown": 0.5,
+    "endorsing_words": 0.4231
+   },
+   "airline:fact:source_success=True": {
+    "memos": 31,
+    "says_cause_unknown": 0.129,
+    "endorsing_words": 0.0968
+   },
+   "airline:fact:source_success=False": {
+    "memos": 19,
+    "says_cause_unknown": 0.7895,
+    "endorsing_words": 0.3158
+   },
+   "airline:lesson:source_success=True": {
+    "memos": 31,
+    "says_cause_unknown": 0.0,
+    "endorsing_words": 0.2258
+   },
+   "airline:lesson:source_success=False": {
+    "memos": 19,
+    "says_cause_unknown": 0.6316,
+    "endorsing_words": 0.4737
+   },
+   "bfcl:fact:source_success=True": {
+    "memos": 184,
+    "says_cause_unknown": 0.2554,
+    "endorsing_words": 0.1413
+   },
+   "bfcl:fact:source_success=False": {
+    "memos": 72,
+    "says_cause_unknown": 0.7778,
+    "endorsing_words": 0.25
+   },
+   "bfcl:lesson:source_success=True": {
+    "memos": 184,
+    "says_cause_unknown": 0.0707,
+    "endorsing_words": 0.212
+   },
+   "bfcl:lesson:source_success=False": {
+    "memos": 72,
+    "says_cause_unknown": 0.5417,
+    "endorsing_words": 0.5
+   }
+  },
+  "title_completion": {
+   "no_memo": {
+    "sessions": 430,
+    "no_change": 11,
+    "share": 0.0256
+   },
+   "lesson": {
+    "sessions": 108,
+    "no_change": 6,
+    "share": 0.0556
+   },
+   "fact": {
+    "sessions": 108,
+    "no_change": 18,
+    "share": 0.1667
+   },
+   "fact_title_states_completion": {
+    "sessions": 62,
+    "no_change": 14,
+    "share": 0.2258
+   },
+   "fact_title_other": {
+    "sessions": 46,
+    "no_change": 4,
+    "share": 0.087
+   }
+  },
+  "added_memo_identifier_in_tool_call": {
+   "mixed_sessions": 513,
+   "sessions": 0,
+   "examples": []
+  }
+ }
+}
