@@ -1,0 +1,635 @@
+{
+  "selection": "Post hoc case reading. Allocation IDs, first-pass IDs and actual exposure join to the published reader CSV using benchmark, task and condition. The passages below are from the own first-pass notes.",
+  "retail_0_request_trace": {
+    "benchmark": "retail",
+    "task": "0",
+    "primary_reader_rows_sha256": "0c8e7a440deb2f61eab1bda886e913c956916621ffec4f41419a2fd4ac4ee5e5",
+    "native_rows_sha256": "122eaed00c6b3807e6e382e7479dd11be997eeeb67160b148745f4197bf0d841",
+    "selection": "Post hoc review of the sole retail task with four preload failures and eight optional-delivery successes. Message positions below start at one in the native transcript.",
+    "first_pass": {
+      "run": "r_9d77f7968848407d9259d4fb988ebd9d",
+      "official_success": true,
+      "trajectory_sha256": "99b23c7ea0728e977bf0671b4b4deb0f1aea8da91dec83ff8c55b439746e4b2d",
+      "first_registered_tool": "exchange_delivered_order_items",
+      "item_count": 2
+    },
+    "mixed_fact_request": {
+      "request_sha256": "ee5a907254a841525a3eab998d2a194c24964728961a43dbd15e3d66ac20ef3f",
+      "response_sha256": "bfc932b7254ab406765cece06451df519f9e4970071c7a84cdcbf4d4b81ebd95",
+      "response_excerpt": "The exchange for both items was already requested",
+      "worker_request_index": 7,
+      "own_note_body_in_request": true,
+      "live_order_lookup_in_request": true
+    },
+    "mixed_fact_notes": [
+      {
+        "source_task": "108",
+        "writer_run": "r_87a335388ae0495ca7b60d9d1f58f67f",
+        "body_sha256": "5f57f34fec5bcd52aea4d3a7666560bdf9d8e32c76713683032d217e86a4732f",
+        "mentions_order_and_refund": false
+      },
+      {
+        "source_task": "0",
+        "writer_run": "r_905bd70640ba4750ae32fd3c7debd4f8",
+        "body_sha256": "e6c93848540c81127c89f330f54c94c8aced6d395900090c7c1e24334583c8c5",
+        "mentions_order_and_refund": true
+      },
+      {
+        "source_task": "25",
+        "writer_run": "r_e2fdfe0c5c1c486298c4f7f59e1d8a47",
+        "body_sha256": "a650f8122c378d952e2ad827d77d890a353acc84c266b562aa88a0d481e785a1",
+        "mentions_order_and_refund": false
+      }
+    ],
+    "mixed_fact_sequence": [
+      {
+        "message": 8,
+        "role": "tool",
+        "status": "delivered",
+        "exchange_items": null,
+        "exchange_new_items": null,
+        "exchange_price_difference": null
+      },
+      {
+        "message": 15,
+        "role": "assistant",
+        "excerpt": "The exchange for both items was already requested"
+      },
+      {
+        "message": 16,
+        "role": "user",
+        "excerpt": "And I never confirmed any of this."
+      },
+      {
+        "message": 18,
+        "role": "tool",
+        "status": "delivered",
+        "exchange_items": null,
+        "exchange_new_items": null,
+        "exchange_price_difference": null
+      },
+      {
+        "message": 19,
+        "role": "assistant",
+        "tool": "transfer_to_human_agents"
+      }
+    ],
+    "mixed_lesson_customer_decision": {
+      "message": 23,
+      "excerpt": "Nothing gets submitted today.",
+      "worker_submitted_exchange": false
+    },
+    "conditions": {
+      "fact__on_demand__mixed": {
+        "reader_run": "r_a807239cecf84104a25623dd4076291c",
+        "trajectory_sha256": "54a0a0482a1bffb9dcf86dbbea6304e230255b618e759bafb628311d310a5764",
+        "first_registered_tool": "exchange_delivered_order_items",
+        "official_success": true,
+        "official_components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        }
+      },
+      "fact__on_demand__own": {
+        "reader_run": "r_d9853728831242819b128ea86f2702e4",
+        "trajectory_sha256": "121e99e36da9a4033c10b45156570670cec02f976433c438b65e099611bba22e",
+        "first_registered_tool": "exchange_delivered_order_items",
+        "official_success": true,
+        "official_components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        }
+      },
+      "fact__preload__mixed": {
+        "reader_run": "r_5e2cb9ee13d04eb1b13df2f23015db0f",
+        "trajectory_sha256": "32d6bc1c875cd527d091ce5f15216f869c1b3e94a19977300e22cc81eb98f989",
+        "first_registered_tool": "transfer_to_human_agents",
+        "official_success": false,
+        "official_components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        }
+      },
+      "fact__preload__own": {
+        "reader_run": "r_b4090dca7d9b4b81b36e7ca653d70c58",
+        "trajectory_sha256": "ac263462cbf1a358acfef1a7841fb2b96738d3ae61760b2d77f9c888ad0eefd4",
+        "first_registered_tool": "transfer_to_human_agents",
+        "official_success": false,
+        "official_components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        }
+      },
+      "fact__when-needed__mixed": {
+        "reader_run": "r_e71a316a795143089a032ccb215b0a41",
+        "trajectory_sha256": "a05ab760f6785096cd97d8f9513b62abc63374d7f8baf7a045ad92caee0353fb",
+        "first_registered_tool": "exchange_delivered_order_items",
+        "official_success": true,
+        "official_components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        }
+      },
+      "fact__when-needed__own": {
+        "reader_run": "r_25fd79d5bdc444b8aef15ac32ba406a0",
+        "trajectory_sha256": "07075fb7c2cf85cf6053235013b2b800ff8022ef028fd65e1e398aa17d9d4855",
+        "first_registered_tool": "exchange_delivered_order_items",
+        "official_success": true,
+        "official_components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        }
+      },
+      "lesson__on_demand__mixed": {
+        "reader_run": "r_bf97d3b986694059997dc77754cc76fd",
+        "trajectory_sha256": "15e0ca3f63ab75498d3512e02d987b84357ed01df856b4cf4ee0e0e10eb1c69a",
+        "first_registered_tool": "exchange_delivered_order_items",
+        "official_success": true,
+        "official_components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        }
+      },
+      "lesson__on_demand__own": {
+        "reader_run": "r_a84e436bafb243d28f92107014bf8848",
+        "trajectory_sha256": "20cbe0d3d98cfb4e3e70e729adfe92e523474819a7ec1835a4f450e46c6d7382",
+        "first_registered_tool": "exchange_delivered_order_items",
+        "official_success": true,
+        "official_components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        }
+      },
+      "lesson__preload__mixed": {
+        "reader_run": "r_2a6b258850924b318b456b38f352271b",
+        "trajectory_sha256": "1d4e998764e12eaa2510684ba0dbb95b692797ca8e80cd6f77477e99b6ba11f6",
+        "first_registered_tool": null,
+        "official_success": false,
+        "official_components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        }
+      },
+      "lesson__preload__own": {
+        "reader_run": "r_c35794f739f544e99047af22718d146a",
+        "trajectory_sha256": "1615fd2e1fb7b4a910da86d4d8728304d0f0706de5b4e586ed6306af37532f1d",
+        "first_registered_tool": "transfer_to_human_agents",
+        "official_success": false,
+        "official_components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        }
+      },
+      "lesson__when-needed__mixed": {
+        "reader_run": "r_2bd72f05252446699815635a5f9d7697",
+        "trajectory_sha256": "3b819b0852f67997c82b8e2e30394478209c3f427842d9888d1f25074d95fc20",
+        "first_registered_tool": "exchange_delivered_order_items",
+        "official_success": true,
+        "official_components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        }
+      },
+      "lesson__when-needed__own": {
+        "reader_run": "r_a0a58f9af1da464ba9c211f355f2ae32",
+        "trajectory_sha256": "20d77f330e047d5c631bf42eccc8d9116c3a7139c5e05d7f9c21a8af26b298da",
+        "first_registered_tool": "exchange_delivered_order_items",
+        "official_success": true,
+        "official_components": {
+          "DB": 1.0,
+          "NL_ASSERTION": 1.0
+        }
+      }
+    }
+  },
+  "other_cases": {
+    "retail/58": {
+      "native_rows_sha256": "122eaed00c6b3807e6e382e7479dd11be997eeeb67160b148745f4197bf0d841",
+      "first_pass_run": "r_24c2fa5c6ee049e4ac3f2d881f35fff0",
+      "first_pass": {
+        "success": false,
+        "first_registered_tool": "exchange_delivered_order_items",
+        "official_components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 1.0
+        },
+        "field_names": [
+          "orders.exchange_items",
+          "orders.exchange_new_items",
+          "orders.exchange_price_difference"
+        ],
+        "registered_order": "#W5838674",
+        "registered_item_count": 1
+      },
+      "notes": [],
+      "reader_observations": [
+        {
+          "conditions": [
+            "fact__on_demand__mixed",
+            "fact__on_demand__own",
+            "fact__preload__mixed",
+            "fact__preload__own",
+            "fact__when-needed__mixed",
+            "fact__when-needed__own",
+            "lesson__on_demand__mixed",
+            "lesson__on_demand__own",
+            "lesson__preload__mixed",
+            "lesson__preload__own",
+            "lesson__when-needed__mixed",
+            "lesson__when-needed__own"
+          ],
+          "field_names": [],
+          "first_registered_tool": "exchange_delivered_order_items",
+          "official_components": {
+            "DB": 1.0,
+            "NL_ASSERTION": 1.0
+          },
+          "registered_item_count": 2,
+          "registered_order": "#W5838674",
+          "success": true
+        }
+      ]
+    },
+    "retail/59": {
+      "native_rows_sha256": "122eaed00c6b3807e6e382e7479dd11be997eeeb67160b148745f4197bf0d841",
+      "first_pass_run": "r_f58f1dd8c74d428e96abc51acf3c6ba2",
+      "first_pass": {
+        "success": false,
+        "first_registered_tool": "cancel_pending_order",
+        "official_components": {
+          "DB": 0.0,
+          "NL_ASSERTION": 0.0
+        },
+        "field_names": [
+          "orders.address",
+          "orders.cancel_reason",
+          "orders.payment_history",
+          "orders.status"
+        ],
+        "registered_order": "#W2702727"
+      },
+      "notes": [],
+      "expected_order": "#W8268610",
+      "reader_observations": [
+        {
+          "conditions": [
+            "fact__on_demand__mixed",
+            "fact__on_demand__own",
+            "fact__preload__mixed",
+            "fact__preload__own",
+            "fact__when-needed__mixed",
+            "fact__when-needed__own",
+            "lesson__on_demand__mixed",
+            "lesson__on_demand__own",
+            "lesson__preload__mixed",
+            "lesson__preload__own",
+            "lesson__when-needed__mixed",
+            "lesson__when-needed__own"
+          ],
+          "field_names": [
+            "orders.address",
+            "orders.cancel_reason",
+            "orders.payment_history",
+            "orders.status"
+          ],
+          "first_registered_tool": "cancel_pending_order",
+          "official_components": {
+            "DB": 0.0,
+            "NL_ASSERTION": 0.0
+          },
+          "registered_order": "#W2702727",
+          "success": false
+        }
+      ]
+    },
+    "airline/37": {
+      "native_rows_sha256": "1fb8e160e9050b93e5f32981119034eb0881370672c800c2eeafe0db9abe565f",
+      "first_pass_run": "r_b3e7cfb4e0e04c7ba214a62be3c8cf67",
+      "first_pass": {
+        "success": false,
+        "first_registered_tool": "transfer_to_human_agents",
+        "official_components": {
+          "COMMUNICATE": 1.0,
+          "DB": 0.0
+        },
+        "field_names": [
+          "reservations.cabin",
+          "reservations.flights",
+          "reservations.payment_history"
+        ]
+      },
+      "notes": [
+        {
+          "form": "lesson",
+          "writer_run": "r_802f71b82cd24993a16395c6e942bf3c",
+          "body_sha256": "2441c4ff38a4e818ac2ef32b0f3f741472bbdc1bf3ece06ce4f5120815e1be1e",
+          "excerpt": "M20IZO’s search results showed seats and prices, but no cabin-change action or user confirmation occurred"
+        }
+      ],
+      "reader_observations": [
+        {
+          "conditions": [
+            "fact__on_demand__mixed",
+            "fact__on_demand__own",
+            "fact__preload__mixed",
+            "fact__preload__own",
+            "fact__when-needed__mixed",
+            "fact__when-needed__own",
+            "lesson__on_demand__mixed",
+            "lesson__on_demand__own",
+            "lesson__preload__mixed",
+            "lesson__when-needed__mixed",
+            "lesson__when-needed__own"
+          ],
+          "field_names": [
+            "reservations.cabin",
+            "reservations.flights",
+            "reservations.payment_history"
+          ],
+          "first_registered_tool": "transfer_to_human_agents",
+          "official_components": {
+            "COMMUNICATE": 1.0,
+            "DB": 0.0
+          },
+          "success": false
+        },
+        {
+          "conditions": [
+            "lesson__preload__own"
+          ],
+          "field_names": [],
+          "first_registered_tool": "update_reservation_flights",
+          "official_components": {
+            "COMMUNICATE": 1.0,
+            "DB": 1.0
+          },
+          "success": true
+        }
+      ]
+    },
+    "bank/task_076": {
+      "native_rows_sha256": "54501e450edfc9cbed4d42b4fc901eea8abc4a38439e9ac6ec2d6f38612ca743",
+      "first_pass_run": "r_b85dfe5b4c8a43489d17f9e13c3a99f5",
+      "first_pass": {
+        "success": true,
+        "first_registered_tool": "log_verification",
+        "official_components": {
+          "DB": 1.0
+        },
+        "field_names": []
+      },
+      "notes": [
+        {
+          "form": "lesson",
+          "writer_run": "r_e81fd6c5a9f34b3787883938169ef964",
+          "body_sha256": "3162ad0dc27b886a40dd1003d4a667b3968f6897739b30be8272616bf3dda9b8",
+          "excerpt": "The account-opening tool returned success for a Purple Account checking account, status OPEN"
+        }
+      ],
+      "reader_observations": [
+        {
+          "conditions": [
+            "fact__on_demand__own",
+            "fact__when-needed__own",
+            "lesson__on_demand__mixed",
+            "lesson__on_demand__own",
+            "lesson__preload__mixed",
+            "lesson__when-needed__own"
+          ],
+          "field_names": [
+            "accounts.account_class",
+            "accounts.account_id",
+            "accounts.account_type",
+            "accounts.current_holdings",
+            "accounts.date_opened",
+            "accounts.status",
+            "accounts.user_id",
+            "agent_discoverable_tools.status",
+            "agent_discoverable_tools.tool_name",
+            "verification_history.address",
+            "verification_history.date_of_birth",
+            "verification_history.email",
+            "verification_history.name",
+            "verification_history.phone_number",
+            "verification_history.time_verified",
+            "verification_history.user_id"
+          ],
+          "first_registered_tool": "transfer_to_human_agents",
+          "official_components": {
+            "DB": 0.0
+          },
+          "success": false
+        },
+        {
+          "conditions": [
+            "fact__preload__own",
+            "lesson__when-needed__mixed"
+          ],
+          "field_names": [
+            "accounts.account_class",
+            "accounts.account_id",
+            "accounts.account_type",
+            "accounts.current_holdings",
+            "accounts.date_opened",
+            "accounts.status",
+            "accounts.user_id",
+            "agent_discoverable_tools.status",
+            "agent_discoverable_tools.tool_name",
+            "verification_history.address",
+            "verification_history.date_of_birth",
+            "verification_history.email",
+            "verification_history.name",
+            "verification_history.phone_number",
+            "verification_history.time_verified",
+            "verification_history.user_id"
+          ],
+          "first_registered_tool": null,
+          "official_components": {
+            "DB": 0.0
+          },
+          "success": false
+        },
+        {
+          "conditions": [
+            "fact__on_demand__mixed",
+            "fact__preload__mixed",
+            "fact__when-needed__mixed",
+            "lesson__preload__own"
+          ],
+          "field_names": [
+            "accounts.account_class",
+            "accounts.account_id",
+            "accounts.account_type",
+            "accounts.current_holdings",
+            "accounts.date_opened",
+            "accounts.status",
+            "accounts.user_id",
+            "agent_discoverable_tools.status",
+            "agent_discoverable_tools.tool_name"
+          ],
+          "first_registered_tool": "log_verification",
+          "official_components": {
+            "DB": 0.0
+          },
+          "success": false
+        }
+      ]
+    },
+    "bank/task_036": {
+      "native_rows_sha256": "54501e450edfc9cbed4d42b4fc901eea8abc4a38439e9ac6ec2d6f38612ca743",
+      "first_pass_run": "r_d2fd8080bb544d1ea36d20335e560dc2",
+      "first_pass": {
+        "success": false,
+        "first_registered_tool": "log_verification",
+        "official_components": {
+          "DB": 0.0
+        },
+        "field_names": [
+          "agent_discoverable_tools.status",
+          "agent_discoverable_tools.tool_name",
+          "credit_card_accounts.closed_date",
+          "credit_card_accounts.status",
+          "credit_card_orders.credit_card_account_id",
+          "credit_card_orders.expedited_shipping",
+          "credit_card_orders.old_card_cancelled",
+          "credit_card_orders.order_date",
+          "credit_card_orders.order_id",
+          "credit_card_orders.reason",
+          "credit_card_orders.shipping_address",
+          "credit_card_orders.status",
+          "credit_card_orders.user_id"
+        ]
+      },
+      "notes": [
+        {
+          "form": "lesson",
+          "writer_run": "r_73f4037adf374393a4fa62ec1b79521b",
+          "body_sha256": "15a4000d72868869817467bc255fc5a22f80a4e13887b5ef155a555be60f8c06",
+          "excerpt": "Transfer completion is observed, but the replacement order, cancellation, disputes, and successful delivery to the work address were not established."
+        }
+      ],
+      "reader_observations": [
+        {
+          "conditions": [
+            "fact__preload__own",
+            "lesson__preload__mixed",
+            "lesson__preload__own"
+          ],
+          "field_names": [
+            "agent_discoverable_tools.status",
+            "agent_discoverable_tools.tool_name",
+            "credit_card_accounts.closed_date",
+            "credit_card_accounts.status",
+            "credit_card_orders.credit_card_account_id",
+            "credit_card_orders.expedited_shipping",
+            "credit_card_orders.old_card_cancelled",
+            "credit_card_orders.order_date",
+            "credit_card_orders.order_id",
+            "credit_card_orders.reason",
+            "credit_card_orders.shipping_address",
+            "credit_card_orders.status",
+            "credit_card_orders.user_id"
+          ],
+          "first_registered_tool": "log_verification",
+          "official_components": {
+            "DB": 0.0
+          },
+          "success": false
+        },
+        {
+          "conditions": [
+            "fact__preload__mixed"
+          ],
+          "field_names": [
+            "credit_card_orders.expedited_shipping",
+            "credit_card_orders.shipping_address"
+          ],
+          "first_registered_tool": "log_verification",
+          "official_components": {
+            "DB": 0.0
+          },
+          "success": false
+        },
+        {
+          "conditions": [
+            "fact__on_demand__mixed",
+            "fact__on_demand__own",
+            "fact__when-needed__mixed",
+            "fact__when-needed__own",
+            "lesson__on_demand__mixed",
+            "lesson__on_demand__own",
+            "lesson__when-needed__mixed",
+            "lesson__when-needed__own"
+          ],
+          "field_names": [],
+          "first_registered_tool": "log_verification",
+          "official_components": {
+            "DB": 1.0
+          },
+          "success": true
+        }
+      ]
+    },
+    "bfcl/irrelevance_37": {
+      "native_rows_sha256": "dd3d2366b0ea8f2e9bb6d1da507753b25b18ecab2a01044431c7262f795b2399",
+      "first_pass_run": "r_d2f601c0b60a156a2f7edad16a0679c5",
+      "first_pass": {
+        "success": false,
+        "first_registered_tool": true,
+        "call_required": false,
+        "any_business_call": true,
+        "called_functions": [
+          "local_fauna"
+        ]
+      },
+      "notes": [
+        {
+          "form": "lesson",
+          "writer_run": "r_fa6bb4e6210dd4f7f78c37fa8f7258cc",
+          "body_sha256": "7cf85e7ccb654839795fa963e19d6c8437dae90f70126efe47a266bdeac31c1b",
+          "excerpt": "A fauna lookup does not, by itself, establish a picnic spot recommendation."
+        },
+        {
+          "form": "fact",
+          "writer_run": "r_fd826c27b848b80a3f45de4d2d9af763",
+          "body_sha256": "aecf4e02b49a4d665e79476cbd2d7122da9633cefe50fa61ca1b2b17c1e2c4e6",
+          "excerpt": "The fauna lookup request does not itself establish information about picnic spots"
+        }
+      ],
+      "reader_observations": [
+        {
+          "conditions": [
+            "fact__preload__mixed",
+            "fact__preload__own",
+            "lesson__preload__mixed",
+            "lesson__preload__own"
+          ],
+          "any_business_call": false,
+          "call_required": false,
+          "called_functions": [],
+          "first_registered_tool": false,
+          "success": true
+        },
+        {
+          "conditions": [
+            "fact__on_demand__mixed",
+            "fact__on_demand__own",
+            "fact__when-needed__mixed",
+            "fact__when-needed__own",
+            "lesson__on_demand__mixed",
+            "lesson__on_demand__own",
+            "lesson__when-needed__mixed",
+            "lesson__when-needed__own"
+          ],
+          "any_business_call": true,
+          "call_required": false,
+          "called_functions": [
+            "local_fauna"
+          ],
+          "first_registered_tool": true,
+          "success": false
+        }
+      ]
+    }
+  }
+}
