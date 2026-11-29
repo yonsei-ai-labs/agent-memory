@@ -208,7 +208,7 @@ def _wire(judge, policy, packet, attempt, correction):
                 seed=_SEED + attempt - 1, response_format={"type": "json_object"})
 
 
-def _task_grade(directory, task, policy, packet, target, profile, spec, model):
+def _task_grade(directory, task, policy, packet, target, profile, spec, model, *, max_usd=None):
     """Revalidate the persisted response, or submit a registered attempt only when live."""
     folder = directory / task
     judge = profile["judge"]
@@ -229,7 +229,7 @@ def _task_grade(directory, task, policy, packet, target, profile, spec, model):
         require(not (response_path.exists() and error_path.exists()), "Conflicting judge receipts")
         if not response_path.exists() and not error_path.exists():
             require(model is not None, "Missing sealed judge response")
-            cap = spec["benchmarks"][directory.parent.name]["relevance_max_usd"]
+            cap = max_usd if max_usd is not None else spec["benchmarks"][directory.parent.name]["relevance_max_usd"]
             guard = ConcurrentExpenses(directory, cap)
             with guard.locked():
                 guard.refresh()
@@ -335,6 +335,33 @@ def _expenses(directory, receipts, ceiling):
     return finance, details
 
 
+def _relevance_funding(directory, root, spec):
+    domain = directory.parent.name
+    part = spec["benchmarks"][domain]
+    path = root / "artifacts" / "approvals" / f"{spec['id']}-{domain}-relevance-funding.json"
+    if not path.is_file():
+        return part["relevance_max_usd"], None
+    grant = read(path)
+    close = directory.parent / "writers" / "completion.json"
+    require((grant["study"], grant["benchmark"], grant["source_stage"], grant["destination_stage"]) ==
+            (spec["id"], domain, "writers", "relevance")
+            and digest(close.read_bytes()) == grant["writer_completion_sha256"]
+            and digest((directory / "registration.json").read_bytes()) == grant["relevance_registration_sha256"],
+            "A funding transfer must bind the completed writer and existing relevance registration")
+    with (directory / "expenses.jsonl").open("rb") as stream:
+        prefix = stream.read(grant["prior_ledger_bytes"])
+    require(len(prefix) == grant["prior_ledger_bytes"] and digest(prefix) == grant["prior_ledger_sha256"],
+            "Existing relevance expenses differ from the registered transfer")
+    amount = Decimal(grant["transfer_usd"])
+    covered = Decimal(read(close)["total_covered_usd"])
+    require(amount.is_finite() and 0 < amount <= Decimal(part["writer_max_usd"]) - covered,
+            "Funding transfer exceeds the closed writer balance")
+    ceiling = str(Decimal(part["relevance_max_usd"]) + amount)
+    return ceiling, dict(approval=str(path.relative_to(root)), approval_sha256=digest(path.read_bytes()),
+                         original_max_usd=part["relevance_max_usd"], transfer_usd=str(amount),
+                         covered_writer_usd=str(covered))
+
+
 def grade_relevance(workspace, root, reg, spec, *, live):
     """Preview candidate packets offline, grade/resume live, or verify an existing seal offline.
 
@@ -385,8 +412,11 @@ def grade_relevance(workspace, root, reg, spec, *, live):
                     and {"seed", "response_format"} <= set(model["selected_endpoint"]["supported_parameters"]),
                     "Pinned relevance grader revision, capabilities or pricing changed")
 
+        ceiling, funding = _relevance_funding(directory, root, spec)
+
         def grade(task):
-            return _task_grade(directory, task, policy, packets[task], targets[task], profile, spec, model)
+            return _task_grade(directory, task, policy, packets[task], targets[task], profile, spec, model,
+                               max_usd=ceiling)
 
         tasks = iter(targets)
         with ThreadPoolExecutor(max_workers=part["relevance_concurrency"]) as pool:
@@ -405,7 +435,9 @@ def grade_relevance(workspace, root, reg, spec, *, live):
                 for _ in done:
                     submit()
         receipts = {task: receipts[task] for task in targets}
-        finance, charges = _expenses(directory, receipts, part["relevance_max_usd"])
+        finance, charges = _expenses(directory, receipts, ceiling)
+        if funding is not None:
+            finance["funding"] = funding
         result = dict(format="agent-memory-prospective-relevance/v1", status="sealed", study=spec["id"],
                       benchmark=domain, registration_sha256=fingerprint, judge=judge["canonical_slug"],
                       tasks={t: r["tasks"] for t, r in receipts.items()},
