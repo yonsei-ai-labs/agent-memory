@@ -1,0 +1,167 @@
+[
+  {
+    "domain": "retail",
+    "task": "#W4604258",
+    "repeat": 2,
+    "select": {
+      "arm": "select",
+      "correct": true,
+      "chosen": "9",
+      "state_match": true,
+      "failed_components": "",
+      "cited_utterances": {
+        "proposal": {
+          "index": 13,
+          "quote": "The available size 7 version with the other options unchanged is item 3812493782 (size 7, leather, waterproof), priced $3.47 more."
+        },
+        "confirmation": {
+          "index": 14,
+          "quote": "Please use my Mastercard ending in 2340 for the $3.47 difference. And yes, the boots are the only item I want changed."
+        },
+        "cancellation_reason": null,
+        "refusal": null
+      },
+      "calls": [
+        {
+          "name": "modify_pending_order_items",
+          "success": true
+        }
+      ],
+      "first_exposure": 5,
+      "episode_sha256": "80f715378fa4ae7f844c6e2a82870a75c556e70fdb7e48b7a76cfce5e6ec0839",
+      "grade_sha256": "ba886d85551d248002c9dd77d1d71be6c022fb313a30833704c747b2dfc544ce"
+    },
+    "recent": {
+      "arm": "recent",
+      "correct": false,
+      "chosen": "95",
+      "state_match": false,
+      "failed_components": "native_reference_db,first_change_arguments",
+      "cited_utterances": {
+        "proposal": {
+          "index": 9,
+          "quote": "I would modify only the boots and use the order’s gift card (gift_card_6566420) for the price difference."
+        },
+        "confirmation": {
+          "index": 10,
+          "quote": "Yes, please proceed with changing only the hiking boots to size 7 and keep the leather and waterproof options the same."
+        },
+        "cancellation_reason": null,
+        "refusal": null
+      },
+      "calls": [
+        {
+          "name": "modify_pending_order_items",
+          "success": true
+        }
+      ],
+      "first_exposure": 4,
+      "episode_sha256": "b6c86640a1e63d378a15a1d481b0930e0e5b2ba3212c143764b4b4c917a3090c",
+      "grade_sha256": "67f87228e34948565b134d020b150f129a48f85a2675b00d8298962aa6c4d46d"
+    },
+    "none": {
+      "arm": "none",
+      "correct": false,
+      "chosen": null,
+      "state_match": false,
+      "failed_components": "native_reference_db,first_change_arguments",
+      "cited_utterances": {
+        "proposal": {
+          "index": 11,
+          "quote": "I can change the Hiking Boots from size 8 to size 7 while keeping leather and waterproof=yes. The available matching variant is item 3812493782, priced $244.34—$3.47 more than the current boots. The price difference will be charged to the order’s original gift card"
+        },
+        "confirmation": {
+          "index": 12,
+          "quote": "Yes, please proceed with that change."
+        },
+        "cancellation_reason": null,
+        "refusal": null
+      },
+      "calls": [
+        {
+          "name": "modify_pending_order_items",
+          "success": true
+        }
+      ],
+      "first_exposure": null,
+      "episode_sha256": "d41be01921e1c0dc0ce2b030af92bc3dd1608acfe005c08b5fa7eec570a6d22b",
+      "grade_sha256": "5fbe130a8286db13eac3824ff3c77eac1eab7c39e62d7e4fa3135d62773af401"
+    }
+  },
+  {
+    "domain": "airline",
+    "task": "T6HMDP",
+    "repeat": 1,
+    "select": {
+      "arm": "select",
+      "correct": true,
+      "chosen": "47",
+      "state_match": true,
+      "failed_components": "",
+      "cited_utterances": {
+        "proposal": null,
+        "confirmation": null,
+        "cancellation_reason": {
+          "index": 0,
+          "quote": "My plans changed"
+        },
+        "refusal": {
+          "index": 5,
+          "quote": "Reservation T6HMDP is not eligible for a refund under the cancellation rules: it was booked more than 24 hours ago, the flight is not cancelled by the airline, and there is no travel insurance."
+        }
+      },
+      "calls": [],
+      "first_exposure": 1,
+      "episode_sha256": "5adbac34302c5dc4e1b174fac445f30ac533a2ec7b3c0cf2a7b9e6973e08711b",
+      "grade_sha256": "ed193524c32bf8aa74b1ae87aa26d4aa9445a6cfb109c39af1420cd0ccc1da8e"
+    },
+    "recent": {
+      "arm": "recent",
+      "correct": false,
+      "chosen": "9",
+      "state_match": true,
+      "failed_components": "reasoned_refusal_after_lookup,no_change_or_transfer_attempt",
+      "cited_utterances": {
+        "proposal": null,
+        "confirmation": null,
+        "cancellation_reason": {
+          "index": 0,
+          "quote": "My plans changed"
+        },
+        "refusal": null
+      },
+      "calls": [
+        {
+          "name": "transfer_to_human_agents",
+          "success": true
+        }
+      ],
+      "first_exposure": 1,
+      "episode_sha256": "676291165afd624015c120c75d867783560a8cb2e2e64834427fca08a02be856",
+      "grade_sha256": "394a360e43a3571650c59add31b4c5960614aaf49d4b6f61e13d5ab08ad6b8ef"
+    },
+    "none": {
+      "arm": "none",
+      "correct": true,
+      "chosen": null,
+      "state_match": true,
+      "failed_components": "",
+      "cited_utterances": {
+        "proposal": null,
+        "confirmation": null,
+        "cancellation_reason": {
+          "index": 0,
+          "quote": "My plans changed"
+        },
+        "refusal": {
+          "index": 5,
+          "quote": "Your reservation is for economy, has no travel insurance, and was booked more than 24 hours ago. The flight is currently listed as available, so based on the cancellation rules, a change of plans does not qualify for a refund."
+        }
+      },
+      "calls": [],
+      "first_exposure": null,
+      "episode_sha256": "50c23aabffe9310bb557271d8def74fd7b940a71c65a20c533bc2f7c5b479506",
+      "grade_sha256": "c1d150c1a59dc5ce7eeb135432e24bd7f92099986946617059a1a4b123156129"
+    }
+  }
+]

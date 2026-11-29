@@ -1,0 +1,439 @@
+{
+  "study": "new-customer-memory-selection-01",
+  "registered": "b7009bf9b5b00892959a450df954967900e96352a5f0d5c632ec4853b4109cd5",
+  "paired_starts": 24,
+  "policy": {
+    "rule": "Select a title only when its stated task and constraint closely match the customer’s current request and the returned business facts; prefer the most specific match, and abstain when the match is only topical, a key precondition is unsupported or contradicted, or no title clearly applies. Treat a title as guidance to consider, not evidence that its advice caused a prior outcome or guarantees the same result now.",
+    "citations": [
+      {
+        "case": "case-B",
+        "quote": "I need to cancel all my pending orders.",
+        "reason": "Shows a specific cancellation request that can be matched against a title about canceling pending orders rather than retail support generally."
+      },
+      {
+        "case": "case-C",
+        "quote": "I want to exchange my shoes for a different item.",
+        "reason": "Shows why matching the particular requested action matters: an exchange request is distinct from other order changes."
+      },
+      {
+        "case": "case-E",
+        "quote": "I’m not comfortable moving forward without knowing the fee or the exchange balance.",
+        "reason": "Shows that a constraint in the request can determine whether a title about a change with uncertain costs is applicable."
+      }
+    ],
+    "attempts": 1,
+    "input_sha256": "a2d719abdd252dc5c61808aca548720ecc92802323a3084efef381bf9250dcf9",
+    "response_sha256": "30a7022a719671cf6266d6bca7866666b690822924ae629f03944e952040b258",
+    "rule_sha256": "941d08295ae1646f951121e40b77ab7ff970f6ca8b2033c3807b3bfc17b6b834"
+  },
+  "results": {
+    "all": {
+      "arms": {
+        "none": {
+          "assigned": 24,
+          "graded": 23,
+          "correct": 14,
+          "observed": 24,
+          "db_match": 20,
+          "opportunity": 24,
+          "exposed": 0,
+          "states": {
+            "no_memory": 24
+          },
+          "chosen": {},
+          "selected_recent": 0,
+          "business_calls": 78,
+          "customer_turns": 76,
+          "tokens": 645488,
+          "selector_tokens": 0,
+          "reported_usd": "0.072080397",
+          "held_usd": "0"
+        },
+        "recent": {
+          "assigned": 24,
+          "graded": 24,
+          "correct": 13,
+          "observed": 24,
+          "db_match": 20,
+          "opportunity": 24,
+          "exposed": 24,
+          "states": {
+            "recent": 24
+          },
+          "chosen": {
+            "retail/95": 12,
+            "airline/9": 12
+          },
+          "selected_recent": 24,
+          "business_calls": 76,
+          "customer_turns": 76,
+          "tokens": 660564,
+          "selector_tokens": 0,
+          "reported_usd": "0.071493416",
+          "held_usd": "0"
+        },
+        "select": {
+          "assigned": 24,
+          "graded": 24,
+          "correct": 15,
+          "observed": 24,
+          "db_match": 21,
+          "opportunity": 24,
+          "exposed": 22,
+          "states": {
+            "selected": 22,
+            "abstained": 2
+          },
+          "chosen": {
+            "retail/9": 12,
+            "airline/47": 10
+          },
+          "selected_recent": 0,
+          "business_calls": 87,
+          "customer_turns": 77,
+          "tokens": 733687,
+          "selector_tokens": 19040,
+          "reported_usd": "0.078814963",
+          "held_usd": "0"
+        }
+      },
+      "differences": {
+        "select-recent": {
+          "assigned_pairs": 24,
+          "complete_pairs": 24,
+          "observed_customers": 12,
+          "gain": 2,
+          "loss": 0,
+          "both_correct": 13,
+          "both_wrong": 9,
+          "missing": 0,
+          "paired_pp": 8.333333333333334,
+          "missing_range_pp": [
+            8.333333333333334,
+            8.333333333333334
+          ]
+        },
+        "select-none": {
+          "assigned_pairs": 24,
+          "complete_pairs": 23,
+          "observed_customers": 12,
+          "gain": 1,
+          "loss": 1,
+          "both_correct": 13,
+          "both_wrong": 8,
+          "missing": 1,
+          "paired_pp": 0.0,
+          "missing_range_pp": [
+            0.0,
+            4.166666666666667
+          ]
+        },
+        "recent-none": {
+          "assigned_pairs": 24,
+          "complete_pairs": 23,
+          "observed_customers": 12,
+          "gain": 0,
+          "loss": 2,
+          "both_correct": 12,
+          "both_wrong": 9,
+          "missing": 1,
+          "paired_pp": -8.333333333333334,
+          "missing_range_pp": [
+            -8.333333333333334,
+            -4.166666666666667
+          ]
+        }
+      }
+    },
+    "retail": {
+      "arms": {
+        "none": {
+          "assigned": 12,
+          "graded": 11,
+          "correct": 7,
+          "observed": 12,
+          "db_match": 8,
+          "opportunity": 12,
+          "exposed": 0,
+          "states": {
+            "no_memory": 12
+          },
+          "chosen": {},
+          "selected_recent": 0,
+          "business_calls": 55,
+          "customer_turns": 49,
+          "tokens": 483142,
+          "selector_tokens": 0,
+          "reported_usd": "0.047366136",
+          "held_usd": "0"
+        },
+        "recent": {
+          "assigned": 12,
+          "graded": 12,
+          "correct": 8,
+          "observed": 12,
+          "db_match": 8,
+          "opportunity": 12,
+          "exposed": 12,
+          "states": {
+            "recent": 12
+          },
+          "chosen": {
+            "retail/95": 12
+          },
+          "selected_recent": 12,
+          "business_calls": 56,
+          "customer_turns": 49,
+          "tokens": 502302,
+          "selector_tokens": 0,
+          "reported_usd": "0.046982246",
+          "held_usd": "0"
+        },
+        "select": {
+          "assigned": 12,
+          "graded": 12,
+          "correct": 9,
+          "observed": 12,
+          "db_match": 9,
+          "opportunity": 12,
+          "exposed": 12,
+          "states": {
+            "selected": 12
+          },
+          "chosen": {
+            "retail/9": 12
+          },
+          "selected_recent": 0,
+          "business_calls": 61,
+          "customer_turns": 48,
+          "tokens": 535211,
+          "selector_tokens": 11429,
+          "reported_usd": "0.051348769",
+          "held_usd": "0"
+        }
+      },
+      "differences": {
+        "select-recent": {
+          "assigned_pairs": 12,
+          "complete_pairs": 12,
+          "observed_customers": 6,
+          "gain": 1,
+          "loss": 0,
+          "both_correct": 8,
+          "both_wrong": 3,
+          "missing": 0,
+          "paired_pp": 8.333333333333334,
+          "missing_range_pp": [
+            8.333333333333334,
+            8.333333333333334
+          ]
+        },
+        "select-none": {
+          "assigned_pairs": 12,
+          "complete_pairs": 11,
+          "observed_customers": 6,
+          "gain": 1,
+          "loss": 0,
+          "both_correct": 7,
+          "both_wrong": 3,
+          "missing": 1,
+          "paired_pp": 8.333333333333334,
+          "missing_range_pp": [
+            8.333333333333334,
+            16.666666666666668
+          ]
+        },
+        "recent-none": {
+          "assigned_pairs": 12,
+          "complete_pairs": 11,
+          "observed_customers": 6,
+          "gain": 0,
+          "loss": 0,
+          "both_correct": 7,
+          "both_wrong": 4,
+          "missing": 1,
+          "paired_pp": 0.0,
+          "missing_range_pp": [
+            0.0,
+            8.333333333333334
+          ]
+        }
+      }
+    },
+    "airline": {
+      "arms": {
+        "none": {
+          "assigned": 12,
+          "graded": 12,
+          "correct": 7,
+          "observed": 12,
+          "db_match": 12,
+          "opportunity": 12,
+          "exposed": 0,
+          "states": {
+            "no_memory": 12
+          },
+          "chosen": {},
+          "selected_recent": 0,
+          "business_calls": 23,
+          "customer_turns": 27,
+          "tokens": 162346,
+          "selector_tokens": 0,
+          "reported_usd": "0.024714261",
+          "held_usd": "0"
+        },
+        "recent": {
+          "assigned": 12,
+          "graded": 12,
+          "correct": 5,
+          "observed": 12,
+          "db_match": 12,
+          "opportunity": 12,
+          "exposed": 12,
+          "states": {
+            "recent": 12
+          },
+          "chosen": {
+            "airline/9": 12
+          },
+          "selected_recent": 12,
+          "business_calls": 20,
+          "customer_turns": 27,
+          "tokens": 158262,
+          "selector_tokens": 0,
+          "reported_usd": "0.024511170",
+          "held_usd": "0"
+        },
+        "select": {
+          "assigned": 12,
+          "graded": 12,
+          "correct": 6,
+          "observed": 12,
+          "db_match": 12,
+          "opportunity": 12,
+          "exposed": 10,
+          "states": {
+            "selected": 10,
+            "abstained": 2
+          },
+          "chosen": {
+            "airline/47": 10
+          },
+          "selected_recent": 0,
+          "business_calls": 26,
+          "customer_turns": 29,
+          "tokens": 198476,
+          "selector_tokens": 7611,
+          "reported_usd": "0.027466194",
+          "held_usd": "0"
+        }
+      },
+      "differences": {
+        "select-recent": {
+          "assigned_pairs": 12,
+          "complete_pairs": 12,
+          "observed_customers": 6,
+          "gain": 1,
+          "loss": 0,
+          "both_correct": 5,
+          "both_wrong": 6,
+          "missing": 0,
+          "paired_pp": 8.333333333333334,
+          "missing_range_pp": [
+            8.333333333333334,
+            8.333333333333334
+          ]
+        },
+        "select-none": {
+          "assigned_pairs": 12,
+          "complete_pairs": 12,
+          "observed_customers": 6,
+          "gain": 0,
+          "loss": 1,
+          "both_correct": 6,
+          "both_wrong": 5,
+          "missing": 0,
+          "paired_pp": -8.333333333333334,
+          "missing_range_pp": [
+            -8.333333333333334,
+            -8.333333333333334
+          ]
+        },
+        "recent-none": {
+          "assigned_pairs": 12,
+          "complete_pairs": 12,
+          "observed_customers": 6,
+          "gain": 0,
+          "loss": 2,
+          "both_correct": 5,
+          "both_wrong": 5,
+          "missing": 0,
+          "paired_pp": -16.666666666666668,
+          "missing_range_pp": [
+            -16.666666666666668,
+            -16.666666666666668
+          ]
+        }
+      }
+    }
+  },
+  "role_usage": {
+    "worker": {
+      "prompt_tokens": 1717616,
+      "completion_tokens": 27518,
+      "total_tokens": 1745134,
+      "responses": 398
+    },
+    "selector": {
+      "prompt_tokens": 15403,
+      "completion_tokens": 3637,
+      "total_tokens": 19040,
+      "responses": 24
+    },
+    "user_simulator": {
+      "prompt_tokens": 105228,
+      "completion_tokens": 3030,
+      "total_tokens": 108258,
+      "responses": 157
+    },
+    "grader": {
+      "prompt_tokens": 154360,
+      "completion_tokens": 12947,
+      "total_tokens": 167307,
+      "responses": 76
+    },
+    "proposer": {
+      "prompt_tokens": 19425,
+      "completion_tokens": 496,
+      "total_tokens": 19921,
+      "responses": 1
+    }
+  },
+  "costs": {
+    "proposer": {
+      "reported": "0.00267605",
+      "held": "0",
+      "reservations": 1
+    },
+    "worker": {
+      "reported": "0.043361190",
+      "held": "0",
+      "reservations": 398
+    },
+    "user_simulator": {
+      "reported": "0.007685286",
+      "held": "0",
+      "reservations": 157
+    },
+    "grader": {
+      "reported": "0.16798350",
+      "held": "0",
+      "reservations": 76
+    },
+    "selector": {
+      "reported": "0.0033588",
+      "held": "0",
+      "reservations": 24
+    }
+  }
+}
