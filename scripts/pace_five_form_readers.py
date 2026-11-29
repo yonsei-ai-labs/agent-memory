@@ -92,10 +92,13 @@ def dispatch(workspace, domain):
     require(ordered and len(ordered) == part["count"], "Unexpected registered task population")
     maximum = part["reader_concurrency"]
     initial = {"retail": 3, "airline": 2}[domain]
+    # Retail consultations are long. Three can retain their places during the shared
+    # simulator cooldown while the wire gate still admits a single recovery probe.
+    minimum = initial if domain == "retail" else 1
     codes = {f"HTTP_{code}" for code in spec["retry_http"]}
     with stage_lease(directory):
         fixed(directory / "dispatch-policy.json", dict(registration_sha256=reg_hash, script_sha256=digest(Path(__file__).read_bytes()),
-              initial=initial, minimum=1, maximum=maximum, consecutive_clean_tasks_for_increase=2,
+              initial=initial, minimum=minimum, maximum=maximum, consecutive_clean_tasks_for_increase=2,
               transient_attempts_on_task_for_decrease=2, retry_codes=sorted(codes), shared_simulator_cooldown=True,
               simulator_spacing_seconds=SIMULATOR_SPACING_SECONDS, scope="scheduling_only"))
         # Native attempts, conditions, HTTP wires, accounting and per-slot retries are those of the frozen reader.
@@ -125,7 +128,7 @@ def dispatch(workspace, domain):
                     errors = sum(transient.values())
                     clean = clean + 1 if not errors else 0
                     if errors >= 2:
-                        active_limit = max(1, active_limit - 1)
+                        active_limit = max(minimum, active_limit - 1)
                     elif clean >= 2:
                         active_limit = min(maximum, active_limit + 1)
                         clean = 0
