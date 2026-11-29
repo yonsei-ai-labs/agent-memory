@@ -75,6 +75,16 @@ def _number(value):
         return Decimal(value)
 
 
+def _official_breakdown(rec, grade):
+    ref = grade.get("official_artifact_ref")
+    if grade["grading_status"] != "graded" or not ref:
+        return None
+    report = rec.blobs.get(ref)
+    reward = report.get("reward_info") or {}
+    return dict(artifact_sha256=ref["sha256"], basis=reward.get("reward_basis"),
+                breakdown=reward.get("reward_breakdown"), db_match=(reward.get("db_check") or {}).get("db_match"))
+
+
 def _first_worker_usage(recording, first_sha256):
     requests = [q for q in recording.requests if q["actor_role"] == "worker"]
     if not requests:
@@ -115,6 +125,7 @@ def _sources(workspace, spec, domain, old, review):
         metrics = {k: _number(row["first_pass_" + k]) for k in ARCHIVED_METRICS}
         source_journal = safe_path(src, allocation["directory"])
         rec = RecordedDecisions(source_journal, result["run_id"], result["log_sha256"])
+        grade, = rec.of_type("outcome.scored")
         metrics.update(_first_worker_usage(rec, result["first_worker_request_sha256"]))
         require(all(metrics[k] == _number(released[name]) for k, name in (
             ("requests", "requests_from_first_worker"), ("tokens", "tokens_from_first_worker"),
@@ -125,6 +136,7 @@ def _sources(workspace, spec, domain, old, review):
                              journal=str((src / allocation["directory"]).relative_to(workspace)), session_id=result["session_id"],
                              recovered=binding["folder"] != f"runs/{plan['id']}/task-{cases[task]['task']}/source",
                              first_registered_tool=released["first_registered_tool"] or None,
+                             official_grade=_official_breakdown(rec, grade["payload"]),
                              recorded_usd=sum((Decimal(v["reported_usd"]) for v in result["billing_by_role"].values()), Decimal(0)),
                              **metrics)
     require(len(sources) == part["count"] and set(sources) == cases.keys() == rules.keys(), "Incomplete native source cohort")
@@ -499,7 +511,8 @@ def _episode(workspace, folder, reg, registration_hash, source, rule, task, arm,
     known = sum((Decimal(v["reported_usd"]) for v in billing.values()), Decimal(0))
     require(known == Decimal(result["reported_cost_usd_decimal"]) == _expenses(costs)["reported_usd"],
             "Reader cost differs from the native ledger")
-    return dict(official_success=success, reader_run=rec.run, reader_session=result["session_id"],
+    return dict(official_success=success, official_grade=_official_breakdown(rec, grade),
+                reader_run=rec.run, reader_session=result["session_id"],
                 reader_journal_sha256=result["log_sha256"], first_worker_sha256=result["first_worker_request_sha256"],
                 reader_journal=str((folder / "log.jsonl").relative_to(workspace)),
                 observed_customer_turns=public.get("customer_turns"), observed_business_calls=public.get("business_calls"),
@@ -554,6 +567,7 @@ def _allocation(args):
                source_session=source["session_id"], source_success=source["success"], source_journal=source["journal"],
                source_journal_sha256=source["log_sha256"], source_recovered=source["recovered"],
                source_recorded_usd=source["recorded_usd"], source_first_registered_tool=source["first_registered_tool"],
+               source_official_grade=source["official_grade"],
                source_first_worker_sha256=source["first_worker_request_sha256"], attempts=len(attempts), selected_attempt=selected,
                attempt_run_ids=runs, **{"all_attempts_" + k: v for k, v in _expenses(all_entries).items()},
                **{"retry_" + k: v for k, v in _expenses(retry_entries).items()}, **data)
@@ -869,7 +883,7 @@ def _domain(workspace, spec, domain, old, review, workers, allow_incomplete):
                 original_attempt_run_ids=row["attempt_run_ids"], **info,
                 **{"original_" + k: row["all_attempts_" + k] for k in _expenses([])},
                 **{"combined_" + k: row["all_attempts_" + k] + info[k] for k in _expenses([])},
-                **{"supplemented_" + k: chosen.get(k) for k in ("selected_attempt", "official_success", "transition", *FLAGS, *CHOICE_RESULT)},
+                **{"supplemented_" + k: chosen.get(k) for k in ("selected_attempt", "official_success", "official_grade", "transition", *FLAGS, *CHOICE_RESULT)},
                 **{"supplemented_" + k: chosen.get("reader_" + k) for k in METRICS}))
         for candidate, current in zip(observed, reobserved or observed, strict=True):
             require(candidate["candidate_task"] == current["candidate_task"], "Fourth reader has a different candidate")
