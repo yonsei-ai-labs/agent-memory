@@ -9,6 +9,7 @@ from decimal import Decimal
 from io import StringIO
 import json
 from pathlib import Path
+import re
 from statistics import mean, median
 from tempfile import TemporaryDirectory
 
@@ -85,6 +86,35 @@ def _official_breakdown(rec, grade):
                 breakdown=reward.get("reward_breakdown"), db_match=(reward.get("db_check") or {}).get("db_match"))
 
 
+def _source_tool_vocabulary(rec, grade, domain):
+    ref = grade.get("official_artifact_ref")
+    messages = rec.blobs.get(ref).get("messages") if ref else None
+    if messages is None:
+        return None
+    calls = [call for msg in messages if msg["role"] == "assistant" for call in msg.get("tool_calls") or []
+             if call.get("requestor", "assistant") == "assistant" and not call["name"].startswith("memory_")]
+    key = {"retail": "order_id", "airline": "reservation_id"}[domain]
+    ids = set()
+    for call in calls:
+        args = call.get("arguments")
+        value = args.get(key) if isinstance(args, dict) else None
+        if isinstance(value, str) and value.removeprefix("#"):
+            ids.add(value.removeprefix("#"))
+    return dict(tool={c["name"] for c in calls}, identifier=ids)
+
+
+def _body_vocabulary(body, source):
+    # Count distinct exact strings with token boundaries. Repeating a past ID in a note
+    # measures copying a value used in the source, regardless of whether that value was correct.
+    result = {}
+    for kind in ("tool", "identifier"):
+        terms = source[kind] if source is not None else None
+        result["source_distinct_" + kind + "s"] = len(terms) if terms is not None else None
+        result["auto_body_distinct_source_" + kind + "_mentions"] = None if terms is None else sum(
+            re.search(r"(?<![A-Za-z0-9_])" + re.escape(term) + r"(?![A-Za-z0-9_])", body) is not None for term in terms)
+    return result
+
+
 def _first_worker_usage(recording, first_sha256):
     requests = [q for q in recording.requests if q["actor_role"] == "worker"]
     if not requests:
@@ -137,6 +167,7 @@ def _sources(workspace, spec, domain, old, review):
                              recovered=binding["folder"] != f"runs/{plan['id']}/task-{cases[task]['task']}/source",
                              first_registered_tool=released["first_registered_tool"] or None,
                              official_grade=_official_breakdown(rec, grade["payload"]),
+                             vocabulary=_source_tool_vocabulary(rec, grade["payload"], domain),
                              recorded_usd=sum((Decimal(v["reported_usd"]) for v in result["billing_by_role"].values()), Decimal(0)),
                              **metrics)
     require(len(sources) == part["count"] and set(sources) == cases.keys() == rules.keys(), "Incomplete native source cohort")
@@ -630,7 +661,8 @@ def _allocation(args):
         bank = reg["banks"][task][arm]
         item, = bank["items"]
         row.update(auto_item_id=item["id"], auto_item_version=item["version"], auto_item_title=item["title"],
-                   auto_item_body_sha256=digest(item["body"].encode()), auto_writer_run=bank["run_id"])
+                   auto_item_body_sha256=digest(item["body"].encode()), auto_item_body_chars=len(item["body"]),
+                   auto_writer_run=bank["run_id"], **_body_vocabulary(item["body"], source["vocabulary"]))
     return row, candidate_rows
 
 
