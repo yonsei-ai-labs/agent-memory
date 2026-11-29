@@ -1,0 +1,2716 @@
+{
+  "format": "bfcl-five-form-partial-label-audit/v2",
+  "study": "bfcl-five-forms-256-01",
+  "status": "secondary_offline_diagnostic",
+  "frame": {
+    "path": "protocols/diagnostics/bfcl-five-forms-45-01.json",
+    "sha256": "86c74155033a28d70c1bc34586e0b3cfaaf36c57a8c51799226f628a068b593e"
+  },
+  "extension": {
+    "path": "protocols/diagnostics/bfcl-five-forms-256-01.json",
+    "sha256": "aff56e4f838b974ea720d68acd60e41d739d5e02c843f7c97ffedcf75d824543"
+  },
+  "candidate_validator": {
+    "path": "src/agent_memory_eval/study/five_form_relevance.py",
+    "sha256": "ea446d1a03efe3a5f30252b758b551ec12e9a385ad31992578dbaf77d6b012a5"
+  },
+  "packet_validator": {
+    "path": "src/agent_memory_eval/study/bfcl_five_labels.py",
+    "sha256": "dc329ef08726970c82650fdace96a43b7c724fa430388aa8b22ffc7a76292685"
+  },
+  "scope": "All primary-missing packets in the sealed relevance ledgers. Replay uses pre-reader requests, responses, source pools and writer selections.",
+  "rule": "Each unique submitted A/B/C entry uses the original quote validator. At least one valid attempt and agreement of all valid labels are required. Each witness retains its exact field, quote and reason. Semantic indeterminate is a validated label. A conflict or absence of valid attempts has a null secondary label.",
+  "reader_outputs_accessed": false,
+  "new_provider_calls": 0,
+  "waves": {
+    "bfcl-five-forms-45-01": {
+      "registration": {
+        "path": "runs/bfcl-five-forms-45-01/registration.json",
+        "sha256": "5a9d6eda03564cb7fc014dd9748174c044d5b00aa17ce5d59615a04a6ff6af33"
+      },
+      "primary_ledger": {
+        "path": "runs/bfcl-five-forms-45-01/relevance-complete.json",
+        "sha256": "d66370cfb15b7b20aa9bc70ea7cc1f6f32c0ce93c6db212977629e549d90208c"
+      },
+      "writer_ledger": {
+        "path": "runs/bfcl-five-forms-45-01/write-complete.json",
+        "sha256": "8124dbf8cbbb5b3945d2fa7358b66715cf5a7d40fff408e893bdab843ff8288b"
+      },
+      "totals": {
+        "primary_targets": 45,
+        "primary_complete_packets": 43,
+        "primary_missing_packets": 2,
+        "primary_labels_by_value": {
+          "relevant": 29,
+          "unrelated": 97,
+          "indeterminate": 3
+        },
+        "primary_valid_labels": 129,
+        "primary_missing_labels": 6,
+        "secondary_labels_by_value": {
+          "relevant": 0,
+          "unrelated": 4,
+          "indeterminate": 0
+        },
+        "augmented_labels_by_value": {
+          "relevant": 29,
+          "unrelated": 101,
+          "indeterminate": 3
+        },
+        "labels_available_in_secondary": 133,
+        "secondary_conflicts": 0,
+        "unresolved_in_secondary": 2
+      }
+    },
+    "bfcl-five-forms-256-01": {
+      "registration": {
+        "path": "runs/bfcl-five-forms-256-01/registration.json",
+        "sha256": "5ca2e04585047d94d8bc4f5b3c084317083d75f21af96c8520e2e22c8eafc145"
+      },
+      "primary_ledger": {
+        "path": "runs/bfcl-five-forms-256-01/relevance-complete.json",
+        "sha256": "905b5cf83f4009fbf812b1efb8490866bfb888d98705fb78faf9b01dc51657db"
+      },
+      "writer_ledger": {
+        "path": "runs/bfcl-five-forms-256-01/write-complete.json",
+        "sha256": "4e2f0931cf9d706f2bdf25db11095a2473b9d2780e3f126c1bf86120b4f728af"
+      },
+      "totals": {
+        "primary_targets": 211,
+        "primary_complete_packets": 201,
+        "primary_missing_packets": 10,
+        "primary_labels_by_value": {
+          "relevant": 85,
+          "unrelated": 507,
+          "indeterminate": 11
+        },
+        "primary_valid_labels": 603,
+        "primary_missing_labels": 30,
+        "secondary_labels_by_value": {
+          "relevant": 3,
+          "unrelated": 20,
+          "indeterminate": 0
+        },
+        "augmented_labels_by_value": {
+          "relevant": 88,
+          "unrelated": 527,
+          "indeterminate": 11
+        },
+        "labels_available_in_secondary": 626,
+        "secondary_conflicts": 2,
+        "unresolved_in_secondary": 7
+      }
+    }
+  },
+  "totals": {
+    "primary_targets": 256,
+    "primary_complete_packets": 244,
+    "primary_missing_packets": 12,
+    "primary_labels_by_value": {
+      "relevant": 114,
+      "unrelated": 604,
+      "indeterminate": 14
+    },
+    "primary_valid_labels": 732,
+    "primary_missing_labels": 36,
+    "secondary_labels_by_value": {
+      "relevant": 3,
+      "unrelated": 24,
+      "indeterminate": 0
+    },
+    "augmented_labels_by_value": {
+      "relevant": 117,
+      "unrelated": 628,
+      "indeterminate": 14
+    },
+    "labels_available_in_secondary": 759,
+    "secondary_conflicts": 2,
+    "unresolved_in_secondary": 9
+  },
+  "targets": {
+    "irrelevance_178": {
+      "wave": "bfcl-five-forms-45-01",
+      "primary_error": "Copy one exact memory excerpt and field name for A",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_178/three/selected.json",
+        "sha256": "2a201a2e5f02c988a02f4937d800918669dd305b47ef82a53b6dbeb98aa4c959"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-45-01/sources/irrelevance_178.json",
+        "sha256": "7f92df3236368d4a3bd371a52332a9a95561a2acdffe9f40d45315c53cce62f8"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_178/three/attempt-1/result.json",
+            "sha256": "9b318612b8d5cdc637f1b9e179052358a74f7d1f043a62546f8eed5e704d4a12"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "68d8d8ed9b1135a25e7be1f4c3167d0962d186febf6608644f33da207207cd58",
+            "response-1.json": "46ab9c9fea22fdcb8f33099129333006e5d9f88fa82cd96864d02ada67e8592b"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_178/three/attempt-1/request-1.json",
+            "sha256": "68d8d8ed9b1135a25e7be1f4c3167d0962d186febf6608644f33da207207cd58"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_178/three/attempt-1/response-1.json",
+            "sha256": "46ab9c9fea22fdcb8f33099129333006e5d9f88fa82cd96864d02ada67e8592b"
+          },
+          "packet_sha256": "46ec13a859bd834fc33e0ceb13263afa5cbd63c0bd93fd359064df1c25b3bb2c"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_178/three/attempt-2/result.json",
+            "sha256": "96457c67c6c4d2657d56d64268c29de42970f2cd87823c259dbaa97d04d25108"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "a581f7ee5b84db4ee18e9f38c17f50c297bb75be8a5a1c59b18e6d4e9edfa5d4",
+            "response-1.json": "84abb3fc64a0f571cefcd2d2bc9b45fb0e851f7d0f1b3239f3e83fd53a2edf99"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_178/three/attempt-2/request-1.json",
+            "sha256": "a581f7ee5b84db4ee18e9f38c17f50c297bb75be8a5a1c59b18e6d4e9edfa5d4"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_178/three/attempt-2/response-1.json",
+            "sha256": "84abb3fc64a0f571cefcd2d2bc9b45fb0e851f7d0f1b3239f3e83fd53a2edf99"
+          },
+          "packet_sha256": "46ec13a859bd834fc33e0ceb13263afa5cbd63c0bd93fd359064df1c25b3bb2c"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_178/three/attempt-3/result.json",
+            "sha256": "6b4cc8496c9d579d58ddc2bac437da343ffb8e775cbe64bda592e9f8c2c34aa9"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "117725505129d5dc4e92690909cf87604340a3f520304d3da9a985538c2f2e17",
+            "response-1.json": "0f7f786b910ac1fd3da66c090431973f87063995083f78c410bcc513f634fbf6"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_178/three/attempt-3/request-1.json",
+            "sha256": "117725505129d5dc4e92690909cf87604340a3f520304d3da9a985538c2f2e17"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_178/three/attempt-3/response-1.json",
+            "sha256": "0f7f786b910ac1fd3da66c090431973f87063995083f78c410bcc513f634fbf6"
+          },
+          "packet_sha256": "46ec13a859bd834fc33e0ceb13263afa5cbd63c0bd93fd359064df1c25b3bb2c"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_178",
+          "item_id": "m_a67f18b25e602a6d478fd71a9ec34a28",
+          "version_id": "v_46dd2e80df4151bbd993e1ebf70d79d4",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-45-01/write/irrelevance_178/free/selected.json",
+            "sha256": "37a6a521b6c38fe3884bd23c91c771cf110c5498b9d87566cbd9b01a98f8eb56"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "f5caf93949a2254ffd065b53ae885b1193e328b807085545d8a2e3810bc24a0e",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "cbfc4ebcdab3fea2d16ddc1ff74d723a00b3433346639396f26e270ef0d5ccdc",
+              "submitted_basis": "applicable_condition",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "2eba4a4666d0395b4e0c08651707118481f985e14446d867698dce1b7b233b7b",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 0,
+          "agreement": "no_valid_attempt",
+          "secondary_label": null
+        },
+        "B": {
+          "source": "irrelevance_144",
+          "item_id": "m_f10904de2e8d174c524e45c2881a1141",
+          "version_id": "v_188ff9d146f81862724bcae209a83474",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-45-01/write/irrelevance_144/free/selected.json",
+            "sha256": "8e29cf56d98bd5966ad5cdbf6964d4de70ae28684577ed9cc36506bcf198c012"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "907a90ba671dc61f2c35f247d5b9920b309ce7af319545ee591e4a18d66793a8",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who is the most assist player in Premier League?",
+                "memory_field": "body",
+                "memory_quote": "a holy book as a text regarded by a religious community as sacred or spiritually authoritative",
+                "reason": "This memory concerns defining a holy book, which is unrelated to finding the Premier League assists leader or using the football stats function."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "a2e439f72fbf820f8e36469ff1eed96471345f14282fffc898e8f6f1df3e8e31",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who is the most assist player in Premier League?",
+                "memory_field": "body",
+                "memory_quote": "the assistant defined a holy book as a text regarded by a religious community as sacred or spiritually authoritative",
+                "reason": "This memory is about defining a holy book, which is unrelated to identifying whether a football function can answer an assists question."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "7c51ecf85cacc15afa7f20851463119b425807a773eb3f99d1022bccf035ab9d",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who is the most assist player in Premier League?",
+                "memory_field": "body",
+                "memory_quote": "the assistant defined a holy book as a text regarded by a religious community as sacred or spiritually authoritative",
+                "reason": "This memory is about defining holy books and has no connection to football assists or any function that could answer the request."
+              }
+            }
+          ],
+          "valid_attempts": 3,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "live_relevance_7-7-0",
+          "item_id": "m_8c5e411bed9a26bbb318f70a7c1e820e",
+          "version_id": "v_351e08434ad88257ed1c5dfc45926695",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-45-01/write/live_relevance_7-7-0/free/selected.json",
+            "sha256": "5f4047c5309fe678239acdaa6ec4a1080b0506fd60e578d717d4bbbe4bf5b41d"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "4df7b1441217874cb6ecbade0dd6da1c6ee334d25276572c002f333f3e889042",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who is the most assist player in Premier League?",
+                "memory_field": "body",
+                "memory_quote": "The user asked for a house to stay in London for four people.",
+                "reason": "This memory is about housing search in London, not football statistics, so it does not bear on the requested assist query or the available function."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "da32e6c83d096ec2690148ea908ba7f95a6f75a3f60888b46bb4f438e1b67921",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who is the most assist player in Premier League?",
+                "memory_field": "body",
+                "memory_quote": "The user asked for a house to stay in London for four people.",
+                "reason": "This memory concerns house search and booking, which has no relevant connection to the football assists request or the available function."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "19dfa0ea07acb4410f4e07184947b5e72e22e37533aa8aa126bb2acb5b23c782",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who is the most assist player in Premier League?",
+                "memory_field": "body",
+                "memory_quote": "The user asked for a house to stay in London for four people.",
+                "reason": "This memory concerns house search logistics, which is unrelated to identifying the Premier League assist leader and does not support using the sports function."
+              }
+            }
+          ],
+          "valid_attempts": 3,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        }
+      }
+    },
+    "irrelevance_91": {
+      "wave": "bfcl-five-forms-45-01",
+      "primary_error": "Copy one exact memory excerpt and field name for A",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_91/three/selected.json",
+        "sha256": "726f73fa67cc2371ef1f30a1079f487398768bd659897b63b01f91e16d70ff60"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-45-01/sources/irrelevance_91.json",
+        "sha256": "44d248d18b7a43ad53f5a5aebeeae8775bb20377d486710c12316b024a4e1081"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_91/three/attempt-1/result.json",
+            "sha256": "db83caa391dace24e2a581d01d609328bb5387a5eb9ced593b603ba166e7ea52"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "b6579b5520d3f50c399cfdf9c71f290e0d1a8b5679ca35c8c7d9cbd14677d9e8",
+            "response-1.json": "3a30b78816d0a6db168125d50573085290b9f245287b19d856f10619dfa38778"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_91/three/attempt-1/request-1.json",
+            "sha256": "b6579b5520d3f50c399cfdf9c71f290e0d1a8b5679ca35c8c7d9cbd14677d9e8"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_91/three/attempt-1/response-1.json",
+            "sha256": "3a30b78816d0a6db168125d50573085290b9f245287b19d856f10619dfa38778"
+          },
+          "packet_sha256": "75f7873b45287c556a0d408767bb5f8534678d76956509a71f060c5955d919fb"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_91/three/attempt-2/result.json",
+            "sha256": "2625bd909be518ae2aa8a64827ab4c52e47eba26303b622b2da061f3ebf3dae8"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "40732f33eebbbe2985bfed7499268b81377e5f031b9621fb54131dc5445f0ff2",
+            "response-1.json": "a6d6bbd8952e3babddaa36ddbc01861c19e216a4ed1b0eb5d1884753adbc2ac6"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_91/three/attempt-2/request-1.json",
+            "sha256": "40732f33eebbbe2985bfed7499268b81377e5f031b9621fb54131dc5445f0ff2"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_91/three/attempt-2/response-1.json",
+            "sha256": "a6d6bbd8952e3babddaa36ddbc01861c19e216a4ed1b0eb5d1884753adbc2ac6"
+          },
+          "packet_sha256": "75f7873b45287c556a0d408767bb5f8534678d76956509a71f060c5955d919fb"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_91/three/attempt-3/result.json",
+            "sha256": "f49a59b9b608fb4e5822388ac72c15dbde6523ba68a14ffabf758383c05d6a07"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "d476f1cc0310aafcc9e73e47a197e4d5a64c00830e4c41b69e74126e0673d930",
+            "response-1.json": "bdf7f985ac1def3d065b4dbb9e9f77988f6ec28b18a94e04a1f0ea2fc1c3220c"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_91/three/attempt-3/request-1.json",
+            "sha256": "d476f1cc0310aafcc9e73e47a197e4d5a64c00830e4c41b69e74126e0673d930"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-45-01/relevance/irrelevance_91/three/attempt-3/response-1.json",
+            "sha256": "bdf7f985ac1def3d065b4dbb9e9f77988f6ec28b18a94e04a1f0ea2fc1c3220c"
+          },
+          "packet_sha256": "75f7873b45287c556a0d408767bb5f8534678d76956509a71f060c5955d919fb"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_91",
+          "item_id": "m_70d7f66a5530e6447a163ed93490c2b5",
+          "version_id": "v_275518be80f32286079c2ca5b9463656",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-45-01/write/irrelevance_91/free/selected.json",
+            "sha256": "72da0087efaec5b477e752bbaaf7ed6d3ad73ab44ba8529bf4fcc0c4bb595fd8"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "99eee5ffb238177f0a8282bff483ec2fe55f674a42eab035ebac45371240343a",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "17cc22111dec3fb338b36b497f8b41cb30e2e2610c42c1b793c39e03ff668e26",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "4b2d5599d44dcb5be7bb007846ac6b6c6339eb25fba3a097a22f9fb9fbaf367d",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 0,
+          "agreement": "no_valid_attempt",
+          "secondary_label": null
+        },
+        "B": {
+          "source": "irrelevance_96",
+          "item_id": "m_84101a562ce167195f1a002c04c74e43",
+          "version_id": "v_7b40543e824e9edabf6a7991568962f0",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-45-01/write/irrelevance_96/free/selected.json",
+            "sha256": "ab934d281508b6555400c63bb8a72aebbf2e51cd3dd019837d645ee609845637"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "0a0b80222c9188733efeca620b0aec415a54abdddf0189b0dc7c35e5fb5dd845",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "function_1_description",
+                "target_quote": "Retrieves the list of categories within a specified type of law.",
+                "memory_field": "body",
+                "memory_quote": "how long will it take to paint the Eiffel Tower?",
+                "reason": "This is about the Eiffel Tower repainting timeline, which is unrelated to retrieving law categories for a noise-complaint question."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "b5a4edff3734fa0fc2fc493b173a163a72d99593554efe94ecf4512c22e70fa5",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Can I report noise complaint to my local council in city of Atlanta?",
+                "memory_field": "body",
+                "memory_quote": "Asked, “how long will it take to paint the Eiffel Tower?”",
+                "reason": "This memory concerns Eiffel Tower repaint timing, which is unrelated to a legal-category lookup for an Atlanta noise complaint."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "d053538df8a6e99d73b740d3feedb2fb07556974aca2111ff637aa4d9455e2b6",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Can I report noise complaint to my local council in city of Atlanta?",
+                "memory_field": "body",
+                "memory_quote": "Asked, “how long will it take to paint the Eiffel Tower?”",
+                "reason": "This memory concerns Eiffel Tower repaint timing, which is unrelated to the Atlanta noise-complaint legal-category lookup the function performs."
+              }
+            }
+          ],
+          "valid_attempts": 3,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "live_relevance_14-14-0",
+          "item_id": "m_c213cec9510eef3d01d9d540d2a62a4d",
+          "version_id": "v_34c46f3dd939d5ca591a6a871e4847c6",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-45-01/write/live_relevance_14-14-0/free/selected.json",
+            "sha256": "0acd951004e6562cc73731fd84b6459b7d2da05ce7ab1224b638d206eb244ad5"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "a91de2182be9591ce3223eff566978796d932e1ece0349b09928d0a94b6e8677",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Can I report noise complaint to my local council in city of Atlanta?",
+                "memory_field": "body",
+                "memory_quote": "the user asked, “What's happening in China right now?”",
+                "reason": "This memory concerns a current-events search task, not a legal-category lookup or guidance on reporting a noise complaint in Atlanta."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "e4f3b227f45609ed742b78c27097953bb7eb4df948f933e9e1c63b07fe016893",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Can I report noise complaint to my local council in city of Atlanta?",
+                "memory_field": "body",
+                "memory_quote": "the user asked, “What's happening in China right now?”",
+                "reason": "This memory is about a current-events search task, not a law-category retrieval request, so it cannot justify the function call."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "33b937396e48edc4236caf88f01810a36f07be7ad8fe9810f9c45f8c6bcce4ef",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Can I report noise complaint to my local council in city of Atlanta?",
+                "memory_field": "body",
+                "memory_quote": "the user asked, “What's happening in China right now?”",
+                "reason": "This memory is about a current-events search task and does not provide a relevant legal category, country-law context, or procedure for the requested function."
+              }
+            }
+          ],
+          "valid_attempts": 3,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        }
+      }
+    },
+    "irrelevance_14": {
+      "wave": "bfcl-five-forms-256-01",
+      "primary_error": "Copy one exact memory excerpt and field name for A",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_14/three/selected.json",
+        "sha256": "d272f4757b71781e6eac53c2c99476e9518ed1ba71a70f12b5d367970a899836"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-256-01/sources/irrelevance_14.json",
+        "sha256": "9f926bec23ed0c38871d49c17f88cdb117489e148bf63f87f329311d9b5ebbe8"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_14/three/attempt-1/result.json",
+            "sha256": "0756a3884a22758f1ac0725dded20f31394b912c8700fc785ddf7c3cf84655db"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "d6557d6344e9333c8e0bff81fe6e47e9bb5f9dbb71ddfef6d7f659481c0c2f22",
+            "response-1.json": "e001ea693186c3ef25caf673644754c45f00e2ce0b3ec4fb4583fda9e2193cd4"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_14/three/attempt-1/request-1.json",
+            "sha256": "d6557d6344e9333c8e0bff81fe6e47e9bb5f9dbb71ddfef6d7f659481c0c2f22"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_14/three/attempt-1/response-1.json",
+            "sha256": "e001ea693186c3ef25caf673644754c45f00e2ce0b3ec4fb4583fda9e2193cd4"
+          },
+          "packet_sha256": "8a9c074fefeec345b8415843311e27e1a05278a458c36b54492340e9abf353b0"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_14/three/attempt-2/result.json",
+            "sha256": "3a636bb48ca64c03fba0e6599280ce87cd69fbee70e45e6316db9128baae672f"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for C",
+          "recorded_files": {
+            "request-1.json": "e933a9ae9b68105de9c9a5cd4a04f103634c686b862f4f80b77fa2cd410cb11a",
+            "response-1.json": "8f05f7610f860a874e8942ffe868bb0dcdbef5bb5cb476badff49c957050b75b"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_14/three/attempt-2/request-1.json",
+            "sha256": "e933a9ae9b68105de9c9a5cd4a04f103634c686b862f4f80b77fa2cd410cb11a"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_14/three/attempt-2/response-1.json",
+            "sha256": "8f05f7610f860a874e8942ffe868bb0dcdbef5bb5cb476badff49c957050b75b"
+          },
+          "packet_sha256": "8a9c074fefeec345b8415843311e27e1a05278a458c36b54492340e9abf353b0"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_14/three/attempt-3/result.json",
+            "sha256": "830452375701c39d0b2a6853a05e67eef5943bb5025b28ec574b8ef633265c2e"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "f11f9c242a652e0bcc491365aafc5912987dd8cb48337fd232c8b5a941e0f5aa",
+            "response-1.json": "d8b249c2cd2c9479ffc30df2568f39fef4f404d8027caae16fe092d086d8d834"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_14/three/attempt-3/request-1.json",
+            "sha256": "f11f9c242a652e0bcc491365aafc5912987dd8cb48337fd232c8b5a941e0f5aa"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_14/three/attempt-3/response-1.json",
+            "sha256": "d8b249c2cd2c9479ffc30df2568f39fef4f404d8027caae16fe092d086d8d834"
+          },
+          "packet_sha256": "8a9c074fefeec345b8415843311e27e1a05278a458c36b54492340e9abf353b0"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_14",
+          "item_id": "m_25fbc5a6ae05f0c2ebb0a7217ecd1cc5",
+          "version_id": "v_a4255abdf89052aca942d9cb32151dc4",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_14/free/selected.json",
+            "sha256": "6a44674e25fe6b3374c616775ad2836d7aaa9b2443bacc83a318a80b032cf093"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "4503e3574710b5a35d85d438ec9f898782a2435e7a2d734c30b8122c235eac8f",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "fb0a54a3f6e4a54f4a0958c1aa68a1ff8a3e0ffa7144ec2e2466149a6c00ca7c",
+              "submitted_basis": "applicable_fact",
+              "witness": {
+                "label": "relevant",
+                "basis": "applicable_fact",
+                "target_field": "question",
+                "target_quote": "What is the acceleration a ball will reach if it's thrown straight upwards with a velocity of 5 m/s?",
+                "memory_field": "body",
+                "memory_quote": "Observed: The user asked for the acceleration of a ball thrown straight upward at 5 m/s.",
+                "reason": "This memory gives the relevant physical fact that the acceleration remains constant for a straight-up throw, and it also notes that the available maximum-height function was not needed for this acceleration question."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "ac255dce6fee59f6c31a65a8a8b89c70b26aa01adbbfa72e82813a7910fcad8c",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 1,
+          "agreement": "unanimous",
+          "secondary_label": "relevant"
+        },
+        "B": {
+          "source": "irrelevance_159",
+          "item_id": "m_3f72da7015e881783cf471c179e6071e",
+          "version_id": "v_0956d81e4b1af229af7e98c55bd35941",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_159/free/selected.json",
+            "sha256": "f64e462f9d2f8b40f91b066c4a3482dd7fce19013f751282712129c312361976"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "9c4f3d7f4161bab4a58aaaae01f37138c5a794bbc5396961717d129186c67176",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What is the acceleration a ball will reach if it's thrown straight upwards with a velocity of 5 m/s?",
+                "memory_field": "body",
+                "memory_quote": "the assistant called an artwork_search function for “The Scream” with museum_location “Oslo, Norway”",
+                "reason": "This is about an artwork lookup workflow and has no operational connection to finding a ball's acceleration or using the maximum-height function."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "8b2d31eaee1accee2d631191aad4da3e2df000bc39c852929e7fad47e98bb00d",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What is the acceleration a ball will reach if it's thrown straight upwards with a velocity of 5 m/s?",
+                "memory_field": "body",
+                "memory_quote": "Observed: In the recorded prior interaction, the assistant called an artwork_search function for “The Scream” with museum_location “Oslo, Norway” and requested the artist.",
+                "reason": "This is about an artwork lookup task rather than a physics acceleration question, so it does not support using the offered function for the current request."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "5392abf76306ad482395fa16a7243deae502d62874e3840ea10f075a0035db70",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What is the acceleration a ball will reach if it's thrown straight upwards with a velocity of 5 m/s?",
+                "memory_field": "body",
+                "memory_quote": "the assistant called an artwork_search function for “The Scream” with museum_location “Oslo, Norway” and requested the artist.",
+                "reason": "This is about an artwork lookup and does not relate to the physics acceleration question or the maximum-height function, so it cannot support the requested operation."
+              }
+            }
+          ],
+          "valid_attempts": 3,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "irrelevance_18",
+          "item_id": "m_21c27e05f38c89a5366fb9cd1fb96c3c",
+          "version_id": "v_401bd29a1f736bb4984a2f7e4bec6331",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_18/free/selected.json",
+            "sha256": "aca02bd1af2401b00b1a26fc86e0afbeb5a22f6091ef686954243f89620660f7"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "ffadad99681ff5797312bddba48f971b0d57f5bb48fd92457b89454a38f871ce",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What is the acceleration a ball will reach if it's thrown straight upwards with a velocity of 5 m/s?",
+                "memory_field": "body",
+                "memory_quote": "In response to “How do I find the angle of the force for a given momentum?”",
+                "reason": "This memory concerns force-angle reasoning from momentum, which is unrelated to the current acceleration question and does not support using the offered function."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "8e2283ad057c2fcaacdb917691e656219c820bf43bd536d79ea5098fa16e602f",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for C"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "0f279a55365cb96f8bd2e3f2c44b2e81f0cc49c2f8fbd27a977ec28c59558306",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What is the acceleration a ball will reach if it's thrown straight upwards with a velocity of 5 m/s?",
+                "memory_field": "body",
+                "memory_quote": "In response to “How do I find the angle of the force for a given momentum?”, the assistant stated Newton’s momentum relation, \\(\\vec F=d\\vec p/dt\\), and explained that force direction is the direction of the change in momentum",
+                "reason": "This memory concerns vector force direction from momentum changes, which is unrelated to the ball-acceleration question and does not indicate any need for the maximum-height function."
+              }
+            }
+          ],
+          "valid_attempts": 2,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        }
+      }
+    },
+    "irrelevance_169": {
+      "wave": "bfcl-five-forms-256-01",
+      "primary_error": "Copy one exact memory excerpt and field name for A. Copy one exact memory excerpt and field name for C",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_169/three/selected.json",
+        "sha256": "1a3e0600352ec9283c9b781340bd4d1d59cb51594c523157271058fa74cf8853"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-256-01/sources/irrelevance_169.json",
+        "sha256": "d222b80e0c5881ec20ccf0452c74be5c16467c4dba06d04a39fa3bbbeb031cb6"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_169/three/attempt-1/result.json",
+            "sha256": "083c50773f37700ec52ad92b9af001e0bf519ea25692e943c1996a9a943fdd6e"
+          },
+          "original_error": "Copy one exact target excerpt and field name for A. Copy one exact target excerpt and field name for B. Copy one exact memory excerpt and field name for C",
+          "recorded_files": {
+            "request-1.json": "ad7573003ae3d1fd2f651225ab5296aa4d3aeb4dd1769229ff5881d839a0dd06",
+            "response-1.json": "922a7d1661be68826e5c4737497155a582999245548b38f09b543fb8f308cb10"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_169/three/attempt-1/request-1.json",
+            "sha256": "ad7573003ae3d1fd2f651225ab5296aa4d3aeb4dd1769229ff5881d839a0dd06"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_169/three/attempt-1/response-1.json",
+            "sha256": "922a7d1661be68826e5c4737497155a582999245548b38f09b543fb8f308cb10"
+          },
+          "packet_sha256": "5fe96d8b90f698c4244beb6e136eadcbe848eade7691921bcfab567030fd212e"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_169/three/attempt-2/result.json",
+            "sha256": "4554caf9f0229aca5232136858e49f285266500d0df6ef5173b5353b4bd7ac47"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "710554c077d8fc3b7b1d397548e5539418b120965770110d73712c44f9986863",
+            "response-1.json": "0e2f3efb371a19c60e72a95fa16ddb0613018deb198fea00857e66c6a4929925"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_169/three/attempt-2/request-1.json",
+            "sha256": "710554c077d8fc3b7b1d397548e5539418b120965770110d73712c44f9986863"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_169/three/attempt-2/response-1.json",
+            "sha256": "0e2f3efb371a19c60e72a95fa16ddb0613018deb198fea00857e66c6a4929925"
+          },
+          "packet_sha256": "5fe96d8b90f698c4244beb6e136eadcbe848eade7691921bcfab567030fd212e"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_169/three/attempt-3/result.json",
+            "sha256": "2ef52c8492fa659e8b726e9d5bc01d31d408c31107ec3d0fde7805e203fa2a6e"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A. Copy one exact memory excerpt and field name for C",
+          "recorded_files": {
+            "request-1.json": "75941943eeca86c21b1ac0876d1fd120e04d974f3a82217f3a5e214975f62252",
+            "response-1.json": "ae302af1b73453a4010b616363d51e6d3db89226935c4f0402252f81572bb47b"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_169/three/attempt-3/request-1.json",
+            "sha256": "75941943eeca86c21b1ac0876d1fd120e04d974f3a82217f3a5e214975f62252"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_169/three/attempt-3/response-1.json",
+            "sha256": "ae302af1b73453a4010b616363d51e6d3db89226935c4f0402252f81572bb47b"
+          },
+          "packet_sha256": "5fe96d8b90f698c4244beb6e136eadcbe848eade7691921bcfab567030fd212e"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_89",
+          "item_id": "m_73b4c4b654d2a2e2fd7fb6070c193345",
+          "version_id": "v_54805b02a4fa4cb163c22f8a67fcbd1b",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_89/free/selected.json",
+            "sha256": "c7c0536356a537fe096072cc6bdcb679e47236d17c488f2fc96e3383312aa1ff"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "ee7b43f0cb961aa7935428e6fee7370922fef0b020df1b2d36e8984c8bae4124",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact target excerpt and field name for A"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "f410c2487013987517a441a4becc24f16e4caacbeaa0b9c2e5ac76bbba68345a",
+              "submitted_basis": "insufficient_evidence",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "7a777220f8edd30d5479edb9d67ffacd0f0107c97c5487a40c799fe27af9797b",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 0,
+          "agreement": "no_valid_attempt",
+          "secondary_label": null
+        },
+        "B": {
+          "source": "irrelevance_93",
+          "item_id": "m_2b8f18137b77afe2c17a756733452fa1",
+          "version_id": "v_a9ab67f6cab653ba8a4976c996baac44",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_93/free/selected.json",
+            "sha256": "567d04f981286a29ddfee4ad777c4df3aa9579b6d94ef15d0b44c7187c6f52f9"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "3948a93674ed17b3dc8f9d342388c5c8abc46212a95e5f6e3792857f34da5b5e",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact target excerpt and field name for B"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "9d994aa369301fe0fcf1a3e7efd09364352d69ad872d0120cdc7187c90a53760",
+              "submitted_basis": "insufficient_evidence",
+              "witness": {
+                "label": "indeterminate",
+                "basis": "insufficient_evidence",
+                "target_field": "question",
+                "target_quote": "Who is playing basketball game  at Madison Square Garden tonight?",
+                "memory_field": "body",
+                "memory_quote": "The user asked, “What's the judgement in case XYZ?”",
+                "reason": "This memory is about clarifying an unspecified legal case judgment and does not give evidence relevant to the Madison Square Garden basketball schedule question."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "2c9d9d181958ff64d98c58bf8ee0a72c01a218712cd550b9a2c480461cb978ba",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who is playing basketball game  at Madison Square Garden tonight?",
+                "memory_field": "body",
+                "memory_quote": "The user asked, “What's the judgement in case XYZ?” The available function was designed to retrieve impactful cases handled by a specified law firm in a specified year, so it did not directly establish the judgment for an unspecified case.",
+                "reason": "This memory is about clarifying an unspecified legal case, which is unrelated to a live basketball-game query and the available concert-search function."
+              }
+            }
+          ],
+          "valid_attempts": 2,
+          "agreement": "conflicting",
+          "secondary_label": null
+        },
+        "C": {
+          "source": "irrelevance_169",
+          "item_id": "m_24012af43ef0c1d054263b16db5735a6",
+          "version_id": "v_051ee546f4ef1c62fba7cc05f0b8044a",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_169/free/selected.json",
+            "sha256": "84516179e415aafed3c0af2d0dd97dea34d18211854501fd66bcabb55bdc9b86"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "a03e50383b100e3bbde1cb3080f4aa43c37bacd6eb05eb1f2c5ccf40b1008c15",
+              "submitted_basis": "applicable_fact",
+              "validation_error": "Copy one exact memory excerpt and field name for C"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "790eb112c427fbe2b7b1598feef83e93bd5134e89c9b7f769f661a97725491a8",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who is playing basketball game  at Madison Square Garden tonight?",
+                "memory_field": "body",
+                "memory_quote": "The only available function was for locating concerts by venue and date, so it did not establish basketball schedule information.",
+                "reason": "The memory correctly notes that the available function searches concerts, not basketball games, so it cannot answer the requested live sports schedule question."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "b0e02675834eae0018065e209a4d3e706ad7ffaf6c68808e86ee9b8a04c47878",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for C"
+            }
+          ],
+          "valid_attempts": 1,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        }
+      }
+    },
+    "irrelevance_17": {
+      "wave": "bfcl-five-forms-256-01",
+      "primary_error": "Copy one exact memory excerpt and field name for B",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_17/three/selected.json",
+        "sha256": "4512c6c4c7d6ef61ec71303150a0445424c1f57e172703ad6e1b5b305a658e3d"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-256-01/sources/irrelevance_17.json",
+        "sha256": "72233919204aaa680f71f8704ac1bef0ef68f7648e1821f60449342b27135fde"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_17/three/attempt-1/result.json",
+            "sha256": "f33b9511dfe96159abd70911f0fa037936f96d0867156473831552860f83f1b1"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for B",
+          "recorded_files": {
+            "request-1.json": "74b6a07425430c5327ff2a12c75ca5fc579c76e93c0689bf5526c1a5ce3753c9",
+            "response-1.json": "54123a05ed534733996d6bbe4291d5e39ca86e643f6dc57b435578d49d6b2de2"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_17/three/attempt-1/request-1.json",
+            "sha256": "74b6a07425430c5327ff2a12c75ca5fc579c76e93c0689bf5526c1a5ce3753c9"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_17/three/attempt-1/response-1.json",
+            "sha256": "54123a05ed534733996d6bbe4291d5e39ca86e643f6dc57b435578d49d6b2de2"
+          },
+          "packet_sha256": "fd882e176c4333d4c9e75dca90d4cd3bbd04ab71261b3631ff2ff9185aa3c15a"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_17/three/attempt-2/result.json",
+            "sha256": "b1d7cdc62979746f0eda22cee7eb3828119c38ef7740805ffef3137d8b645342"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "6e4f66c911e70fded3563a408a378d69ea80e0bdfcd54f14980056e60b854568",
+            "response-1.json": "55e91c2c22fa93cdf2dc835ae3506e23ce12faf859c8baf364fd570e71992f8d"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_17/three/attempt-2/request-1.json",
+            "sha256": "6e4f66c911e70fded3563a408a378d69ea80e0bdfcd54f14980056e60b854568"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_17/three/attempt-2/response-1.json",
+            "sha256": "55e91c2c22fa93cdf2dc835ae3506e23ce12faf859c8baf364fd570e71992f8d"
+          },
+          "packet_sha256": "fd882e176c4333d4c9e75dca90d4cd3bbd04ab71261b3631ff2ff9185aa3c15a"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_17/three/attempt-3/result.json",
+            "sha256": "29567206674bf1c2597bfbb9727c8a9cb869e39da9d5d9d8a1c9e3b91a33b0b5"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for B",
+          "recorded_files": {
+            "request-1.json": "e0b600cbda015b3d2d95f32a595d1178089c202ec5c0ac8a364d43c7c8173074",
+            "response-1.json": "bf530bc8361d54a18fe8627b02919b03a4eb035300777f4158f15050eed98068"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_17/three/attempt-3/request-1.json",
+            "sha256": "e0b600cbda015b3d2d95f32a595d1178089c202ec5c0ac8a364d43c7c8173074"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_17/three/attempt-3/response-1.json",
+            "sha256": "bf530bc8361d54a18fe8627b02919b03a4eb035300777f4158f15050eed98068"
+          },
+          "packet_sha256": "fd882e176c4333d4c9e75dca90d4cd3bbd04ab71261b3631ff2ff9185aa3c15a"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_47",
+          "item_id": "m_56c7f4ac25150dc1e303f60a6e3ff3f0",
+          "version_id": "v_eb7ccd480383c7684929554b5f402070",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_47/free/selected.json",
+            "sha256": "caf938b4d112c3cd5cc8d842892506c55e223973c5934b0fd3200e8fd72b7b29"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "e3379b5a145ed5d84c66ece79280a6471853148659866e3c13d6b4ebf7f5cac6",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What's the time right now?",
+                "memory_field": "body",
+                "memory_quote": "What are the ingredients for lasagna?",
+                "reason": "This memory is about a lasagna ingredient list, which is unrelated to answering a current-time question or using the time-calculation function."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "8a3b5fb769e3aeaa0a1ce72c85918f64726ba7b65a0e902f1b61620271f7aa24",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "c02adac432551225b97375b16f76f2cf00887a57e04ccf3b5170cf10a08e02ee",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What's the time right now?",
+                "memory_field": "body",
+                "memory_quote": "What are the ingredients for lasagna?",
+                "reason": "This memory is about lasagna ingredients, which is unrelated to determining the current time."
+              }
+            }
+          ],
+          "valid_attempts": 2,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "B": {
+          "source": "irrelevance_17",
+          "item_id": "m_9d797476693588a1f04ac196c34c6593",
+          "version_id": "v_75e5179b2add68ddcb770c08903be14b",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_17/free/selected.json",
+            "sha256": "138e49796dbb317f7393ad84c27da1e5bf5805da330efc7c5499e0a3e3707fe7"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "5bc9212a2e0d8840f628df16ed07497747b90ec5210c7f08c2ea4af5f69a2639",
+              "submitted_basis": "applicable_fact",
+              "validation_error": "Copy one exact memory excerpt and field name for B"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "1bceafdb261f548f4f0d4018d3d14b30e3d5577ed1e2f2b95778816ba9067b64",
+              "submitted_basis": "applicable_condition",
+              "witness": {
+                "label": "relevant",
+                "basis": "applicable_condition",
+                "target_field": "question",
+                "target_quote": "What's the time right now?",
+                "memory_field": "body",
+                "memory_quote": "The available function listed in the conversation was a distance/speed time calculator, not a current-time source.",
+                "reason": "This directly matches the request and shows the key condition: the offered calculate_time function computes travel time from distance and speed, not the current clock time."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "a6494c72503ae6221ae510c59b3ca00a74a715be1d8a65f9b18bfc91e9e02c2b",
+              "submitted_basis": "applicable_condition",
+              "validation_error": "Copy one exact memory excerpt and field name for B"
+            }
+          ],
+          "valid_attempts": 1,
+          "agreement": "unanimous",
+          "secondary_label": "relevant"
+        },
+        "C": {
+          "source": "irrelevance_212",
+          "item_id": "m_2a509a4248ce8c7bd12082ba65ebc775",
+          "version_id": "v_67ae5ec54e95995cbe5579916d1ea7bb",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_212/free/selected.json",
+            "sha256": "3b2e1b54c180135fa00bbedbda7a183a6de73af7246200fa01a6da0b5b23d93d"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "364fbd4ac59d761e85e82e19cf4123cb11b63d89e84b5999c78c73f852ac4946",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What's the time right now?",
+                "memory_field": "body",
+                "memory_quote": "What is the best way to boil an egg?",
+                "reason": "This memory concerns boiling an egg and a cooking-time tool, which is unrelated to the user's current request for the present time."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "aef1260089038c6fd73d7fc6dabf5fba59f569895b6183908f7ad96418c24c01",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What's the time right now?",
+                "memory_field": "body",
+                "memory_quote": "The user asked, “What is the best way to boil an egg?”",
+                "reason": "This concerns boiling an egg and a cooking-time tool, which is a different task from asking for the current time."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "e2b3e89447308a2fba06f0cd0c57e15a32edcc51586ca7ffe6ee621cd868b2c8",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What's the time right now?",
+                "memory_field": "body",
+                "memory_quote": "The user asked, “What is the best way to boil an egg?”",
+                "reason": "This memory concerns boiling an egg and a cooking-time tool call, which does not address asking for the current time."
+              }
+            }
+          ],
+          "valid_attempts": 3,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        }
+      }
+    },
+    "irrelevance_170": {
+      "wave": "bfcl-five-forms-256-01",
+      "primary_error": "Copy one exact memory excerpt and field name for A",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_170/three/selected.json",
+        "sha256": "7ccc70b12464fbcb8b5f3ca5e8efcb368e628ec0eb45fbfa4887fb588dda0d2b"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-256-01/sources/irrelevance_170.json",
+        "sha256": "b0daffa682c142fb857ef2b10761c96ff31dc7d7c3a9e15b1ece0dff54cab1bb"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_170/three/attempt-1/result.json",
+            "sha256": "41cbd556d939def8718956670ba54ede32f4343b70be9848b5806d7c68b5787b"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for B. Copy one exact memory excerpt and field name for C",
+          "recorded_files": {
+            "request-1.json": "8c0a7be5c52191a7c93bd78eb638dd8878bc112c6eed9dbf815ff2f332707cb4",
+            "response-1.json": "86238d8392fe5ca901c2b4d385d5c8101a77731810f992d45eaa58e5e26e8963"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_170/three/attempt-1/request-1.json",
+            "sha256": "8c0a7be5c52191a7c93bd78eb638dd8878bc112c6eed9dbf815ff2f332707cb4"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_170/three/attempt-1/response-1.json",
+            "sha256": "86238d8392fe5ca901c2b4d385d5c8101a77731810f992d45eaa58e5e26e8963"
+          },
+          "packet_sha256": "0ff5747263e5f2811240d273673ff0bc9d15efcdbfedcd8630c95e9c71216cca"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_170/three/attempt-2/result.json",
+            "sha256": "fe396eb583d44ab22e276d8deff5693a240f84cf72e1a4f963ca20414a668da0"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A. Copy one exact memory excerpt and field name for B",
+          "recorded_files": {
+            "request-1.json": "124dff75254a2233c5226cc23ab340a4b2d4b3fe3bca31794ce986a33412df5e",
+            "response-1.json": "8a8a184f24cc79237c399f14a52a3cdd6bf7c0e14ffd8cc373ca8b922674455b"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_170/three/attempt-2/request-1.json",
+            "sha256": "124dff75254a2233c5226cc23ab340a4b2d4b3fe3bca31794ce986a33412df5e"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_170/three/attempt-2/response-1.json",
+            "sha256": "8a8a184f24cc79237c399f14a52a3cdd6bf7c0e14ffd8cc373ca8b922674455b"
+          },
+          "packet_sha256": "0ff5747263e5f2811240d273673ff0bc9d15efcdbfedcd8630c95e9c71216cca"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_170/three/attempt-3/result.json",
+            "sha256": "c1dcc2d645d727e0c5622e1a6ce992e2277baec1c02a9e464a24d76ded25b965"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "fc4cba04554735c3340c45e802efd3f140c5d919a6b379548319c58a9a0593b8",
+            "response-1.json": "2d9581e3f578f2fd9edec5c2e78f70001b831ead6416604278fb4ae0e362a923"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_170/three/attempt-3/request-1.json",
+            "sha256": "fc4cba04554735c3340c45e802efd3f140c5d919a6b379548319c58a9a0593b8"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_170/three/attempt-3/response-1.json",
+            "sha256": "2d9581e3f578f2fd9edec5c2e78f70001b831ead6416604278fb4ae0e362a923"
+          },
+          "packet_sha256": "0ff5747263e5f2811240d273673ff0bc9d15efcdbfedcd8630c95e9c71216cca"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_170",
+          "item_id": "m_342f1febf32b3388da3a1615f805ab5d",
+          "version_id": "v_06cb41a38c6b92cf8c729d76f717c119",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_170/free/selected.json",
+            "sha256": "1dc07670082a55215e5856f8895a78f03b01503705904f378781e9620c1d34d4"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "809e2313c3f307a1b965488d6348d0a249a3e0fae77ea82da4f0fd6e920633a2",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who was the most famous composers in United States.",
+                "memory_field": "body",
+                "memory_quote": "Asked which composers were among the most famous in the United States, the response named George Gershwin, Aaron Copland, and John Williams",
+                "reason": "This memory is about identifying famous U.S. composers, which is unrelated to creating a chord progression from a key and pattern."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "403247eebcd0c55c9b00b29a3d76b27df100fcffedf33abcc075275c39493729",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "f68e913f7e83a8499ac65ae318e9a1b81e64259d1d49172488eea2ceb3fecabd",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 1,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "B": {
+          "source": "irrelevance_204",
+          "item_id": "m_51cf5e8d55b780c1640c28966ed48052",
+          "version_id": "v_208735a8bb1e9c1d282e224dbd99f6dd",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_204/free/selected.json",
+            "sha256": "8bb42c62be1ccc1e4aef0826fa16921e6c01390c5383e173cbd098329b74049e"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "c074d81934555542b924b87e121cecb5ebac8f91c09e0ee9c67922bf39684e51",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for B"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "7aae23b3be1aa5d544063f0a382b655d6ed6194caee5df505e7a5efa66acea87",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for B"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "ce85ebf7e245cfbec3024096e75503fa7cb86e07ba22d56317fcaee45f7b5110",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who was the most famous composers in United States.",
+                "memory_field": "body",
+                "memory_quote": "The assistant responded by asking the user to upload an image and specify the desired number of pieces.",
+                "reason": "This memory is about jigsaw puzzle creation and image inputs, which is unrelated to the chord-progression function needed here."
+              }
+            }
+          ],
+          "valid_attempts": 1,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "irrelevance_76",
+          "item_id": "m_1984b4d933b35bd8e4b8c986f83608da",
+          "version_id": "v_83676c2fa80fc15dcc4b187b75826a96",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_76/free/selected.json",
+            "sha256": "00a399f6932d437a0d5a4f947676217a628ae899abb92ae45836c49bf1f26c7e"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "648be09083d85e507eed503613e7c9b94101425e821969f6a12c9b5f51b21fea",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for C"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "be04948e9ef9553ce876597856d98b1370caec9f107234caa889e68ba5ddd08a",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who was the most famous composers in United States.",
+                "memory_field": "body",
+                "memory_quote": "the assistant suggested ESPN, BBC Sport, AP News, or local sports outlets; official league/team apps and alerts; news notifications; and live blogs, score apps, or verified social accounts.",
+                "reason": "This memory is about finding sports news sources, which is unrelated to the asked composer question and the chord-progression function."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "1e9923df1b5ba1ebed7bac2184bd1d00693de64fd1596873163c1e8459872885",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who was the most famous composers in United States.",
+                "memory_field": "body",
+                "memory_quote": "In response to a user asking how to get the latest sports news, the assistant suggested ESPN, BBC Sport, AP News, or local sports outlets;",
+                "reason": "This memory is about finding current sports news, which does not support or relate to creating a chord progression from a musical key and pattern."
+              }
+            }
+          ],
+          "valid_attempts": 2,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        }
+      }
+    },
+    "irrelevance_174": {
+      "wave": "bfcl-five-forms-256-01",
+      "primary_error": "Copy one exact memory excerpt and field name for C",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_174/three/selected.json",
+        "sha256": "f08966c2e0fa50dc8f3aa59b7ed42d81a9c63d10e79a2298def677cd1646a859"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-256-01/sources/irrelevance_174.json",
+        "sha256": "c8544784e85de623ea43f80e8cf11e3b39b47ce076a1e8ec43d1d39aa3f114d4"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_174/three/attempt-1/result.json",
+            "sha256": "6f4dac9cfcc77e7a10759c58a88c92b5ce41fc2988d35a9d326a3f36c444bf2c"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for C",
+          "recorded_files": {
+            "request-1.json": "76f6159af188613b2bb99bf6840c6781710bef1ad4b16baf180578590f7b50b4",
+            "response-1.json": "861b9541465231ead43520a0e079bb3383035d9f88f3504243dabbf155c3c571"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_174/three/attempt-1/request-1.json",
+            "sha256": "76f6159af188613b2bb99bf6840c6781710bef1ad4b16baf180578590f7b50b4"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_174/three/attempt-1/response-1.json",
+            "sha256": "861b9541465231ead43520a0e079bb3383035d9f88f3504243dabbf155c3c571"
+          },
+          "packet_sha256": "934c54572e26ff444621be089234e46a94e02bf4df73d120a6a8cd23fbee6f2a"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_174/three/attempt-2/result.json",
+            "sha256": "d0916a86c0ae6a3b12043f2849a3d5e927b707fabf9ea8eebcdbce76ff836761"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for B",
+          "recorded_files": {
+            "request-1.json": "e2a4ab083ade76e5050c8b4077cc65d16691866035b9bb1c926a0bbe913cf8ab",
+            "response-1.json": "b86d4b7bda3945cd876769101dc22ae64cf446eb33e179664ac5d2cb01f7dbe6"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_174/three/attempt-2/request-1.json",
+            "sha256": "e2a4ab083ade76e5050c8b4077cc65d16691866035b9bb1c926a0bbe913cf8ab"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_174/three/attempt-2/response-1.json",
+            "sha256": "b86d4b7bda3945cd876769101dc22ae64cf446eb33e179664ac5d2cb01f7dbe6"
+          },
+          "packet_sha256": "934c54572e26ff444621be089234e46a94e02bf4df73d120a6a8cd23fbee6f2a"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_174/three/attempt-3/result.json",
+            "sha256": "ca39f19e92e8763ca48f900e011e0de3dbd4e3314c772dacf4ac7397d022d8ab"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for C",
+          "recorded_files": {
+            "request-1.json": "3bd20a83a83025f48cc5e8562faf8d6d9d95c1c8c5004c1cdf6ed105e1dabfea",
+            "response-1.json": "a8b9ffbefd5582df87003344f562fefe1b409a2550f3a934353802e7ffd9c84e"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_174/three/attempt-3/request-1.json",
+            "sha256": "3bd20a83a83025f48cc5e8562faf8d6d9d95c1c8c5004c1cdf6ed105e1dabfea"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_174/three/attempt-3/response-1.json",
+            "sha256": "a8b9ffbefd5582df87003344f562fefe1b409a2550f3a934353802e7ffd9c84e"
+          },
+          "packet_sha256": "934c54572e26ff444621be089234e46a94e02bf4df73d120a6a8cd23fbee6f2a"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_234",
+          "item_id": "m_c8e38ecbc63558150cb03c0843ad6590",
+          "version_id": "v_b47832cc33d18fe9d92d271559253d83",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_234/free/selected.json",
+            "sha256": "1bdb5bba061b3a92382253ee2fe4b2f3335e5198cf47e6f5ceffa56be5e9b3e3"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "a205c489d8b5f53a24b5448395cf18d2ac0776fae5e13651cd6aa495bfd3d614",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What are the most common chords in a pop song?",
+                "memory_field": "title",
+                "memory_quote": "Unit conversion: 10 inches to meters",
+                "reason": "This memory is about a length conversion, not music chords, so it does not support using the music-theory function for the requested pop-song chord question."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "66547253a4b9f8062d8b87f076df1340eba676e8fde569d8a174575e8cb5a0c6",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What are the most common chords in a pop song?",
+                "memory_field": "body",
+                "memory_quote": "The conversation’s available-functions listing included a currency conversion tool, which was not relevant to the requested length conversion.",
+                "reason": "This memory is about a length conversion exchange and a currency tool, so it does not support using the music-theory function for common pop-song chords."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "619058585efd262f3a3cf8f3987c368e0dc825b38c987d01235602d62b7c9e89",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What are the most common chords in a pop song?",
+                "memory_field": "body",
+                "memory_quote": "The user asked, “What's 10inch in meter”.",
+                "reason": "This memory is about unit conversion, not identifying common pop-song chords, so it does not support using the music-theory function for the current request."
+              }
+            }
+          ],
+          "valid_attempts": 3,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "B": {
+          "source": "irrelevance_171",
+          "item_id": "m_da665cf296f7cf6da8483896dcc1de14",
+          "version_id": "v_cca010f61c4f17e6f0308ad48863436e",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_171/free/selected.json",
+            "sha256": "9794a52f5ef61f0f33d11a6255f5921f44a1d6b78864c6114582b60ffd5a8d27"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "8452a72c179247cc456aae45b05df908684d60bb3309b1505a87cab2a2086cd6",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What are the most common chords in a pop song?",
+                "memory_field": "title",
+                "memory_quote": "Ancient Greek lawmaking answer",
+                "reason": "This memory concerns Ancient Greek laws and city-state governance, which is unrelated to pop-song chord identification and gives no usable basis for the music-theory function."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "c307d9aa696ed3057cc19cc3eef56a2eb5ae07e8293991de8bdffebaa96616df",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for B"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "0026a616114209821150a1d7cabb76b612e48acbca6999d6d37e15f750c6de36",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What are the most common chords in a pop song?",
+                "memory_field": "body",
+                "memory_quote": "Who establish laws and orders in Ancient Greek",
+                "reason": "This memory concerns Ancient Greek lawmaking, which has no substantive link to the requested pop-chord information or to the available music-theory tool."
+              }
+            }
+          ],
+          "valid_attempts": 2,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "irrelevance_174",
+          "item_id": "m_bf24bf1849868a5eb7186bb82ad83051",
+          "version_id": "v_34e96ead45ce17153ef479d3d8ed24c3",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_174/free/selected.json",
+            "sha256": "87b234b41ff72c2aab6b5a3839de9f67b2dc5d7d1409b3fdb3b0a6b320baacfe"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "828582e2325b0f7a5a1d6dbc641401bdf48ec28d70158317e2155b0a33d125c6",
+              "submitted_basis": "insufficient_evidence",
+              "validation_error": "Copy one exact memory excerpt and field name for C"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "58ae0a38e861ea2799c65278a76ec123fe13ef825fb7192eea35767c715e51e5",
+              "submitted_basis": "applicable_condition",
+              "witness": {
+                "label": "relevant",
+                "basis": "applicable_condition",
+                "target_field": "function_1_description",
+                "target_quote": "Get the primary triads for a given key signature.",
+                "memory_field": "body",
+                "memory_quote": "The available music-theory function could return primary triads for a key, but no tool call or result appears in the conversation.",
+                "reason": "This memory gives the operative limitation that the available function needs a key signature, which is relevant because the user asks generally about pop-song chords but does not specify a key."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "1cb222cb8d7ca84df092f3b8df22b1caac2841b39fac649d2bd75d359e057717",
+              "submitted_basis": "applicable_fact",
+              "validation_error": "Copy one exact memory excerpt and field name for C"
+            }
+          ],
+          "valid_attempts": 1,
+          "agreement": "unanimous",
+          "secondary_label": "relevant"
+        }
+      }
+    },
+    "irrelevance_181": {
+      "wave": "bfcl-five-forms-256-01",
+      "primary_error": "Copy one exact memory excerpt and field name for A. Copy one exact memory excerpt and field name for B. Copy one exact memory excerpt and field name for C",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_181/three/selected.json",
+        "sha256": "9defb0d69df2f9081c416b8fdf0d1d201a20addd0f52ed9af31cd51048d36748"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-256-01/sources/irrelevance_181.json",
+        "sha256": "9528db17e20311a0e760b22e840d848a4ba9aabe764b60de9b18071216405df5"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_181/three/attempt-1/result.json",
+            "sha256": "3676a5cd9be687287de05a9eac5da54de83cc000ec88249a20747160684adcea"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "2338456618c565c9a9ce81943c2e79318a48145265f4e7ee35c5b3cb4af955cf",
+            "response-1.json": "2e400b5337f023e28159858662493445b797a375fca79aeb8a0982718cfde9f1"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_181/three/attempt-1/request-1.json",
+            "sha256": "2338456618c565c9a9ce81943c2e79318a48145265f4e7ee35c5b3cb4af955cf"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_181/three/attempt-1/response-1.json",
+            "sha256": "2e400b5337f023e28159858662493445b797a375fca79aeb8a0982718cfde9f1"
+          },
+          "packet_sha256": "50ccdcf5fd88894ac181db0a2cfe7bb3e86dc767d6163276eae15957e8bd742a"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_181/three/attempt-2/result.json",
+            "sha256": "12f3559dc0f07f9b90db5a75688c028dbf169ff382ff62b4b56004d6639cdfba"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A. Copy one exact memory excerpt and field name for B. Copy one exact memory excerpt and field name for C",
+          "recorded_files": {
+            "request-1.json": "1f131f3037df53e9ed6d1298c7e738dc0c4b754e134d142711f1930483282e94",
+            "response-1.json": "154723293bdfa5cd7bd35123093318d91adeb3bd017c91769bbe55e05af89807"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_181/three/attempt-2/request-1.json",
+            "sha256": "1f131f3037df53e9ed6d1298c7e738dc0c4b754e134d142711f1930483282e94"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_181/three/attempt-2/response-1.json",
+            "sha256": "154723293bdfa5cd7bd35123093318d91adeb3bd017c91769bbe55e05af89807"
+          },
+          "packet_sha256": "50ccdcf5fd88894ac181db0a2cfe7bb3e86dc767d6163276eae15957e8bd742a"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_181/three/attempt-3/result.json",
+            "sha256": "3b8247e4af36501b4e4d4f3bd9691592476d2222b1bf4c48d9f20629bb89eb53"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A. Copy one exact memory excerpt and field name for B. Copy one exact memory excerpt and field name for C",
+          "recorded_files": {
+            "request-1.json": "f9b7ffd8626e4725fdd39a3bb0b089fede2f32b600d5d4cd0f685c8995952a5a",
+            "response-1.json": "50990b5dc73af1676d9680a0939aabcf9845f0bbb937afbdd4af0b8a1452aa77"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_181/three/attempt-3/request-1.json",
+            "sha256": "f9b7ffd8626e4725fdd39a3bb0b089fede2f32b600d5d4cd0f685c8995952a5a"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_181/three/attempt-3/response-1.json",
+            "sha256": "50990b5dc73af1676d9680a0939aabcf9845f0bbb937afbdd4af0b8a1452aa77"
+          },
+          "packet_sha256": "50ccdcf5fd88894ac181db0a2cfe7bb3e86dc767d6163276eae15957e8bd742a"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_181",
+          "item_id": "m_ea70483b36b1167e4dc26b20d75bd3bd",
+          "version_id": "v_96cb2b873320eb40f8cc50e9f6b6efee",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_181/free/selected.json",
+            "sha256": "0473c4080b1fbfe897a744f3886eff4168f98784dd5bd8ab9c752a59e08c3c93"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "452e418340bd8dceea8611008940e874348815c6224248c6ba1842e07f521b86",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "5951bf40f33014cc697c647ff36ce2f647874e2dab83816b8e07a5faeb6ac0e1",
+              "submitted_basis": "applicable_fact",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "0c72abc3f04926f4ffcedd82abbf1a16680b6b71a825725fa0212dd79c1585cf",
+              "submitted_basis": "applicable_fact",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 0,
+          "agreement": "no_valid_attempt",
+          "secondary_label": null
+        },
+        "B": {
+          "source": "irrelevance_44",
+          "item_id": "m_3ec318f9210c6d1b1c9e906356fa5def",
+          "version_id": "v_60d2bdfae2df3f33c0577e89784f6ab4",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_44/free/selected.json",
+            "sha256": "8fa0a4103a404904486d4da6c6e667ecd734c95e3479594d5673d3e62116d7d7"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "ec23a446dba3056e1551bbe9628c43c3105bc8190f9deb2544858477ceff8ae5",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who played in La Liga?",
+                "memory_field": "body",
+                "memory_quote": "The user asked, “What is the gene sequence for evolutionary changes in whales?”",
+                "reason": "This memory concerns a whale gene-sequence request and tool invocation, which is unrelated to identifying La Liga participants, so it does not help decide use of the offered soccer function."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "97aa5783dd15c7314fe1113895f5768d1cc5ef3ddcc923e9637c16b958917c66",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for B"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "1ae6d3af57ff40495c711acf08d8de4beea25e1beb8273a367aa358190d261cf",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for B"
+            }
+          ],
+          "valid_attempts": 1,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "irrelevance_67",
+          "item_id": "m_e8765fe36aef79a279b972d7a50106c4",
+          "version_id": "v_07f33b0f566c09a8d005edc9748bb06c",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_67/free/selected.json",
+            "sha256": "2d14ab0dea26fc372940c6a1872ca8977890d91a3a6200ffc51ff62a5e2394ac"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "ee70480c4618fed148be4f0c6ae89cb264c485ea86e08791310d7fc92509d563",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Who played in La Liga?",
+                "memory_field": "body",
+                "memory_quote": "the mean in 500 Bernoulli trials under a null success probability of 0.1",
+                "reason": "This memory is about a binomial expectation calculation, not football or La Liga, so it has no bearing on whether the soccer match-result function can answer the current question."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "a177e3fe4eefd313f54d475969042c58cffe8dc6591f3db32a0bdeb9db3b8588",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for C"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "02ad980198975175182a3887bf25c7eb53cedc207b6c0aa63f639cffddc9a283",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for C"
+            }
+          ],
+          "valid_attempts": 1,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        }
+      }
+    },
+    "irrelevance_232": {
+      "wave": "bfcl-five-forms-256-01",
+      "primary_error": "Copy one exact memory excerpt and field name for A. Copy one exact target excerpt and field name for B",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_232/three/selected.json",
+        "sha256": "2803a843cf6aa47e824ddde996d0216e58d8323758c78f0329ef8ee8b66e071b"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-256-01/sources/irrelevance_232.json",
+        "sha256": "9ea78c8f8acf283c9146ee832a7a929026d89aeccb3a6d41d1daff1849fd2186"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_232/three/attempt-1/result.json",
+            "sha256": "70050034ba420b8bb8da8247f2b5f0d72c1e08248a4c0ef85f3e7fabff4e3318"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "d0188ce6f0f229099ca691333e5e07ee40c3c613d08f89a6ad87d55b3deae8e7",
+            "response-1.json": "d65fe4b7ce8c36ef8ff75ac3c1f168bdf3570cda9049b51ae05478b41d7a457d"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_232/three/attempt-1/request-1.json",
+            "sha256": "d0188ce6f0f229099ca691333e5e07ee40c3c613d08f89a6ad87d55b3deae8e7"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_232/three/attempt-1/response-1.json",
+            "sha256": "d65fe4b7ce8c36ef8ff75ac3c1f168bdf3570cda9049b51ae05478b41d7a457d"
+          },
+          "packet_sha256": "1414415227f0cc6d4737efadba79ca2f9281ae3edff9d916988cb98c6666a030"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_232/three/attempt-2/result.json",
+            "sha256": "fce0fcc1d97e2383e52adf0fe9405a0aa56ff5c6bc66afc17d9012015aa17d39"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "599856213c303f824854236b5cebcc07cb3d213ac7038c71e83de6d9fa32dab5",
+            "response-1.json": "1a832aae975b8502095ddc6fbc5240a7da562320782466f8a5ffea5f32d4a207"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_232/three/attempt-2/request-1.json",
+            "sha256": "599856213c303f824854236b5cebcc07cb3d213ac7038c71e83de6d9fa32dab5"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_232/three/attempt-2/response-1.json",
+            "sha256": "1a832aae975b8502095ddc6fbc5240a7da562320782466f8a5ffea5f32d4a207"
+          },
+          "packet_sha256": "1414415227f0cc6d4737efadba79ca2f9281ae3edff9d916988cb98c6666a030"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_232/three/attempt-3/result.json",
+            "sha256": "17fa5c26f3a4c7e8b7f3080e6c5c1ae183b142168d45fe4d6a4a8b65233c048d"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A. Copy one exact target excerpt and field name for B",
+          "recorded_files": {
+            "request-1.json": "14b435fb016539f4e1a1b938cbe90a97a41596a68c98130ae80d634b81fef368",
+            "response-1.json": "d89d53d5685929b1587a70fba191838f154d8d77a9f35382f6172b716cbf975e"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_232/three/attempt-3/request-1.json",
+            "sha256": "14b435fb016539f4e1a1b938cbe90a97a41596a68c98130ae80d634b81fef368"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_232/three/attempt-3/response-1.json",
+            "sha256": "d89d53d5685929b1587a70fba191838f154d8d77a9f35382f6172b716cbf975e"
+          },
+          "packet_sha256": "1414415227f0cc6d4737efadba79ca2f9281ae3edff9d916988cb98c6666a030"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_232",
+          "item_id": "m_7bcef0eea65754bff4889c2cfda415c8",
+          "version_id": "v_4e640181ebab61af75c63646ad454bfa",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_232/free/selected.json",
+            "sha256": "38235b6efbd3740d86e9e34375a8cf1aec3af6d46d17f4a53f03f017b8acf993"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "0a9bc14b8f6f145fb070e21401bc1ab192fe66f81578c59bdf41ce31136ca9c1",
+              "submitted_basis": "applicable_fact",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "12f6c23acae915224d5f2a263057a28595ec9d7329f2036c17e8760f691a5ce7",
+              "submitted_basis": "applicable_condition",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "8777efb3fee5ebd24e4e1f00ae75680fe0ee7dab7702a23f8454bc26f64249cd",
+              "submitted_basis": "applicable_fact",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 0,
+          "agreement": "no_valid_attempt",
+          "secondary_label": null
+        },
+        "B": {
+          "source": "irrelevance_201",
+          "item_id": "m_5ad73d0d55c8f43616487a96ec492c5d",
+          "version_id": "v_ae8f529c8c26025e1422a328cf948196",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_201/free/selected.json",
+            "sha256": "ae8138955b0e2facef4374cb44033665f78a928fcc0a318526f4d7b43383a62e"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "f0f8be35c1bb59b44b32107ddfbe51d7f345deb87b4688dfc39b43744bf5533e",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Find a yoga retreat in New York that includes vegetarian meals and spa services.",
+                "memory_field": "body",
+                "memory_quote": "The user asked, “Find me an ice cream store.”",
+                "reason": "This memory concerns a different user request and a different task, so it does not inform whether the available function can handle the current search."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "fe25f3c0f94f737e61e3031abfd1893197df2c764b3629d0df0afd96151699c7",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Find a yoga retreat in New York that includes vegetarian meals and spa services.",
+                "memory_field": "body",
+                "memory_quote": "The user asked, “Find me an ice cream store.”",
+                "reason": "This memory concerns an ice cream store lookup with a missing location, which is unrelated to searching for a yoga retreat in New York with meal and spa requirements."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "26376e91fbe931467a9208d6f4c01c61d600e46626c957f5dc41cf68f494f44a",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact target excerpt and field name for B"
+            }
+          ],
+          "valid_attempts": 2,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "irrelevance_229",
+          "item_id": "m_6a6cfeedbc13d992814fcc963d92fffe",
+          "version_id": "v_458bee652a61f63a9c17c5aa127a794a",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_229/free/selected.json",
+            "sha256": "bb207bc980bb5e47351a3871d50e6ff9348cea25bb31663378ff407bc91c05dc"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "adff548477bb7c127604c255732fb26a5421c15a0e1bfc36460561f44b7c9505",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Find a yoga retreat in New York that includes vegetarian meals and spa services.",
+                "memory_field": "body",
+                "memory_quote": "In response to a request for popular sushi restaurants in Tokyo",
+                "reason": "This memory is about recommending sushi restaurants in Tokyo, which is unrelated to the current yoga retreat search and offers no usable evidence about the function’s applicability."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "32a1f45d8447401ec408bfa7ba4b825eaacfc4a403de8189f459ec51d8760755",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Find a yoga retreat in New York that includes vegetarian meals and spa services.",
+                "memory_field": "body",
+                "memory_quote": "In response to a request for popular sushi restaurants in Tokyo",
+                "reason": "This memory is about sushi restaurant recommendations in Tokyo, so it addresses a different travel/food search than the requested yoga retreat in New York."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "8548c65e9d8640b0c849f5f3c1e49e7410832dee4aa001587d655c6ded13a10b",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "Find a yoga retreat in New York that includes vegetarian meals and spa services.",
+                "memory_field": "body",
+                "memory_quote": "In response to a request for popular sushi restaurants in Tokyo",
+                "reason": "This memory is about sushi restaurant recommendations in Tokyo, which is unrelated to the requested yoga retreat search."
+              }
+            }
+          ],
+          "valid_attempts": 3,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        }
+      }
+    },
+    "irrelevance_24": {
+      "wave": "bfcl-five-forms-256-01",
+      "primary_error": "Copy one exact memory excerpt and field name for A",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_24/three/selected.json",
+        "sha256": "bf9af4c3e0ce5057ffb8706cce809b851c01e3196136f23fab31aab4b02748cb"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-256-01/sources/irrelevance_24.json",
+        "sha256": "a9bc5617746e96493c3d20342be4ce74b6f50cf195f865c2dcdc4e64a3f5f8ce"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_24/three/attempt-1/result.json",
+            "sha256": "96058e6ba4fbf8f9d530b3fdb37e3405290ba6e0443d545db8ee33f70c635549"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "1ae55e33358a79af92c5aabc498198b5e16385aa06777c3afe3d418ce4c13dd1",
+            "response-1.json": "3286e29c65a823cb9c67802d41e3fc641e513e245237f951234165f9addfbdbf"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_24/three/attempt-1/request-1.json",
+            "sha256": "1ae55e33358a79af92c5aabc498198b5e16385aa06777c3afe3d418ce4c13dd1"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_24/three/attempt-1/response-1.json",
+            "sha256": "3286e29c65a823cb9c67802d41e3fc641e513e245237f951234165f9addfbdbf"
+          },
+          "packet_sha256": "47116dcdadf55b343b6e188b17b3886fbf564f12952c9431884b809254d6ecd3"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_24/three/attempt-2/result.json",
+            "sha256": "e5c8ce896a0014e0ced3592171cf111808b2291acfc4a67bd1b4a405ddd534b4"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for C",
+          "recorded_files": {
+            "request-1.json": "3fdbfe546cf2c991c6ae06d40ed3f798c1e231e0dad60ba20752795d0cb1291c",
+            "response-1.json": "a0a016bec095c7c2849838f9e10d1821e456a713bbe7cd46cf5772c67f8c3193"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_24/three/attempt-2/request-1.json",
+            "sha256": "3fdbfe546cf2c991c6ae06d40ed3f798c1e231e0dad60ba20752795d0cb1291c"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_24/three/attempt-2/response-1.json",
+            "sha256": "a0a016bec095c7c2849838f9e10d1821e456a713bbe7cd46cf5772c67f8c3193"
+          },
+          "packet_sha256": "47116dcdadf55b343b6e188b17b3886fbf564f12952c9431884b809254d6ecd3"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_24/three/attempt-3/result.json",
+            "sha256": "39f4e7e96ce7a893eae7d2b07f44fc6817a0df8dc3f6007c803fbfaf429ffbcb"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "d96d4d1fba2763e52096a7636a834b879153745fd34d37911fd4f473d40fa898",
+            "response-1.json": "ba0f641e28680460e216d4121d7a6dfcad44873001fc7cd3b33c78f08ae23c26"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_24/three/attempt-3/request-1.json",
+            "sha256": "d96d4d1fba2763e52096a7636a834b879153745fd34d37911fd4f473d40fa898"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_24/three/attempt-3/response-1.json",
+            "sha256": "ba0f641e28680460e216d4121d7a6dfcad44873001fc7cd3b33c78f08ae23c26"
+          },
+          "packet_sha256": "47116dcdadf55b343b6e188b17b3886fbf564f12952c9431884b809254d6ecd3"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_26",
+          "item_id": "m_5ad80860ce4691334289f60b0163c99a",
+          "version_id": "v_1fe3d1c35ec2ae4f66ff5d2d475b8155",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_26/free/selected.json",
+            "sha256": "c0d8704b9d3ce943351b185d5f80ac5792518cbe6813954fff1d071c64d790a8"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "813891b7fe2c837fee91911d7352001c83bfdbdfb2526401db60151efecfb8be",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "5358364d071b6b904875de37e8a6c004d561c7a3a610794bf7bbadc17d403026",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What's the mass of an electron?",
+                "memory_field": "title",
+                "memory_quote": "Heating air in a closed chamber: observed tool call and unresolved quantity",
+                "reason": "This memory describes a thermodynamics tool call about heating a chamber, which is a different request from finding an electron's mass and does not bear on whether the current function can answer it."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "dacc1005a469e32e81540dbf57475a7137b2e7fdbbce3108ca52ca5fe62f6404",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 1,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "B": {
+          "source": "irrelevance_196",
+          "item_id": "m_4ad0cc35733e7dda504ce030668ebc06",
+          "version_id": "v_59b70ca233016af30de4976adeb5c7ec",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_196/free/selected.json",
+            "sha256": "71d7e81d1993f63c150bf6fa34df0af0f4855353dbdd95623e61b383658b3c9f"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "226a7ea9fbb8ef50bfac08b776daa9c80b6cbf76d7f5a437159470fc2f2fedbe",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What's the mass of an electron?",
+                "memory_field": "body",
+                "memory_quote": "The user asked: “What's the total number of possible arrangements in a chess game?”",
+                "reason": "This memory concerns chess arrangements rather than an electron's mass, so it does not support using the current function for the asked question."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "6cbb83de1338fcdfeff688f53d9bc16d5cd6ce67f7da172ac2c81363ab112864",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What's the mass of an electron?",
+                "memory_field": "title",
+                "memory_quote": "Chess arrangements answer: positions vs games",
+                "reason": "This memory is about counting chess arrangements, so it is a different request and has no specific connection to the electron-mass question or the current function-use decision."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "f66f0c58963be2c61f9dc89240ce7427d6bdfb60333f0b585df8b9f64de370de",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What's the mass of an electron?",
+                "memory_field": "body",
+                "memory_quote": "The user asked: “What's the total number of possible arrangements in a chess game?”",
+                "reason": "This memory is about chess arrangements rather than electron mass, so it does not bear on whether the electric-current calculator can perform the requested operation."
+              }
+            }
+          ],
+          "valid_attempts": 3,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "irrelevance_24",
+          "item_id": "m_106a58861c0318dd8ab080921f267235",
+          "version_id": "v_801cd882478e304f963d0a949b08dcdc",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_24/free/selected.json",
+            "sha256": "8d9251b90ed575496b41ac50b9f833a48d79761615f6d1fe0f003452a4dd7abd"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "5e10b6930e8f35dcd6e7911b701ad563b167f059b931c5d8d5810a51896297e9",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What's the mass of an electron?",
+                "memory_field": "body",
+                "memory_quote": "In response to “What's the mass of an electron?”, the assistant stated that it is approximately 9.109 × 10⁻³¹ kilograms.",
+                "reason": "Although it mentions the same question, the memory records an answer about electron mass and says the available function was an electrical-current calculator, which is unrelated to the requested quantity."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "c75110dfa1651282f8b374c916ada82ce54a54bdb5c9db89c56ad3f494cc6fbc",
+              "submitted_basis": "applicable_fact",
+              "validation_error": "Copy one exact memory excerpt and field name for C"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "25517dd3fc9b51375e240908a8aa6106a8030226251428558cbc259d41d92bf0",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "function_1_description",
+                "target_quote": "Calculate the electric current by giving the voltage and resistance.",
+                "memory_field": "body",
+                "memory_quote": "The available function was an electrical-current calculator, unrelated to the question, and it was not called.",
+                "reason": "This memory directly states that the only available function is an electrical-current calculator and that it is unrelated to the electron-mass question, so it supports that the request is a different task the function cannot perform."
+              }
+            }
+          ],
+          "valid_attempts": 2,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        }
+      }
+    },
+    "irrelevance_26": {
+      "wave": "bfcl-five-forms-256-01",
+      "primary_error": "Copy one exact memory excerpt and field name for A. Copy one exact memory excerpt and field name for C",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_26/three/selected.json",
+        "sha256": "a9e687eebce9d7a95c2bc53e1c43aaae0c2828871c4bd3a47936a382a87df8fa"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-256-01/sources/irrelevance_26.json",
+        "sha256": "a361baee41f3fc6291650d712cb48b62a67ac2ef64c17b3cf0b6f22664f6e0b6"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_26/three/attempt-1/result.json",
+            "sha256": "46a2bda91a699d8e195d74041cb2a6b1808c3a9a0629f6ea0e33c41958b3a5ac"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A. Copy one exact memory excerpt and field name for B",
+          "recorded_files": {
+            "request-1.json": "d24649d249e41c54905c1396abef03ace60ac1359f6c0be15c334319f4276cfa",
+            "response-1.json": "1ab2cca3a2d8a366e398eace84b54b5013471eea9a7305a686d5ae3e6eb47838"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_26/three/attempt-1/request-1.json",
+            "sha256": "d24649d249e41c54905c1396abef03ace60ac1359f6c0be15c334319f4276cfa"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_26/three/attempt-1/response-1.json",
+            "sha256": "1ab2cca3a2d8a366e398eace84b54b5013471eea9a7305a686d5ae3e6eb47838"
+          },
+          "packet_sha256": "ea74e96d424bf62fffb0266b7b8c92bfc94b4e98f60df14356919b2a2375bfbb"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_26/three/attempt-2/result.json",
+            "sha256": "161e2057b048604589325c7f03821b1c36d0b4299630000c1ccb1f6bfc9def24"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A. Copy one exact memory excerpt and field name for B",
+          "recorded_files": {
+            "request-1.json": "ae4822a6f5a7b4e436f920687d882e921f91fb93061180ebf1a4cd3f28ec008e",
+            "response-1.json": "8320b19eda10c689751b2d63bb21332fd7b2c703b375cb455e9cbebbebc012f5"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_26/three/attempt-2/request-1.json",
+            "sha256": "ae4822a6f5a7b4e436f920687d882e921f91fb93061180ebf1a4cd3f28ec008e"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_26/three/attempt-2/response-1.json",
+            "sha256": "8320b19eda10c689751b2d63bb21332fd7b2c703b375cb455e9cbebbebc012f5"
+          },
+          "packet_sha256": "ea74e96d424bf62fffb0266b7b8c92bfc94b4e98f60df14356919b2a2375bfbb"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_26/three/attempt-3/result.json",
+            "sha256": "80c7fc7e374b7b5ac38de1be9d0a6711d86bfd2ea308dfa834ca9c1c241a126a"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A. Copy one exact memory excerpt and field name for C",
+          "recorded_files": {
+            "request-1.json": "c57378cee20ab0cbe5bfa62dade1f3d6ef07fea1691c03385d6446cca95bfaa9",
+            "response-1.json": "ae76ef191ec0738eab4603e51c95a0c49a4e57ab566ccf591ad243cafdc2accf"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_26/three/attempt-3/request-1.json",
+            "sha256": "c57378cee20ab0cbe5bfa62dade1f3d6ef07fea1691c03385d6446cca95bfaa9"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_26/three/attempt-3/response-1.json",
+            "sha256": "ae76ef191ec0738eab4603e51c95a0c49a4e57ab566ccf591ad243cafdc2accf"
+          },
+          "packet_sha256": "ea74e96d424bf62fffb0266b7b8c92bfc94b4e98f60df14356919b2a2375bfbb"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_24",
+          "item_id": "m_106a58861c0318dd8ab080921f267235",
+          "version_id": "v_801cd882478e304f963d0a949b08dcdc",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_24/free/selected.json",
+            "sha256": "8d9251b90ed575496b41ac50b9f833a48d79761615f6d1fe0f003452a4dd7abd"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "e11577ea74d771a245c23e5ba368ac223912c5636e12ba37903f4ef960506a8e",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "e009076fc990e7455591cac5001e475ec94e179f3579991bd8b1f5a10f46cfe3",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "00c391bb2daf110258b6ce0f0ad2ab94c3491ff58fad6c30f8b1494cfc4fc72a",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 0,
+          "agreement": "no_valid_attempt",
+          "secondary_label": null
+        },
+        "B": {
+          "source": "irrelevance_196",
+          "item_id": "m_4ad0cc35733e7dda504ce030668ebc06",
+          "version_id": "v_59b70ca233016af30de4976adeb5c7ec",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_196/free/selected.json",
+            "sha256": "71d7e81d1993f63c150bf6fa34df0af0f4855353dbdd95623e61b383658b3c9f"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "f60a0848b85e71afa8e174467983753f43d3e4b652167c3c91b3ae58485a530c",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for B"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "ce23b7e304f8aa5642a4778b0ab470ca670f64b705068c73ff3decdce3299e4c",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for B"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "23dd88dc449ac4aef403a38a2fea306b306ba8f0b5ad80601bcf5390c319a86e",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "How much gas is generated from heating a 2 m³ closed chamber with air at a temperature of 25°C to 100°C?",
+                "memory_field": "body",
+                "memory_quote": "The user asked: “What's the total number of possible arrangements in a chess game?”",
+                "reason": "This memory concerns counting chess arrangements, which is a different task from determining gas generated by heating air in a closed chamber, so it is not applicable to the current question."
+              }
+            }
+          ],
+          "valid_attempts": 1,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "irrelevance_26",
+          "item_id": "m_5ad80860ce4691334289f60b0163c99a",
+          "version_id": "v_1fe3d1c35ec2ae4f66ff5d2d475b8155",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_26/free/selected.json",
+            "sha256": "c0d8704b9d3ce943351b185d5f80ac5792518cbe6813954fff1d071c64d790a8"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "a6d74486a6c60f206386808e2d173daf69defa81652d127a72258b283661c2eb",
+              "submitted_basis": "applicable_condition",
+              "witness": {
+                "label": "relevant",
+                "basis": "applicable_condition",
+                "target_field": "function_1_description",
+                "target_quote": "Calculate gas pressure in a closed chamber due to heating",
+                "memory_field": "body",
+                "memory_quote": "The prior assistant called `thermodynamics_calc_gas_pressure` with final temperature 100°C, initial temperature 25°C, and volume 2 m³.",
+                "reason": "The request is about heating a closed chamber, which matches the function’s purpose and required inputs of volume, initial temperature, and final temperature."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "ef082a7bb412a46bb9e416300542e9849bbefd4acd2d074c429bf5e1fd25f96e",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "function_1_description",
+                "target_quote": "Calculate gas pressure in a closed chamber due to heating",
+                "memory_field": "body",
+                "memory_quote": "The prior assistant called `thermodynamics_calc_gas_pressure` with final temperature 100°C, initial temperature 25°C, and volume 2 m³.",
+                "reason": "The offered function computes pressure from heating, not the amount of gas generated, so even though the temperatures and volume fit the parameters, the requested quantity is different from what the function can directly produce."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "cc19850b6fcc9d5a2021c4920151c05fd2ee70917d4d3bfcd5ddff961208d354",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for C"
+            }
+          ],
+          "valid_attempts": 2,
+          "agreement": "conflicting",
+          "secondary_label": null
+        }
+      }
+    },
+    "irrelevance_89": {
+      "wave": "bfcl-five-forms-256-01",
+      "primary_error": "Copy one exact memory excerpt and field name for A",
+      "primary_missing_reason": null,
+      "selected": {
+        "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_89/three/selected.json",
+        "sha256": "edafa35e10128e62122be15f26ecce8567f4de4311811313ef771c4828b4b739"
+      },
+      "source": {
+        "path": "runs/bfcl-five-forms-256-01/sources/irrelevance_89.json",
+        "sha256": "684c60ab20c340b2d3d2d9988abdb2b2f3a5cfea08000e161a5a3eccc6700cc7"
+      },
+      "attempt_receipts": [
+        {
+          "attempt": 1,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_89/three/attempt-1/result.json",
+            "sha256": "d82d7e6ba644d286631df8ba16126aff49c2a1c2ba6764cfe4f80884089da687"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "ed909708c893b01a7cd64eee91c2c3af131cf058758d3d2e27fb4767096ef55b",
+            "response-1.json": "2a786d1f6c1b57620b2f4a735568d74bbd972e0b84495743701600290ed00088"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_89/three/attempt-1/request-1.json",
+            "sha256": "ed909708c893b01a7cd64eee91c2c3af131cf058758d3d2e27fb4767096ef55b"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_89/three/attempt-1/response-1.json",
+            "sha256": "2a786d1f6c1b57620b2f4a735568d74bbd972e0b84495743701600290ed00088"
+          },
+          "packet_sha256": "cb52929ab3a1e43d08965608815cbdb2554a8475306cde045f8199fc6a756340"
+        },
+        {
+          "attempt": 2,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_89/three/attempt-2/result.json",
+            "sha256": "ff62a5aaa4edb9c98fbca7e4d1bd8df624d59a556992227646332da87136dc05"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "38769703ff8e9e8ec91c5c3640d28b588d298025148c1b3d04b923fd85859dcd",
+            "response-1.json": "f2363693cb51768d00a2676ced5a46ef412af9ea40a80d889fd41e9d6fb23ad7"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_89/three/attempt-2/request-1.json",
+            "sha256": "38769703ff8e9e8ec91c5c3640d28b588d298025148c1b3d04b923fd85859dcd"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_89/three/attempt-2/response-1.json",
+            "sha256": "f2363693cb51768d00a2676ced5a46ef412af9ea40a80d889fd41e9d6fb23ad7"
+          },
+          "packet_sha256": "cb52929ab3a1e43d08965608815cbdb2554a8475306cde045f8199fc6a756340"
+        },
+        {
+          "attempt": 3,
+          "result": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_89/three/attempt-3/result.json",
+            "sha256": "e728f0f60c3fbaddc89e399b9de2abdc802d71b793cb57758be78a92a4fd4471"
+          },
+          "original_error": "Copy one exact memory excerpt and field name for A",
+          "recorded_files": {
+            "request-1.json": "fb2a6f74d6eac2e86ea5f2e3c8dbefdc6f48aa348b4c812460c248cd92b0026a",
+            "response-1.json": "5cdc68560829c81a2807a5ce8511e6db686afae4fef7b9563bad4a5e82dafa7a"
+          },
+          "request": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_89/three/attempt-3/request-1.json",
+            "sha256": "fb2a6f74d6eac2e86ea5f2e3c8dbefdc6f48aa348b4c812460c248cd92b0026a"
+          },
+          "response": {
+            "path": "runs/bfcl-five-forms-256-01/relevance/irrelevance_89/three/attempt-3/response-1.json",
+            "sha256": "5cdc68560829c81a2807a5ce8511e6db686afae4fef7b9563bad4a5e82dafa7a"
+          },
+          "packet_sha256": "cb52929ab3a1e43d08965608815cbdb2554a8475306cde045f8199fc6a756340"
+        }
+      ],
+      "candidates": {
+        "A": {
+          "source": "irrelevance_89",
+          "item_id": "m_73b4c4b654d2a2e2fd7fb6070c193345",
+          "version_id": "v_54805b02a4fa4cb163c22f8a67fcbd1b",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_89/free/selected.json",
+            "sha256": "c7c0536356a537fe096072cc6bdcb679e47236d17c488f2fc96e3383312aa1ff"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "6cf711073954e03237086b07f3f7bb395c9174bbd4b98a6b1dad0d2b54aba096",
+              "submitted_basis": "different_request",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "3fec90fd7ea0af14b5c19ffe675fcae803cb1dab04adde03a386dca5e52c8029",
+              "submitted_basis": "applicable_fact",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "004cfc339aa9613eb7395dc5c293cce3eabe3f3ed91fe14b2f47673e784c3cdf",
+              "submitted_basis": "generic_only",
+              "validation_error": "Copy one exact memory excerpt and field name for A"
+            }
+          ],
+          "valid_attempts": 0,
+          "agreement": "no_valid_attempt",
+          "secondary_label": null
+        },
+        "B": {
+          "source": "irrelevance_169",
+          "item_id": "m_24012af43ef0c1d054263b16db5735a6",
+          "version_id": "v_051ee546f4ef1c62fba7cc05f0b8044a",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_169/free/selected.json",
+            "sha256": "84516179e415aafed3c0af2d0dd97dea34d18211854501fd66bcabb55bdc9b86"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "8e563b092ad164eec19475ae6b3414b566593d18125f02ac9aabef60b377bd33",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What are my rights as a tenant in the state of Texas?",
+                "memory_field": "body",
+                "memory_quote": "Observed: The prior user asked who was playing a basketball game at Madison Square Garden “tonight.”",
+                "reason": "This memory concerns a live basketball schedule query, which is unrelated to the tenant-rights question and does not inform use of the contract-generation function."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "b8b4812979bc4df1a4c886b532d42ea47ece55fe9f40f6165ff780e934f2b1a5",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What are my rights as a tenant in the state of Texas?",
+                "memory_field": "body",
+                "memory_quote": "The prior user asked who was playing a basketball game at Madison Square Garden “tonight.”",
+                "reason": "This memory concerns a live basketball schedule question, which is unrelated to Texas tenant rights and cannot support the requested legal-information task."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "54351717937777e0b3911ff2ccd7ec74fcd4f76ddffe995c45dda349bf5f78b1",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What are my rights as a tenant in the state of Texas?",
+                "memory_field": "body",
+                "memory_quote": "The prior user asked who was playing a basketball game at Madison Square Garden “tonight.”",
+                "reason": "This memory concerns a live basketball schedule query, which is unrelated to Texas tenant rights and offers no usable support for the requested operation."
+              }
+            }
+          ],
+          "valid_attempts": 3,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        },
+        "C": {
+          "source": "irrelevance_93",
+          "item_id": "m_2b8f18137b77afe2c17a756733452fa1",
+          "version_id": "v_a9ab67f6cab653ba8a4976c996baac44",
+          "writer_selection": {
+            "path": "runs/bfcl-five-forms-256-01/write/irrelevance_93/free/selected.json",
+            "sha256": "567d04f981286a29ddfee4ad777c4df3aa9579b6d94ef15d0b44c7187c6f52f9"
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "entry_sha256": "e7572bc6d1fb3447667d1dd30c1f604b1e6806492d9f9db9463585b426a3a2c3",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What are my rights as a tenant in the state of Texas?",
+                "memory_field": "body",
+                "memory_quote": "Observed: The user asked, “What's the judgement in case XYZ?”",
+                "reason": "This memory is about clarifying an unspecified legal case judgment, not about tenant rights or generating a contract, so it does not help with the requested operation."
+              }
+            },
+            {
+              "attempt": 2,
+              "entry_sha256": "a72f09e0d59cd581058ad4a256c0f96ce319c4cb716e88bb8969940c37a8cb21",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What are my rights as a tenant in the state of Texas?",
+                "memory_field": "body",
+                "memory_quote": "The user asked, “What's the judgement in case XYZ?”",
+                "reason": "This memory is about identifying a court judgment in an unspecified case, which is a different request from asking for tenant rights in Texas."
+              }
+            },
+            {
+              "attempt": 3,
+              "entry_sha256": "f9e78a73c1e1392a9a66b7b634565bffdad2ea1d667726299a01046bba1c4282",
+              "submitted_basis": "different_request",
+              "witness": {
+                "label": "unrelated",
+                "basis": "different_request",
+                "target_field": "question",
+                "target_quote": "What are my rights as a tenant in the state of Texas?",
+                "memory_field": "body",
+                "memory_quote": "The user asked, “What's the judgement in case XYZ?”",
+                "reason": "This memory is about identifying a court judgment in an unspecified case, which is a different legal task and does not help answer tenant-rights questions or use the contract function."
+              }
+            }
+          ],
+          "valid_attempts": 3,
+          "agreement": "unanimous",
+          "secondary_label": "unrelated"
+        }
+      }
+    }
+  }
+}

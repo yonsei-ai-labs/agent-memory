@@ -1,0 +1,83 @@
+{
+  "format": "bfcl-native-five-form-completion/v1",
+  "id": "bfcl-five-forms-256-01",
+  "parent_protocol": {
+    "path": "protocols/diagnostics/bfcl-five-forms-45-01.json",
+    "sha256": "86c74155033a28d70c1bc34586e0b3cfaaf36c57a8c51799226f628a068b593e"
+  },
+  "parent_registration": {
+    "path": "runs/bfcl-five-forms-45-01/registration.json",
+    "sha256": "5a9d6eda03564cb7fc014dd9748174c044d5b00aa17ce5d59615a04a6ff6af33"
+  },
+  "parent_stage_seals": {
+    "write": {
+      "path": "runs/bfcl-five-forms-45-01/write-complete.json",
+      "sha256": "8124dbf8cbbb5b3945d2fa7358b66715cf5a7d40fff408e893bdab843ff8288b"
+    },
+    "relevance": {
+      "path": "runs/bfcl-five-forms-45-01/relevance-complete.json",
+      "sha256": "d66370cfb15b7b20aa9bc70ea7cc1f6f32c0ce93c6db212977629e549d90208c"
+    },
+    "read": {
+      "path": "runs/bfcl-five-forms-45-01/read-complete.json",
+      "sha256": "f4b2ac3315992bf182b97ff3a1c00cdf56f1a0993ba867451892792189fd6624"
+    }
+  },
+  "parent_expenses": {
+    "path": "runs/bfcl-five-forms-45-01/expenses.jsonl",
+    "sha256": "e634a31b0372d652c0476b3274c0892809d2a47847b53942e99828e151ae69dd"
+  },
+  "parent_artifacts": {
+    "allocations.csv": {
+      "path": "artifacts/studies/bfcl-five-forms-45-01/allocations.csv",
+      "sha256": "1996c23281f9a75a116c370141ed6a87700efd49ce135d4fa6318064b03c519e"
+    },
+    "candidate-labels.csv": {
+      "path": "artifacts/studies/bfcl-five-forms-45-01/candidate-labels.csv",
+      "sha256": "1e695e75a129d38d22862f95e51d1dd7109cba183ebfa6ecc384aed8d3df41c3"
+    },
+    "memories.csv": {
+      "path": "artifacts/studies/bfcl-five-forms-45-01/memories.csv",
+      "sha256": "8f7b3418e13714f925822538cc21e7d4618889d04b7df2f80b5b64c4c350c0a0"
+    },
+    "paired.csv": {
+      "path": "artifacts/studies/bfcl-five-forms-45-01/paired.csv",
+      "sha256": "c4625f95b942b9e13cb873c0ac2654b07a812433f233f9eef3d0d44a09796576"
+    },
+    "partial-label-audit.json": {
+      "path": "artifacts/studies/bfcl-five-forms-45-01/partial-label-audit.json",
+      "sha256": "bf0030eda94c522d2033ccf9314cf2705d5d72097ea7761bebcd1281a5044e94"
+    },
+    "summary.json": {
+      "path": "artifacts/studies/bfcl-five-forms-45-01/summary.json",
+      "sha256": "1338b3aa3640130d66e802e11da58b4edfa9619c4e51bf60ac6ff40a25648e66"
+    }
+  },
+  "remaining_tasks": 211,
+  "combined_tasks": 256,
+  "remaining_assignment": {
+    "write": 1055,
+    "relevance": 211,
+    "read": 1266
+  },
+  "combined_assignment": {
+    "write": 1280,
+    "relevance": 256,
+    "read": 1536
+  },
+  "questions": "All native items in the original registered BFCL relevance cohort not already assigned to the completed 45. The first wave and the extension remain distinguishable. Every original pool and its order are retained.",
+  "frame_identity": "bfcl-five-forms-45-01",
+  "analysis": "Compare the two policies on the same task and report both waves, official call-required vs call-unnecessary scores, four transitions, selection and resource costs. Preserve original label-missing and technical missing.",
+  "concurrency": {
+    "write": 20,
+    "relevance": 12,
+    "read": 20
+  },
+  "max_usd": "4.75",
+  "combined_max_usd": "5.00",
+  "stages": [
+    "write",
+    "relevance",
+    "read"
+  ]
+}

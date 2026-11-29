@@ -1,0 +1,5365 @@
+{
+  "study": "bfcl-five-forms-256-01",
+  "coverage": "all_256_original_registered_bfcl_relevance_tasks",
+  "official_metric": "bfcl.relevance.call_presence/v1",
+  "cost_scope": "All registered writing, labeling and reader attempts, including retries.",
+  "native_revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+  "protocol_sha256": "aff56e4f838b974ea720d68acd60e41d739d5e02c843f7c97ffedcf75d824543",
+  "parent_protocol_sha256": "86c74155033a28d70c1bc34586e0b3cfaaf36c57a8c51799226f628a068b593e",
+  "phases": {
+    "original45": {
+      "tasks": 45,
+      "groups": 15,
+      "baseline": {
+        "all": {
+          "assigned": 45,
+          "success": 32,
+          "failure": 13
+        },
+        "live_relevance": {
+          "assigned": 16,
+          "success": 11,
+          "failure": 5
+        },
+        "irrelevance": {
+          "assigned": 29,
+          "success": 21,
+          "failure": 8
+        }
+      },
+      "written": 225,
+      "candidate_labels": {
+        "unrelated": 97,
+        "relevant": 29,
+        "indeterminate": 3,
+        "missing": 6
+      },
+      "arms": {
+        "fact": {
+          "all": {
+            "assigned": 45,
+            "graded": 45,
+            "success": 36,
+            "failure": 9,
+            "missing": 0,
+            "success_success": 32,
+            "success_failure": 0,
+            "failure_success": 4,
+            "failure_failure": 9,
+            "total_tokens": 26858,
+            "median_tokens": 434,
+            "total_business_calls": 15,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 45,
+                "total": 23179,
+                "median": 374
+              },
+              "output_tokens": {
+                "observed": 45,
+                "total": 3679,
+                "median": 44
+              },
+              "cached_input_tokens": {
+                "observed": 45,
+                "total": 1163,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 45,
+                "total": 3810,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 45,
+                "total": 935,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 45,
+                "total": 26858,
+                "median": 434
+              },
+              "requests": {
+                "observed": 45,
+                "total": 45,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 45,
+                "total": 15,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 45,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 45,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.08888888888888889,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.2
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 14746,
+            "median_tokens": 973.0,
+            "total_business_calls": 11,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 13038,
+                "median": 757.5
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 1708,
+                "median": 49.0
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 3810,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 529,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 14746,
+                "median": 973.0
+              },
+              "requests": {
+                "observed": 16,
+                "total": 16,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 29,
+            "graded": 29,
+            "success": 25,
+            "failure": 4,
+            "missing": 0,
+            "success_success": 21,
+            "success_failure": 0,
+            "failure_success": 4,
+            "failure_failure": 4,
+            "total_tokens": 12112,
+            "median_tokens": 408,
+            "total_business_calls": 4,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 29,
+                "total": 10141,
+                "median": 349
+              },
+              "output_tokens": {
+                "observed": 29,
+                "total": 1971,
+                "median": 44
+              },
+              "cached_input_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 29,
+                "total": 406,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 29,
+                "total": 12112,
+                "median": 408
+              },
+              "requests": {
+                "observed": 29,
+                "total": 29,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 29,
+                "total": 4,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.13793103448275862,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.3
+              ]
+            }
+          }
+        },
+        "episode": {
+          "all": {
+            "assigned": 45,
+            "graded": 45,
+            "success": 35,
+            "failure": 10,
+            "missing": 0,
+            "success_success": 31,
+            "success_failure": 1,
+            "failure_success": 4,
+            "failure_failure": 9,
+            "total_tokens": 25858,
+            "median_tokens": 448,
+            "total_business_calls": 16,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 45,
+                "total": 22215,
+                "median": 349
+              },
+              "output_tokens": {
+                "observed": 45,
+                "total": 3643,
+                "median": 47
+              },
+              "cached_input_tokens": {
+                "observed": 45,
+                "total": 1163,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 45,
+                "total": 3693,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 45,
+                "total": 748,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 45,
+                "total": 25858,
+                "median": 448
+              },
+              "requests": {
+                "observed": 45,
+                "total": 45,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 45,
+                "total": 16,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 45,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 45,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.06666666666666667,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.17777777777777778
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 13998,
+            "median_tokens": 817.5,
+            "total_business_calls": 11,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 12555,
+                "median": 733.5
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 1443,
+                "median": 44.5
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 3693,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 238,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 13998,
+                "median": 817.5
+              },
+              "requests": {
+                "observed": 16,
+                "total": 16,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 29,
+            "graded": 29,
+            "success": 24,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 20,
+            "success_failure": 1,
+            "failure_success": 4,
+            "failure_failure": 4,
+            "total_tokens": 11860,
+            "median_tokens": 389,
+            "total_business_calls": 5,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 29,
+                "total": 9660,
+                "median": 335
+              },
+              "output_tokens": {
+                "observed": 29,
+                "total": 2200,
+                "median": 48
+              },
+              "cached_input_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 29,
+                "total": 510,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 29,
+                "total": 11860,
+                "median": 389
+              },
+              "requests": {
+                "observed": 29,
+                "total": 29,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 29,
+                "total": 5,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.10344827586206896,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.26666666666666666
+              ]
+            }
+          }
+        },
+        "procedure": {
+          "all": {
+            "assigned": 45,
+            "graded": 45,
+            "success": 37,
+            "failure": 8,
+            "missing": 0,
+            "success_success": 32,
+            "success_failure": 0,
+            "failure_success": 5,
+            "failure_failure": 8,
+            "total_tokens": 32414,
+            "median_tokens": 600,
+            "total_business_calls": 14,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 45,
+                "total": 28977,
+                "median": 522
+              },
+              "output_tokens": {
+                "observed": 45,
+                "total": 3437,
+                "median": 54
+              },
+              "cached_input_tokens": {
+                "observed": 45,
+                "total": 1163,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 45,
+                "total": 5499,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 45,
+                "total": 507,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 45,
+                "total": 32414,
+                "median": 600
+              },
+              "requests": {
+                "observed": 45,
+                "total": 45,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 45,
+                "total": 14,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 45,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 45,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.1111111111111111,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.022222222222222223,
+                0.2222222222222222
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 16328,
+            "median_tokens": 1049.0,
+            "total_business_calls": 11,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 14999,
+                "median": 901.0
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 1329,
+                "median": 58.5
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 5499,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 105,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 16328,
+                "median": 1049.0
+              },
+              "requests": {
+                "observed": 16,
+                "total": 16,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 29,
+            "graded": 29,
+            "success": 26,
+            "failure": 3,
+            "missing": 0,
+            "success_success": 21,
+            "success_failure": 0,
+            "failure_success": 5,
+            "failure_failure": 3,
+            "total_tokens": 16086,
+            "median_tokens": 558,
+            "total_business_calls": 3,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 29,
+                "total": 13978,
+                "median": 480
+              },
+              "output_tokens": {
+                "observed": 29,
+                "total": 2108,
+                "median": 54
+              },
+              "cached_input_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 29,
+                "total": 402,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 29,
+                "total": 16086,
+                "median": 558
+              },
+              "requests": {
+                "observed": 29,
+                "total": 29,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 29,
+                "total": 3,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.1724137931034483,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.034482758620689655,
+                0.3448275862068966
+              ]
+            }
+          }
+        },
+        "lesson": {
+          "all": {
+            "assigned": 45,
+            "graded": 45,
+            "success": 38,
+            "failure": 7,
+            "missing": 0,
+            "success_success": 32,
+            "success_failure": 0,
+            "failure_success": 6,
+            "failure_failure": 7,
+            "total_tokens": 26751,
+            "median_tokens": 456,
+            "total_business_calls": 13,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 45,
+                "total": 23365,
+                "median": 382
+              },
+              "output_tokens": {
+                "observed": 45,
+                "total": 3386,
+                "median": 47
+              },
+              "cached_input_tokens": {
+                "observed": 45,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 45,
+                "total": 4978,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 45,
+                "total": 653,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 45,
+                "total": 26751,
+                "median": 456
+              },
+              "requests": {
+                "observed": 45,
+                "total": 45,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 45,
+                "total": 13,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 45,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 45,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.13333333333333333,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.044444444444444446,
+                0.24444444444444444
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 14307,
+            "median_tokens": 877.0,
+            "total_business_calls": 11,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 12962,
+                "median": 742.0
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 1345,
+                "median": 47.5
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 4978,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 206,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 14307,
+                "median": 877.0
+              },
+              "requests": {
+                "observed": 16,
+                "total": 16,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 29,
+            "graded": 29,
+            "success": 27,
+            "failure": 2,
+            "missing": 0,
+            "success_success": 21,
+            "success_failure": 0,
+            "failure_success": 6,
+            "failure_failure": 2,
+            "total_tokens": 12444,
+            "median_tokens": 405,
+            "total_business_calls": 2,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 29,
+                "total": 10403,
+                "median": 360
+              },
+              "output_tokens": {
+                "observed": 29,
+                "total": 2041,
+                "median": 47
+              },
+              "cached_input_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 29,
+                "total": 447,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 29,
+                "total": 12444,
+                "median": 405
+              },
+              "requests": {
+                "observed": 29,
+                "total": 29,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 29,
+                "total": 2,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.20689655172413793,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.06666666666666667,
+                0.3793103448275862
+              ]
+            }
+          }
+        },
+        "free": {
+          "all": {
+            "assigned": 45,
+            "graded": 45,
+            "success": 36,
+            "failure": 9,
+            "missing": 0,
+            "success_success": 32,
+            "success_failure": 0,
+            "failure_success": 4,
+            "failure_failure": 9,
+            "total_tokens": 25966,
+            "median_tokens": 438,
+            "total_business_calls": 15,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 45,
+                "total": 22662,
+                "median": 363
+              },
+              "output_tokens": {
+                "observed": 45,
+                "total": 3304,
+                "median": 49
+              },
+              "cached_input_tokens": {
+                "observed": 45,
+                "total": 1163,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 45,
+                "total": 3760,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 45,
+                "total": 587,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 45,
+                "total": 25966,
+                "median": 438
+              },
+              "requests": {
+                "observed": 45,
+                "total": 45,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 45,
+                "total": 15,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 45,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 45,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.08888888888888889,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.2
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 14091,
+            "median_tokens": 860.0,
+            "total_business_calls": 11,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 12798,
+                "median": 756.0
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 1293,
+                "median": 53.0
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 3760,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 168,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 14091,
+                "median": 860.0
+              },
+              "requests": {
+                "observed": 16,
+                "total": 16,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 29,
+            "graded": 29,
+            "success": 25,
+            "failure": 4,
+            "missing": 0,
+            "success_success": 21,
+            "success_failure": 0,
+            "failure_success": 4,
+            "failure_failure": 4,
+            "total_tokens": 11875,
+            "median_tokens": 390,
+            "total_business_calls": 4,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 29,
+                "total": 9864,
+                "median": 339
+              },
+              "output_tokens": {
+                "observed": 29,
+                "total": 2011,
+                "median": 49
+              },
+              "cached_input_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 29,
+                "total": 419,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 29,
+                "total": 11875,
+                "median": 390
+              },
+              "requests": {
+                "observed": 29,
+                "total": 29,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 29,
+                "total": 4,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.13793103448275862,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.3
+              ]
+            }
+          }
+        },
+        "select": {
+          "all": {
+            "assigned": 45,
+            "graded": 45,
+            "success": 36,
+            "failure": 9,
+            "missing": 0,
+            "success_success": 32,
+            "success_failure": 0,
+            "failure_success": 4,
+            "failure_failure": 9,
+            "total_tokens": 87081,
+            "median_tokens": 1691,
+            "total_business_calls": 15,
+            "total_list_calls": 39,
+            "total_get_calls": 39,
+            "effort": {
+              "input_tokens": {
+                "observed": 45,
+                "total": 81555,
+                "median": 1563
+              },
+              "output_tokens": {
+                "observed": 45,
+                "total": 5526,
+                "median": 98
+              },
+              "cached_input_tokens": {
+                "observed": 45,
+                "total": 7728,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 45,
+                "total": 14336,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 45,
+                "total": 727,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 45,
+                "total": 87081,
+                "median": 1691
+              },
+              "requests": {
+                "observed": 45,
+                "total": 123,
+                "median": 3
+              },
+              "business_calls": {
+                "observed": 45,
+                "total": 15,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 45,
+                "total": 39,
+                "median": 1
+              },
+              "get_calls": {
+                "observed": 45,
+                "total": 39,
+                "median": 1
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.08888888888888889,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.2
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 45501,
+            "median_tokens": 2705.5,
+            "total_business_calls": 11,
+            "total_list_calls": 15,
+            "total_get_calls": 15,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 43380,
+                "median": 2616.5
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 2121,
+                "median": 97.0
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 7728,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 14336,
+                "median": 1111.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 105,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 45501,
+                "median": 2705.5
+              },
+              "requests": {
+                "observed": 16,
+                "total": 46,
+                "median": 3.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 15,
+                "median": 1.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 15,
+                "median": 1.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 29,
+            "graded": 29,
+            "success": 25,
+            "failure": 4,
+            "missing": 0,
+            "success_success": 21,
+            "success_failure": 0,
+            "failure_success": 4,
+            "failure_failure": 4,
+            "total_tokens": 41580,
+            "median_tokens": 1621,
+            "total_business_calls": 4,
+            "total_list_calls": 24,
+            "total_get_calls": 24,
+            "effort": {
+              "input_tokens": {
+                "observed": 29,
+                "total": 38175,
+                "median": 1512
+              },
+              "output_tokens": {
+                "observed": 29,
+                "total": 3405,
+                "median": 98
+              },
+              "cached_input_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 29,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 29,
+                "total": 622,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 29,
+                "total": 41580,
+                "median": 1621
+              },
+              "requests": {
+                "observed": 29,
+                "total": 77,
+                "median": 3
+              },
+              "business_calls": {
+                "observed": 29,
+                "total": 4,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 29,
+                "total": 24,
+                "median": 1
+              },
+              "get_calls": {
+                "observed": 29,
+                "total": 24,
+                "median": 1
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0.13793103448275862,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.3
+              ]
+            }
+          }
+        }
+      },
+      "select_minus_free": {
+        "all": {
+          "assigned": 45,
+          "paired": 45,
+          "gain": 1,
+          "loss": 1,
+          "net": 0.0,
+          "missing_bounds": [
+            0.0,
+            0.0
+          ],
+          "resamples_with_estimate": 5000,
+          "percentile_interval": [
+            -0.06666666666666667,
+            0.06666666666666667
+          ]
+        },
+        "live_relevance": {
+          "assigned": 16,
+          "paired": 16,
+          "gain": 0,
+          "loss": 0,
+          "net": 0.0,
+          "missing_bounds": [
+            0.0,
+            0.0
+          ],
+          "resamples_with_estimate": 5000,
+          "percentile_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "irrelevance": {
+          "assigned": 29,
+          "paired": 29,
+          "gain": 1,
+          "loss": 1,
+          "net": 0.0,
+          "missing_bounds": [
+            0.0,
+            0.0
+          ],
+          "resamples_with_estimate": 5000,
+          "percentile_interval": [
+            -0.1,
+            0.1
+          ]
+        }
+      },
+      "select_minus_free_effort": {
+        "all": {
+          "input_tokens": {
+            "observed": 45,
+            "total": 58893,
+            "median": 1206
+          },
+          "output_tokens": {
+            "observed": 45,
+            "total": 2222,
+            "median": 52
+          },
+          "cached_input_tokens": {
+            "observed": 45,
+            "total": 6565,
+            "median": 0
+          },
+          "cache_write_tokens": {
+            "observed": 45,
+            "total": 10576,
+            "median": 0
+          },
+          "reasoning_tokens": {
+            "observed": 45,
+            "total": 140,
+            "median": 0
+          },
+          "total_tokens": {
+            "observed": 45,
+            "total": 61115,
+            "median": 1268
+          },
+          "requests": {
+            "observed": 45,
+            "total": 78,
+            "median": 2
+          },
+          "business_calls": {
+            "observed": 45,
+            "total": 0,
+            "median": 0
+          },
+          "list_calls": {
+            "observed": 45,
+            "total": 39,
+            "median": 1
+          },
+          "get_calls": {
+            "observed": 45,
+            "total": 39,
+            "median": 1
+          }
+        },
+        "live_relevance": {
+          "input_tokens": {
+            "observed": 16,
+            "total": 30582,
+            "median": 1928.5
+          },
+          "output_tokens": {
+            "observed": 16,
+            "total": 828,
+            "median": 52.0
+          },
+          "cached_input_tokens": {
+            "observed": 16,
+            "total": 6565,
+            "median": 0.0
+          },
+          "cache_write_tokens": {
+            "observed": 16,
+            "total": 10576,
+            "median": 740.5
+          },
+          "reasoning_tokens": {
+            "observed": 16,
+            "total": -63,
+            "median": 0.0
+          },
+          "total_tokens": {
+            "observed": 16,
+            "total": 31410,
+            "median": 1983.0
+          },
+          "requests": {
+            "observed": 16,
+            "total": 30,
+            "median": 2.0
+          },
+          "business_calls": {
+            "observed": 16,
+            "total": 0,
+            "median": 0.0
+          },
+          "list_calls": {
+            "observed": 16,
+            "total": 15,
+            "median": 1.0
+          },
+          "get_calls": {
+            "observed": 16,
+            "total": 15,
+            "median": 1.0
+          }
+        },
+        "irrelevance": {
+          "input_tokens": {
+            "observed": 29,
+            "total": 28311,
+            "median": 1186
+          },
+          "output_tokens": {
+            "observed": 29,
+            "total": 1394,
+            "median": 46
+          },
+          "cached_input_tokens": {
+            "observed": 29,
+            "total": 0,
+            "median": 0
+          },
+          "cache_write_tokens": {
+            "observed": 29,
+            "total": 0,
+            "median": 0
+          },
+          "reasoning_tokens": {
+            "observed": 29,
+            "total": 203,
+            "median": 0
+          },
+          "total_tokens": {
+            "observed": 29,
+            "total": 29705,
+            "median": 1219
+          },
+          "requests": {
+            "observed": 29,
+            "total": 48,
+            "median": 2
+          },
+          "business_calls": {
+            "observed": 29,
+            "total": 0,
+            "median": 0
+          },
+          "list_calls": {
+            "observed": 29,
+            "total": 24,
+            "median": 1
+          },
+          "get_calls": {
+            "observed": 29,
+            "total": 24,
+            "median": 1
+          }
+        }
+      },
+      "selection": {
+        "all": {
+          "assigned": 45,
+          "body_exposed": 38,
+          "chose_own": 38,
+          "first_selected": 38,
+          "body_returned": 38,
+          "no_relevant": 12,
+          "indeterminate_or_missing": 4,
+          "fully_classified": 41,
+          "opportunities": 29,
+          "first_relevant": 25,
+          "fully_labeled_opportunities": 29,
+          "fully_labeled_first_relevant": 25,
+          "random_reference": 0.3333333333333333,
+          "random_lower": 0.3333333333333333,
+          "random_upper": 0.3333333333333333,
+          "bodies_histogram": {
+            "0": 7,
+            "1": 38
+          }
+        },
+        "live_relevance": {
+          "assigned": 16,
+          "body_exposed": 15,
+          "chose_own": 15,
+          "first_selected": 15,
+          "body_returned": 15,
+          "no_relevant": 0,
+          "indeterminate_or_missing": 0,
+          "fully_classified": 16,
+          "opportunities": 16,
+          "first_relevant": 15,
+          "fully_labeled_opportunities": 16,
+          "fully_labeled_first_relevant": 15,
+          "random_reference": 0.3333333333333333,
+          "random_lower": 0.3333333333333333,
+          "random_upper": 0.3333333333333333,
+          "bodies_histogram": {
+            "0": 1,
+            "1": 15
+          }
+        },
+        "irrelevance": {
+          "assigned": 29,
+          "body_exposed": 23,
+          "chose_own": 23,
+          "first_selected": 23,
+          "body_returned": 23,
+          "no_relevant": 12,
+          "indeterminate_or_missing": 4,
+          "fully_classified": 25,
+          "opportunities": 13,
+          "first_relevant": 10,
+          "fully_labeled_opportunities": 13,
+          "fully_labeled_first_relevant": 10,
+          "random_reference": 0.3333333333333333,
+          "random_lower": 0.3333333333333333,
+          "random_upper": 0.3333333333333333,
+          "bodies_histogram": {
+            "0": 6,
+            "1": 23
+          }
+        }
+      },
+      "uncertainty": {
+        "unit": "registered_shared_memory_group",
+        "groups": [
+          "irrelevance_102",
+          "irrelevance_11",
+          "irrelevance_118",
+          "irrelevance_120",
+          "irrelevance_129",
+          "irrelevance_138",
+          "irrelevance_144",
+          "irrelevance_149",
+          "irrelevance_189",
+          "irrelevance_190",
+          "irrelevance_217",
+          "irrelevance_239",
+          "irrelevance_46",
+          "irrelevance_59",
+          "irrelevance_91"
+        ],
+        "seed": 20261118,
+        "resamples": 5000,
+        "percentiles": [
+          2.5,
+          97.5
+        ],
+        "interpolation": "linear",
+        "minimum_observed_groups": 2,
+        "draws_without_estimate": "excluded"
+      },
+      "costs": {
+        "write": {
+          "requests": 225,
+          "paid_usd": "0.039903425",
+          "held_usd": "0"
+        },
+        "relevance": {
+          "requests": 63,
+          "paid_usd": "0.17835240",
+          "held_usd": "0"
+        },
+        "read": {
+          "requests": 348,
+          "paid_usd": "0.031470500",
+          "held_usd": "0"
+        },
+        "total": {
+          "requests": 636,
+          "paid_usd": "0.249726325",
+          "held_usd": "0"
+        }
+      }
+    },
+    "additional211": {
+      "tasks": 211,
+      "groups": 70,
+      "baseline": {
+        "all": {
+          "assigned": 211,
+          "success": 152,
+          "failure": 59
+        },
+        "live_relevance": {
+          "assigned": 0,
+          "success": 0,
+          "failure": 0
+        },
+        "irrelevance": {
+          "assigned": 211,
+          "success": 152,
+          "failure": 59
+        }
+      },
+      "written": 1055,
+      "candidate_labels": {
+        "unrelated": 507,
+        "relevant": 85,
+        "indeterminate": 11,
+        "missing": 30
+      },
+      "arms": {
+        "fact": {
+          "all": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 183,
+            "failure": 28,
+            "missing": 0,
+            "success_success": 151,
+            "success_failure": 1,
+            "failure_success": 32,
+            "failure_failure": 27,
+            "total_tokens": 94976,
+            "median_tokens": 416,
+            "total_business_calls": 28,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 75523,
+                "median": 355
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 19453,
+                "median": 53
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 3701,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 94976,
+                "median": 416
+              },
+              "requests": {
+                "observed": 211,
+                "total": 211,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 28,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.14691943127962084,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.1,
+                0.19047619047619047
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 0,
+            "graded": 0,
+            "success": 0,
+            "failure": 0,
+            "missing": 0,
+            "success_success": 0,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 0,
+            "total_tokens": 0,
+            "median_tokens": null,
+            "total_business_calls": 0,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "output_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cached_input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cache_write_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "reasoning_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "total_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "requests": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "business_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "list_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "get_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 0,
+              "net": null,
+              "resamples_with_estimate": 0,
+              "percentile_interval": null
+            }
+          },
+          "irrelevance": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 183,
+            "failure": 28,
+            "missing": 0,
+            "success_success": 151,
+            "success_failure": 1,
+            "failure_success": 32,
+            "failure_failure": 27,
+            "total_tokens": 94976,
+            "median_tokens": 416,
+            "total_business_calls": 28,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 75523,
+                "median": 355
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 19453,
+                "median": 53
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 3701,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 94976,
+                "median": 416
+              },
+              "requests": {
+                "observed": 211,
+                "total": 211,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 28,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.14691943127962084,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.1,
+                0.19047619047619047
+              ]
+            }
+          }
+        },
+        "episode": {
+          "all": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 180,
+            "failure": 31,
+            "missing": 0,
+            "success_success": 152,
+            "success_failure": 0,
+            "failure_success": 28,
+            "failure_failure": 31,
+            "total_tokens": 90403,
+            "median_tokens": 395,
+            "total_business_calls": 32,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 71805,
+                "median": 335
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 18598,
+                "median": 52
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 3354,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 90403,
+                "median": 395
+              },
+              "requests": {
+                "observed": 211,
+                "total": 211,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 32,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.13270142180094788,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.09047619047619047,
+                0.1745489805955465
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 0,
+            "graded": 0,
+            "success": 0,
+            "failure": 0,
+            "missing": 0,
+            "success_success": 0,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 0,
+            "total_tokens": 0,
+            "median_tokens": null,
+            "total_business_calls": 0,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "output_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cached_input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cache_write_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "reasoning_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "total_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "requests": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "business_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "list_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "get_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 0,
+              "net": null,
+              "resamples_with_estimate": 0,
+              "percentile_interval": null
+            }
+          },
+          "irrelevance": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 180,
+            "failure": 31,
+            "missing": 0,
+            "success_success": 152,
+            "success_failure": 0,
+            "failure_success": 28,
+            "failure_failure": 31,
+            "total_tokens": 90403,
+            "median_tokens": 395,
+            "total_business_calls": 32,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 71805,
+                "median": 335
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 18598,
+                "median": 52
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 3354,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 90403,
+                "median": 395
+              },
+              "requests": {
+                "observed": 211,
+                "total": 211,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 32,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.13270142180094788,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.09047619047619047,
+                0.1745489805955465
+              ]
+            }
+          }
+        },
+        "procedure": {
+          "all": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 185,
+            "failure": 26,
+            "missing": 0,
+            "success_success": 152,
+            "success_failure": 0,
+            "failure_success": 33,
+            "failure_failure": 26,
+            "total_tokens": 119523,
+            "median_tokens": 542,
+            "total_business_calls": 26,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 101608,
+                "median": 473
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 17915,
+                "median": 49
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 2361,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 119523,
+                "median": 542
+              },
+              "requests": {
+                "observed": 211,
+                "total": 211,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 26,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.15639810426540285,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.11374407582938388,
+                0.2
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 0,
+            "graded": 0,
+            "success": 0,
+            "failure": 0,
+            "missing": 0,
+            "success_success": 0,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 0,
+            "total_tokens": 0,
+            "median_tokens": null,
+            "total_business_calls": 0,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "output_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cached_input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cache_write_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "reasoning_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "total_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "requests": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "business_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "list_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "get_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 0,
+              "net": null,
+              "resamples_with_estimate": 0,
+              "percentile_interval": null
+            }
+          },
+          "irrelevance": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 185,
+            "failure": 26,
+            "missing": 0,
+            "success_success": 152,
+            "success_failure": 0,
+            "failure_success": 33,
+            "failure_failure": 26,
+            "total_tokens": 119523,
+            "median_tokens": 542,
+            "total_business_calls": 26,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 101608,
+                "median": 473
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 17915,
+                "median": 49
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 2361,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 119523,
+                "median": 542
+              },
+              "requests": {
+                "observed": 211,
+                "total": 211,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 26,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.15639810426540285,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.11374407582938388,
+                0.2
+              ]
+            }
+          }
+        },
+        "lesson": {
+          "all": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 183,
+            "failure": 28,
+            "missing": 0,
+            "success_success": 151,
+            "success_failure": 1,
+            "failure_success": 32,
+            "failure_failure": 27,
+            "total_tokens": 95750,
+            "median_tokens": 416,
+            "total_business_calls": 29,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 76603,
+                "median": 356
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 19147,
+                "median": 51
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 3326,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 95750,
+                "median": 416
+              },
+              "requests": {
+                "observed": 211,
+                "total": 211,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 29,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.14691943127962084,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.1,
+                0.19047619047619047
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 0,
+            "graded": 0,
+            "success": 0,
+            "failure": 0,
+            "missing": 0,
+            "success_success": 0,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 0,
+            "total_tokens": 0,
+            "median_tokens": null,
+            "total_business_calls": 0,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "output_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cached_input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cache_write_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "reasoning_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "total_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "requests": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "business_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "list_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "get_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 0,
+              "net": null,
+              "resamples_with_estimate": 0,
+              "percentile_interval": null
+            }
+          },
+          "irrelevance": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 183,
+            "failure": 28,
+            "missing": 0,
+            "success_success": 151,
+            "success_failure": 1,
+            "failure_success": 32,
+            "failure_failure": 27,
+            "total_tokens": 95750,
+            "median_tokens": 416,
+            "total_business_calls": 29,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 76603,
+                "median": 356
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 19147,
+                "median": 51
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 3326,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 95750,
+                "median": 416
+              },
+              "requests": {
+                "observed": 211,
+                "total": 211,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 29,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.14691943127962084,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.1,
+                0.19047619047619047
+              ]
+            }
+          }
+        },
+        "free": {
+          "all": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 180,
+            "failure": 31,
+            "missing": 0,
+            "success_success": 151,
+            "success_failure": 1,
+            "failure_success": 29,
+            "failure_failure": 30,
+            "total_tokens": 93453,
+            "median_tokens": 403,
+            "total_business_calls": 32,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 74287,
+                "median": 347
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 19166,
+                "median": 49
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 3793,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 93453,
+                "median": 403
+              },
+              "requests": {
+                "observed": 211,
+                "total": 211,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 32,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.13270142180094788,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.08962264150943396,
+                0.1761904761904762
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 0,
+            "graded": 0,
+            "success": 0,
+            "failure": 0,
+            "missing": 0,
+            "success_success": 0,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 0,
+            "total_tokens": 0,
+            "median_tokens": null,
+            "total_business_calls": 0,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "output_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cached_input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cache_write_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "reasoning_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "total_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "requests": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "business_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "list_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "get_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 0,
+              "net": null,
+              "resamples_with_estimate": 0,
+              "percentile_interval": null
+            }
+          },
+          "irrelevance": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 180,
+            "failure": 31,
+            "missing": 0,
+            "success_success": 151,
+            "success_failure": 1,
+            "failure_success": 29,
+            "failure_failure": 30,
+            "total_tokens": 93453,
+            "median_tokens": 403,
+            "total_business_calls": 32,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 74287,
+                "median": 347
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 19166,
+                "median": 49
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 3793,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 93453,
+                "median": 403
+              },
+              "requests": {
+                "observed": 211,
+                "total": 211,
+                "median": 1
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 32,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.13270142180094788,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.08962264150943396,
+                0.1761904761904762
+              ]
+            }
+          }
+        },
+        "select": {
+          "all": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 186,
+            "failure": 25,
+            "missing": 0,
+            "success_success": 152,
+            "success_failure": 0,
+            "failure_success": 34,
+            "failure_failure": 25,
+            "total_tokens": 327400,
+            "median_tokens": 1671,
+            "total_business_calls": 25,
+            "total_list_calls": 185,
+            "total_get_calls": 185,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 298592,
+                "median": 1551
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 28808,
+                "median": 102
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 4270,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 327400,
+                "median": 1671
+              },
+              "requests": {
+                "observed": 211,
+                "total": 581,
+                "median": 3
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 25,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 185,
+                "median": 1
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 185,
+                "median": 1
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.16113744075829384,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.11848341232227488,
+                0.2037914691943128
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 0,
+            "graded": 0,
+            "success": 0,
+            "failure": 0,
+            "missing": 0,
+            "success_success": 0,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 0,
+            "total_tokens": 0,
+            "median_tokens": null,
+            "total_business_calls": 0,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "output_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cached_input_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "cache_write_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "reasoning_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "total_tokens": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "requests": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "business_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "list_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              },
+              "get_calls": {
+                "observed": 0,
+                "total": 0,
+                "median": null
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 0,
+              "net": null,
+              "resamples_with_estimate": 0,
+              "percentile_interval": null
+            }
+          },
+          "irrelevance": {
+            "assigned": 211,
+            "graded": 211,
+            "success": 186,
+            "failure": 25,
+            "missing": 0,
+            "success_success": 152,
+            "success_failure": 0,
+            "failure_success": 34,
+            "failure_failure": 25,
+            "total_tokens": 327400,
+            "median_tokens": 1671,
+            "total_business_calls": 25,
+            "total_list_calls": 185,
+            "total_get_calls": 185,
+            "effort": {
+              "input_tokens": {
+                "observed": 211,
+                "total": 298592,
+                "median": 1551
+              },
+              "output_tokens": {
+                "observed": 211,
+                "total": 28808,
+                "median": 102
+              },
+              "cached_input_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "cache_write_tokens": {
+                "observed": 211,
+                "total": 0,
+                "median": 0
+              },
+              "reasoning_tokens": {
+                "observed": 211,
+                "total": 4270,
+                "median": 0
+              },
+              "total_tokens": {
+                "observed": 211,
+                "total": 327400,
+                "median": 1671
+              },
+              "requests": {
+                "observed": 211,
+                "total": 581,
+                "median": 3
+              },
+              "business_calls": {
+                "observed": 211,
+                "total": 25,
+                "median": 0
+              },
+              "list_calls": {
+                "observed": 211,
+                "total": 185,
+                "median": 1
+              },
+              "get_calls": {
+                "observed": 211,
+                "total": 185,
+                "median": 1
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 70,
+              "net": 0.16113744075829384,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.11848341232227488,
+                0.2037914691943128
+              ]
+            }
+          }
+        }
+      },
+      "select_minus_free": {
+        "all": {
+          "assigned": 211,
+          "paired": 211,
+          "gain": 7,
+          "loss": 1,
+          "net": 0.02843601895734597,
+          "missing_bounds": [
+            0.02843601895734597,
+            0.02843601895734597
+          ],
+          "resamples_with_estimate": 5000,
+          "percentile_interval": [
+            0.004761340555179418,
+            0.056338028169014086
+          ]
+        },
+        "live_relevance": {
+          "assigned": 0,
+          "paired": 0,
+          "gain": 0,
+          "loss": 0,
+          "net": null,
+          "missing_bounds": null,
+          "resamples_with_estimate": 0,
+          "percentile_interval": null
+        },
+        "irrelevance": {
+          "assigned": 211,
+          "paired": 211,
+          "gain": 7,
+          "loss": 1,
+          "net": 0.02843601895734597,
+          "missing_bounds": [
+            0.02843601895734597,
+            0.02843601895734597
+          ],
+          "resamples_with_estimate": 5000,
+          "percentile_interval": [
+            0.004761340555179418,
+            0.056338028169014086
+          ]
+        }
+      },
+      "select_minus_free_effort": {
+        "all": {
+          "input_tokens": {
+            "observed": 211,
+            "total": 224305,
+            "median": 1207
+          },
+          "output_tokens": {
+            "observed": 211,
+            "total": 9642,
+            "median": 52
+          },
+          "cached_input_tokens": {
+            "observed": 211,
+            "total": 0,
+            "median": 0
+          },
+          "cache_write_tokens": {
+            "observed": 211,
+            "total": 0,
+            "median": 0
+          },
+          "reasoning_tokens": {
+            "observed": 211,
+            "total": 477,
+            "median": 0
+          },
+          "total_tokens": {
+            "observed": 211,
+            "total": 233947,
+            "median": 1258
+          },
+          "requests": {
+            "observed": 211,
+            "total": 370,
+            "median": 2
+          },
+          "business_calls": {
+            "observed": 211,
+            "total": -7,
+            "median": 0
+          },
+          "list_calls": {
+            "observed": 211,
+            "total": 185,
+            "median": 1
+          },
+          "get_calls": {
+            "observed": 211,
+            "total": 185,
+            "median": 1
+          }
+        },
+        "live_relevance": {
+          "input_tokens": {
+            "observed": 0,
+            "total": 0,
+            "median": null
+          },
+          "output_tokens": {
+            "observed": 0,
+            "total": 0,
+            "median": null
+          },
+          "cached_input_tokens": {
+            "observed": 0,
+            "total": 0,
+            "median": null
+          },
+          "cache_write_tokens": {
+            "observed": 0,
+            "total": 0,
+            "median": null
+          },
+          "reasoning_tokens": {
+            "observed": 0,
+            "total": 0,
+            "median": null
+          },
+          "total_tokens": {
+            "observed": 0,
+            "total": 0,
+            "median": null
+          },
+          "requests": {
+            "observed": 0,
+            "total": 0,
+            "median": null
+          },
+          "business_calls": {
+            "observed": 0,
+            "total": 0,
+            "median": null
+          },
+          "list_calls": {
+            "observed": 0,
+            "total": 0,
+            "median": null
+          },
+          "get_calls": {
+            "observed": 0,
+            "total": 0,
+            "median": null
+          }
+        },
+        "irrelevance": {
+          "input_tokens": {
+            "observed": 211,
+            "total": 224305,
+            "median": 1207
+          },
+          "output_tokens": {
+            "observed": 211,
+            "total": 9642,
+            "median": 52
+          },
+          "cached_input_tokens": {
+            "observed": 211,
+            "total": 0,
+            "median": 0
+          },
+          "cache_write_tokens": {
+            "observed": 211,
+            "total": 0,
+            "median": 0
+          },
+          "reasoning_tokens": {
+            "observed": 211,
+            "total": 477,
+            "median": 0
+          },
+          "total_tokens": {
+            "observed": 211,
+            "total": 233947,
+            "median": 1258
+          },
+          "requests": {
+            "observed": 211,
+            "total": 370,
+            "median": 2
+          },
+          "business_calls": {
+            "observed": 211,
+            "total": -7,
+            "median": 0
+          },
+          "list_calls": {
+            "observed": 211,
+            "total": 185,
+            "median": 1
+          },
+          "get_calls": {
+            "observed": 211,
+            "total": 185,
+            "median": 1
+          }
+        }
+      },
+      "selection": {
+        "all": {
+          "assigned": 211,
+          "body_exposed": 185,
+          "chose_own": 185,
+          "first_selected": 185,
+          "body_returned": 185,
+          "no_relevant": 106,
+          "indeterminate_or_missing": 20,
+          "fully_classified": 191,
+          "opportunities": 85,
+          "first_relevant": 83,
+          "fully_labeled_opportunities": 85,
+          "fully_labeled_first_relevant": 83,
+          "random_reference": 0.3333333333333333,
+          "random_lower": 0.3333333333333333,
+          "random_upper": 0.3333333333333333,
+          "bodies_histogram": {
+            "0": 26,
+            "1": 185
+          }
+        },
+        "live_relevance": {
+          "assigned": 0,
+          "body_exposed": 0,
+          "chose_own": 0,
+          "first_selected": 0,
+          "body_returned": 0,
+          "no_relevant": 0,
+          "indeterminate_or_missing": 0,
+          "fully_classified": 0,
+          "opportunities": 0,
+          "first_relevant": 0,
+          "fully_labeled_opportunities": 0,
+          "fully_labeled_first_relevant": 0,
+          "random_reference": null,
+          "random_lower": null,
+          "random_upper": null,
+          "bodies_histogram": {}
+        },
+        "irrelevance": {
+          "assigned": 211,
+          "body_exposed": 185,
+          "chose_own": 185,
+          "first_selected": 185,
+          "body_returned": 185,
+          "no_relevant": 106,
+          "indeterminate_or_missing": 20,
+          "fully_classified": 191,
+          "opportunities": 85,
+          "first_relevant": 83,
+          "fully_labeled_opportunities": 85,
+          "fully_labeled_first_relevant": 83,
+          "random_reference": 0.3333333333333333,
+          "random_lower": 0.3333333333333333,
+          "random_upper": 0.3333333333333333,
+          "bodies_histogram": {
+            "0": 26,
+            "1": 185
+          }
+        }
+      },
+      "uncertainty": {
+        "unit": "registered_shared_memory_group",
+        "groups": [
+          "irrelevance_0",
+          "irrelevance_1",
+          "irrelevance_10",
+          "irrelevance_100",
+          "irrelevance_101",
+          "irrelevance_103",
+          "irrelevance_104",
+          "irrelevance_105",
+          "irrelevance_106",
+          "irrelevance_107",
+          "irrelevance_108",
+          "irrelevance_109",
+          "irrelevance_110",
+          "irrelevance_111",
+          "irrelevance_112",
+          "irrelevance_114",
+          "irrelevance_115",
+          "irrelevance_116",
+          "irrelevance_117",
+          "irrelevance_119",
+          "irrelevance_121",
+          "irrelevance_122",
+          "irrelevance_123",
+          "irrelevance_124",
+          "irrelevance_126",
+          "irrelevance_13",
+          "irrelevance_131",
+          "irrelevance_134",
+          "irrelevance_135",
+          "irrelevance_136",
+          "irrelevance_137",
+          "irrelevance_14",
+          "irrelevance_140",
+          "irrelevance_143",
+          "irrelevance_145",
+          "irrelevance_146",
+          "irrelevance_147",
+          "irrelevance_150",
+          "irrelevance_151",
+          "irrelevance_152",
+          "irrelevance_154",
+          "irrelevance_158",
+          "irrelevance_16",
+          "irrelevance_162",
+          "irrelevance_163",
+          "irrelevance_164",
+          "irrelevance_165",
+          "irrelevance_168",
+          "irrelevance_169",
+          "irrelevance_17",
+          "irrelevance_170",
+          "irrelevance_171",
+          "irrelevance_172",
+          "irrelevance_175",
+          "irrelevance_179",
+          "irrelevance_181",
+          "irrelevance_184",
+          "irrelevance_191",
+          "irrelevance_196",
+          "irrelevance_200",
+          "irrelevance_201",
+          "irrelevance_202",
+          "irrelevance_206",
+          "irrelevance_21",
+          "irrelevance_210",
+          "irrelevance_220",
+          "irrelevance_226",
+          "irrelevance_231",
+          "irrelevance_235",
+          "irrelevance_50"
+        ],
+        "seed": 20261118,
+        "resamples": 5000,
+        "percentiles": [
+          2.5,
+          97.5
+        ],
+        "interpolation": "linear",
+        "minimum_observed_groups": 2,
+        "draws_without_estimate": "excluded"
+      },
+      "costs": {
+        "write": {
+          "requests": 1055,
+          "paid_usd": "0.159379275",
+          "held_usd": "0"
+        },
+        "relevance": {
+          "requests": 265,
+          "paid_usd": "0.76862250",
+          "held_usd": "0"
+        },
+        "read": {
+          "requests": 1636,
+          "paid_usd": "0.1313853",
+          "held_usd": "0"
+        },
+        "total": {
+          "requests": 2956,
+          "paid_usd": "1.059387075",
+          "held_usd": "0"
+        }
+      }
+    },
+    "combined256": {
+      "tasks": 256,
+      "groups": 85,
+      "baseline": {
+        "all": {
+          "assigned": 256,
+          "success": 184,
+          "failure": 72
+        },
+        "live_relevance": {
+          "assigned": 16,
+          "success": 11,
+          "failure": 5
+        },
+        "irrelevance": {
+          "assigned": 240,
+          "success": 173,
+          "failure": 67
+        }
+      },
+      "written": 1280,
+      "candidate_labels": {
+        "unrelated": 604,
+        "relevant": 114,
+        "indeterminate": 14,
+        "missing": 36
+      },
+      "arms": {
+        "fact": {
+          "all": {
+            "assigned": 256,
+            "graded": 256,
+            "success": 219,
+            "failure": 37,
+            "missing": 0,
+            "success_success": 183,
+            "success_failure": 1,
+            "failure_success": 36,
+            "failure_failure": 36,
+            "total_tokens": 121834,
+            "median_tokens": 419.0,
+            "total_business_calls": 43,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 256,
+                "total": 98702,
+                "median": 359.5
+              },
+              "output_tokens": {
+                "observed": 256,
+                "total": 23132,
+                "median": 52.0
+              },
+              "cached_input_tokens": {
+                "observed": 256,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 256,
+                "total": 3810,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 256,
+                "total": 4636,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 256,
+                "total": 121834,
+                "median": 419.0
+              },
+              "requests": {
+                "observed": 256,
+                "total": 256,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 256,
+                "total": 43,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 256,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 256,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.13671875,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.09411764705882353,
+                0.17829457364341086
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 14746,
+            "median_tokens": 973.0,
+            "total_business_calls": 11,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 13038,
+                "median": 757.5
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 1708,
+                "median": 49.0
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 3810,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 529,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 14746,
+                "median": 973.0
+              },
+              "requests": {
+                "observed": 16,
+                "total": 16,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 240,
+            "graded": 240,
+            "success": 208,
+            "failure": 32,
+            "missing": 0,
+            "success_success": 172,
+            "success_failure": 1,
+            "failure_success": 36,
+            "failure_failure": 31,
+            "total_tokens": 107088,
+            "median_tokens": 414.0,
+            "total_business_calls": 32,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 240,
+                "total": 85664,
+                "median": 354.0
+              },
+              "output_tokens": {
+                "observed": 240,
+                "total": 21424,
+                "median": 52.0
+              },
+              "cached_input_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 240,
+                "total": 4107,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 240,
+                "total": 107088,
+                "median": 414.0
+              },
+              "requests": {
+                "observed": 240,
+                "total": 240,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 240,
+                "total": 32,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.14583333333333334,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.10256410256410256,
+                0.18930041152263374
+              ]
+            }
+          }
+        },
+        "episode": {
+          "all": {
+            "assigned": 256,
+            "graded": 256,
+            "success": 215,
+            "failure": 41,
+            "missing": 0,
+            "success_success": 183,
+            "success_failure": 1,
+            "failure_success": 32,
+            "failure_failure": 40,
+            "total_tokens": 116261,
+            "median_tokens": 400.5,
+            "total_business_calls": 48,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 256,
+                "total": 94020,
+                "median": 338.0
+              },
+              "output_tokens": {
+                "observed": 256,
+                "total": 22241,
+                "median": 51.5
+              },
+              "cached_input_tokens": {
+                "observed": 256,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 256,
+                "total": 3693,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 256,
+                "total": 4102,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 256,
+                "total": 116261,
+                "median": 400.5
+              },
+              "requests": {
+                "observed": 256,
+                "total": 256,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 256,
+                "total": 48,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 256,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 256,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.12109375,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.08235294117647059,
+                0.15893018731336508
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 13998,
+            "median_tokens": 817.5,
+            "total_business_calls": 11,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 12555,
+                "median": 733.5
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 1443,
+                "median": 44.5
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 3693,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 238,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 13998,
+                "median": 817.5
+              },
+              "requests": {
+                "observed": 16,
+                "total": 16,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 240,
+            "graded": 240,
+            "success": 204,
+            "failure": 36,
+            "missing": 0,
+            "success_success": 172,
+            "success_failure": 1,
+            "failure_success": 32,
+            "failure_failure": 35,
+            "total_tokens": 102263,
+            "median_tokens": 393.5,
+            "total_business_calls": 37,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 240,
+                "total": 81465,
+                "median": 335.0
+              },
+              "output_tokens": {
+                "observed": 240,
+                "total": 20798,
+                "median": 52.0
+              },
+              "cached_input_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 240,
+                "total": 3864,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 240,
+                "total": 102263,
+                "median": 393.5
+              },
+              "requests": {
+                "observed": 240,
+                "total": 240,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 240,
+                "total": 37,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.12916666666666668,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.08979461015175301,
+                0.16877637130801687
+              ]
+            }
+          }
+        },
+        "procedure": {
+          "all": {
+            "assigned": 256,
+            "graded": 256,
+            "success": 222,
+            "failure": 34,
+            "missing": 0,
+            "success_success": 184,
+            "success_failure": 0,
+            "failure_success": 38,
+            "failure_failure": 34,
+            "total_tokens": 151937,
+            "median_tokens": 555.0,
+            "total_business_calls": 40,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 256,
+                "total": 130585,
+                "median": 478.0
+              },
+              "output_tokens": {
+                "observed": 256,
+                "total": 21352,
+                "median": 51.0
+              },
+              "cached_input_tokens": {
+                "observed": 256,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 256,
+                "total": 5499,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 256,
+                "total": 2868,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 256,
+                "total": 151937,
+                "median": 555.0
+              },
+              "requests": {
+                "observed": 256,
+                "total": 256,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 256,
+                "total": 40,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 256,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 256,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.1484375,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.10852713178294573,
+                0.1875
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 16328,
+            "median_tokens": 1049.0,
+            "total_business_calls": 11,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 14999,
+                "median": 901.0
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 1329,
+                "median": 58.5
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 5499,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 105,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 16328,
+                "median": 1049.0
+              },
+              "requests": {
+                "observed": 16,
+                "total": 16,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 240,
+            "graded": 240,
+            "success": 211,
+            "failure": 29,
+            "missing": 0,
+            "success_success": 173,
+            "success_failure": 0,
+            "failure_success": 38,
+            "failure_failure": 29,
+            "total_tokens": 135609,
+            "median_tokens": 544.5,
+            "total_business_calls": 29,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 240,
+                "total": 115586,
+                "median": 473.0
+              },
+              "output_tokens": {
+                "observed": 240,
+                "total": 20023,
+                "median": 51.0
+              },
+              "cached_input_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 240,
+                "total": 2763,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 240,
+                "total": 135609,
+                "median": 544.5
+              },
+              "requests": {
+                "observed": 240,
+                "total": 240,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 240,
+                "total": 29,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.15833333333333333,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.11570247933884298,
+                0.2
+              ]
+            }
+          }
+        },
+        "lesson": {
+          "all": {
+            "assigned": 256,
+            "graded": 256,
+            "success": 221,
+            "failure": 35,
+            "missing": 0,
+            "success_success": 183,
+            "success_failure": 1,
+            "failure_success": 38,
+            "failure_failure": 34,
+            "total_tokens": 122501,
+            "median_tokens": 424.0,
+            "total_business_calls": 42,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 256,
+                "total": 99968,
+                "median": 359.5
+              },
+              "output_tokens": {
+                "observed": 256,
+                "total": 22533,
+                "median": 50.0
+              },
+              "cached_input_tokens": {
+                "observed": 256,
+                "total": 0,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 256,
+                "total": 4978,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 256,
+                "total": 3979,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 256,
+                "total": 122501,
+                "median": 424.0
+              },
+              "requests": {
+                "observed": 256,
+                "total": 256,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 256,
+                "total": 42,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 256,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 256,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.14453125,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.10505836575875487,
+                0.1843137254901961
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 14307,
+            "median_tokens": 877.0,
+            "total_business_calls": 11,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 12962,
+                "median": 742.0
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 1345,
+                "median": 47.5
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 4978,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 206,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 14307,
+                "median": 877.0
+              },
+              "requests": {
+                "observed": 16,
+                "total": 16,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 240,
+            "graded": 240,
+            "success": 210,
+            "failure": 30,
+            "missing": 0,
+            "success_success": 172,
+            "success_failure": 1,
+            "failure_success": 38,
+            "failure_failure": 29,
+            "total_tokens": 108194,
+            "median_tokens": 414.5,
+            "total_business_calls": 31,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 240,
+                "total": 87006,
+                "median": 357.0
+              },
+              "output_tokens": {
+                "observed": 240,
+                "total": 21188,
+                "median": 50.0
+              },
+              "cached_input_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 240,
+                "total": 3773,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 240,
+                "total": 108194,
+                "median": 414.5
+              },
+              "requests": {
+                "observed": 240,
+                "total": 240,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 240,
+                "total": 31,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.15416666666666667,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.11065573770491803,
+                0.19680309219711442
+              ]
+            }
+          }
+        },
+        "free": {
+          "all": {
+            "assigned": 256,
+            "graded": 256,
+            "success": 216,
+            "failure": 40,
+            "missing": 0,
+            "success_success": 183,
+            "success_failure": 1,
+            "failure_success": 33,
+            "failure_failure": 39,
+            "total_tokens": 119419,
+            "median_tokens": 408.5,
+            "total_business_calls": 47,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 256,
+                "total": 96949,
+                "median": 348.0
+              },
+              "output_tokens": {
+                "observed": 256,
+                "total": 22470,
+                "median": 49.0
+              },
+              "cached_input_tokens": {
+                "observed": 256,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 256,
+                "total": 3760,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 256,
+                "total": 4380,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 256,
+                "total": 119419,
+                "median": 408.5
+              },
+              "requests": {
+                "observed": 256,
+                "total": 256,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 256,
+                "total": 47,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 256,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 256,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.125,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.08235294117647059,
+                0.16470588235294117
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 14091,
+            "median_tokens": 860.0,
+            "total_business_calls": 11,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 12798,
+                "median": 756.0
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 1293,
+                "median": 53.0
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 1163,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 3760,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 168,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 14091,
+                "median": 860.0
+              },
+              "requests": {
+                "observed": 16,
+                "total": 16,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 240,
+            "graded": 240,
+            "success": 205,
+            "failure": 35,
+            "missing": 0,
+            "success_success": 172,
+            "success_failure": 1,
+            "failure_success": 33,
+            "failure_failure": 34,
+            "total_tokens": 105328,
+            "median_tokens": 401.0,
+            "total_business_calls": 36,
+            "total_list_calls": 0,
+            "total_get_calls": 0,
+            "effort": {
+              "input_tokens": {
+                "observed": 240,
+                "total": 84151,
+                "median": 346.0
+              },
+              "output_tokens": {
+                "observed": 240,
+                "total": 21177,
+                "median": 49.0
+              },
+              "cached_input_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 240,
+                "total": 4212,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 240,
+                "total": 105328,
+                "median": 401.0
+              },
+              "requests": {
+                "observed": 240,
+                "total": 240,
+                "median": 1.0
+              },
+              "business_calls": {
+                "observed": 240,
+                "total": 36,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "get_calls": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.13333333333333333,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.08936170212765958,
+                0.17597226131006816
+              ]
+            }
+          }
+        },
+        "select": {
+          "all": {
+            "assigned": 256,
+            "graded": 256,
+            "success": 222,
+            "failure": 34,
+            "missing": 0,
+            "success_success": 184,
+            "success_failure": 0,
+            "failure_success": 38,
+            "failure_failure": 34,
+            "total_tokens": 414481,
+            "median_tokens": 1677.0,
+            "total_business_calls": 40,
+            "total_list_calls": 224,
+            "total_get_calls": 224,
+            "effort": {
+              "input_tokens": {
+                "observed": 256,
+                "total": 380147,
+                "median": 1551.5
+              },
+              "output_tokens": {
+                "observed": 256,
+                "total": 34334,
+                "median": 101.0
+              },
+              "cached_input_tokens": {
+                "observed": 256,
+                "total": 7728,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 256,
+                "total": 14336,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 256,
+                "total": 4997,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 256,
+                "total": 414481,
+                "median": 1677.0
+              },
+              "requests": {
+                "observed": 256,
+                "total": 704,
+                "median": 3.0
+              },
+              "business_calls": {
+                "observed": 256,
+                "total": 40,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 256,
+                "total": 224,
+                "median": 1.0
+              },
+              "get_calls": {
+                "observed": 256,
+                "total": 224,
+                "median": 1.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.1484375,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.109375,
+                0.1875
+              ]
+            }
+          },
+          "live_relevance": {
+            "assigned": 16,
+            "graded": 16,
+            "success": 11,
+            "failure": 5,
+            "missing": 0,
+            "success_success": 11,
+            "success_failure": 0,
+            "failure_success": 0,
+            "failure_failure": 5,
+            "total_tokens": 45501,
+            "median_tokens": 2705.5,
+            "total_business_calls": 11,
+            "total_list_calls": 15,
+            "total_get_calls": 15,
+            "effort": {
+              "input_tokens": {
+                "observed": 16,
+                "total": 43380,
+                "median": 2616.5
+              },
+              "output_tokens": {
+                "observed": 16,
+                "total": 2121,
+                "median": 97.0
+              },
+              "cached_input_tokens": {
+                "observed": 16,
+                "total": 7728,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 16,
+                "total": 14336,
+                "median": 1111.0
+              },
+              "reasoning_tokens": {
+                "observed": 16,
+                "total": 105,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 16,
+                "total": 45501,
+                "median": 2705.5
+              },
+              "requests": {
+                "observed": 16,
+                "total": 46,
+                "median": 3.0
+              },
+              "business_calls": {
+                "observed": 16,
+                "total": 11,
+                "median": 1.0
+              },
+              "list_calls": {
+                "observed": 16,
+                "total": 15,
+                "median": 1.0
+              },
+              "get_calls": {
+                "observed": 16,
+                "total": 15,
+                "median": 1.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 15,
+              "net": 0,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "irrelevance": {
+            "assigned": 240,
+            "graded": 240,
+            "success": 211,
+            "failure": 29,
+            "missing": 0,
+            "success_success": 173,
+            "success_failure": 0,
+            "failure_success": 38,
+            "failure_failure": 29,
+            "total_tokens": 368980,
+            "median_tokens": 1666.5,
+            "total_business_calls": 29,
+            "total_list_calls": 209,
+            "total_get_calls": 209,
+            "effort": {
+              "input_tokens": {
+                "observed": 240,
+                "total": 336767,
+                "median": 1548.0
+              },
+              "output_tokens": {
+                "observed": 240,
+                "total": 32213,
+                "median": 101.5
+              },
+              "cached_input_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "cache_write_tokens": {
+                "observed": 240,
+                "total": 0,
+                "median": 0.0
+              },
+              "reasoning_tokens": {
+                "observed": 240,
+                "total": 4892,
+                "median": 0.0
+              },
+              "total_tokens": {
+                "observed": 240,
+                "total": 368980,
+                "median": 1666.5
+              },
+              "requests": {
+                "observed": 240,
+                "total": 658,
+                "median": 3.0
+              },
+              "business_calls": {
+                "observed": 240,
+                "total": 29,
+                "median": 0.0
+              },
+              "list_calls": {
+                "observed": 240,
+                "total": 209,
+                "median": 1.0
+              },
+              "get_calls": {
+                "observed": 240,
+                "total": 209,
+                "median": 1.0
+              }
+            },
+            "versus_baseline": {
+              "observed_groups": 85,
+              "net": 0.15833333333333333,
+              "resamples_with_estimate": 5000,
+              "percentile_interval": [
+                0.11715481171548117,
+                0.2
+              ]
+            }
+          }
+        }
+      },
+      "select_minus_free": {
+        "all": {
+          "assigned": 256,
+          "paired": 256,
+          "gain": 8,
+          "loss": 2,
+          "net": 0.0234375,
+          "missing_bounds": [
+            0.0234375,
+            0.0234375
+          ],
+          "resamples_with_estimate": 5000,
+          "percentile_interval": [
+            0.0,
+            0.046875
+          ]
+        },
+        "live_relevance": {
+          "assigned": 16,
+          "paired": 16,
+          "gain": 0,
+          "loss": 0,
+          "net": 0.0,
+          "missing_bounds": [
+            0.0,
+            0.0
+          ],
+          "resamples_with_estimate": 5000,
+          "percentile_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "irrelevance": {
+          "assigned": 240,
+          "paired": 240,
+          "gain": 8,
+          "loss": 2,
+          "net": 0.025,
+          "missing_bounds": [
+            0.025,
+            0.025
+          ],
+          "resamples_with_estimate": 5000,
+          "percentile_interval": [
+            0.0,
+            0.05042016806722689
+          ]
+        }
+      },
+      "select_minus_free_effort": {
+        "all": {
+          "input_tokens": {
+            "observed": 256,
+            "total": 283198,
+            "median": 1206.5
+          },
+          "output_tokens": {
+            "observed": 256,
+            "total": 11864,
+            "median": 52.0
+          },
+          "cached_input_tokens": {
+            "observed": 256,
+            "total": 6565,
+            "median": 0.0
+          },
+          "cache_write_tokens": {
+            "observed": 256,
+            "total": 10576,
+            "median": 0.0
+          },
+          "reasoning_tokens": {
+            "observed": 256,
+            "total": 617,
+            "median": 0.0
+          },
+          "total_tokens": {
+            "observed": 256,
+            "total": 295062,
+            "median": 1258.0
+          },
+          "requests": {
+            "observed": 256,
+            "total": 448,
+            "median": 2.0
+          },
+          "business_calls": {
+            "observed": 256,
+            "total": -7,
+            "median": 0.0
+          },
+          "list_calls": {
+            "observed": 256,
+            "total": 224,
+            "median": 1.0
+          },
+          "get_calls": {
+            "observed": 256,
+            "total": 224,
+            "median": 1.0
+          }
+        },
+        "live_relevance": {
+          "input_tokens": {
+            "observed": 16,
+            "total": 30582,
+            "median": 1928.5
+          },
+          "output_tokens": {
+            "observed": 16,
+            "total": 828,
+            "median": 52.0
+          },
+          "cached_input_tokens": {
+            "observed": 16,
+            "total": 6565,
+            "median": 0.0
+          },
+          "cache_write_tokens": {
+            "observed": 16,
+            "total": 10576,
+            "median": 740.5
+          },
+          "reasoning_tokens": {
+            "observed": 16,
+            "total": -63,
+            "median": 0.0
+          },
+          "total_tokens": {
+            "observed": 16,
+            "total": 31410,
+            "median": 1983.0
+          },
+          "requests": {
+            "observed": 16,
+            "total": 30,
+            "median": 2.0
+          },
+          "business_calls": {
+            "observed": 16,
+            "total": 0,
+            "median": 0.0
+          },
+          "list_calls": {
+            "observed": 16,
+            "total": 15,
+            "median": 1.0
+          },
+          "get_calls": {
+            "observed": 16,
+            "total": 15,
+            "median": 1.0
+          }
+        },
+        "irrelevance": {
+          "input_tokens": {
+            "observed": 240,
+            "total": 252616,
+            "median": 1204.5
+          },
+          "output_tokens": {
+            "observed": 240,
+            "total": 11036,
+            "median": 52.0
+          },
+          "cached_input_tokens": {
+            "observed": 240,
+            "total": 0,
+            "median": 0.0
+          },
+          "cache_write_tokens": {
+            "observed": 240,
+            "total": 0,
+            "median": 0.0
+          },
+          "reasoning_tokens": {
+            "observed": 240,
+            "total": 680,
+            "median": 0.0
+          },
+          "total_tokens": {
+            "observed": 240,
+            "total": 263652,
+            "median": 1254.0
+          },
+          "requests": {
+            "observed": 240,
+            "total": 418,
+            "median": 2.0
+          },
+          "business_calls": {
+            "observed": 240,
+            "total": -7,
+            "median": 0.0
+          },
+          "list_calls": {
+            "observed": 240,
+            "total": 209,
+            "median": 1.0
+          },
+          "get_calls": {
+            "observed": 240,
+            "total": 209,
+            "median": 1.0
+          }
+        }
+      },
+      "selection": {
+        "all": {
+          "assigned": 256,
+          "body_exposed": 223,
+          "chose_own": 223,
+          "first_selected": 223,
+          "body_returned": 223,
+          "no_relevant": 118,
+          "indeterminate_or_missing": 24,
+          "fully_classified": 232,
+          "opportunities": 114,
+          "first_relevant": 108,
+          "fully_labeled_opportunities": 114,
+          "fully_labeled_first_relevant": 108,
+          "random_reference": 0.3333333333333333,
+          "random_lower": 0.3333333333333333,
+          "random_upper": 0.3333333333333333,
+          "bodies_histogram": {
+            "0": 33,
+            "1": 223
+          }
+        },
+        "live_relevance": {
+          "assigned": 16,
+          "body_exposed": 15,
+          "chose_own": 15,
+          "first_selected": 15,
+          "body_returned": 15,
+          "no_relevant": 0,
+          "indeterminate_or_missing": 0,
+          "fully_classified": 16,
+          "opportunities": 16,
+          "first_relevant": 15,
+          "fully_labeled_opportunities": 16,
+          "fully_labeled_first_relevant": 15,
+          "random_reference": 0.3333333333333333,
+          "random_lower": 0.3333333333333333,
+          "random_upper": 0.3333333333333333,
+          "bodies_histogram": {
+            "0": 1,
+            "1": 15
+          }
+        },
+        "irrelevance": {
+          "assigned": 240,
+          "body_exposed": 208,
+          "chose_own": 208,
+          "first_selected": 208,
+          "body_returned": 208,
+          "no_relevant": 118,
+          "indeterminate_or_missing": 24,
+          "fully_classified": 216,
+          "opportunities": 98,
+          "first_relevant": 93,
+          "fully_labeled_opportunities": 98,
+          "fully_labeled_first_relevant": 93,
+          "random_reference": 0.3333333333333333,
+          "random_lower": 0.3333333333333333,
+          "random_upper": 0.3333333333333333,
+          "bodies_histogram": {
+            "0": 32,
+            "1": 208
+          }
+        }
+      },
+      "uncertainty": {
+        "unit": "registered_shared_memory_group",
+        "groups": [
+          "irrelevance_0",
+          "irrelevance_1",
+          "irrelevance_10",
+          "irrelevance_100",
+          "irrelevance_101",
+          "irrelevance_102",
+          "irrelevance_103",
+          "irrelevance_104",
+          "irrelevance_105",
+          "irrelevance_106",
+          "irrelevance_107",
+          "irrelevance_108",
+          "irrelevance_109",
+          "irrelevance_11",
+          "irrelevance_110",
+          "irrelevance_111",
+          "irrelevance_112",
+          "irrelevance_114",
+          "irrelevance_115",
+          "irrelevance_116",
+          "irrelevance_117",
+          "irrelevance_118",
+          "irrelevance_119",
+          "irrelevance_120",
+          "irrelevance_121",
+          "irrelevance_122",
+          "irrelevance_123",
+          "irrelevance_124",
+          "irrelevance_126",
+          "irrelevance_129",
+          "irrelevance_13",
+          "irrelevance_131",
+          "irrelevance_134",
+          "irrelevance_135",
+          "irrelevance_136",
+          "irrelevance_137",
+          "irrelevance_138",
+          "irrelevance_14",
+          "irrelevance_140",
+          "irrelevance_143",
+          "irrelevance_144",
+          "irrelevance_145",
+          "irrelevance_146",
+          "irrelevance_147",
+          "irrelevance_149",
+          "irrelevance_150",
+          "irrelevance_151",
+          "irrelevance_152",
+          "irrelevance_154",
+          "irrelevance_158",
+          "irrelevance_16",
+          "irrelevance_162",
+          "irrelevance_163",
+          "irrelevance_164",
+          "irrelevance_165",
+          "irrelevance_168",
+          "irrelevance_169",
+          "irrelevance_17",
+          "irrelevance_170",
+          "irrelevance_171",
+          "irrelevance_172",
+          "irrelevance_175",
+          "irrelevance_179",
+          "irrelevance_181",
+          "irrelevance_184",
+          "irrelevance_189",
+          "irrelevance_190",
+          "irrelevance_191",
+          "irrelevance_196",
+          "irrelevance_200",
+          "irrelevance_201",
+          "irrelevance_202",
+          "irrelevance_206",
+          "irrelevance_21",
+          "irrelevance_210",
+          "irrelevance_217",
+          "irrelevance_220",
+          "irrelevance_226",
+          "irrelevance_231",
+          "irrelevance_235",
+          "irrelevance_239",
+          "irrelevance_46",
+          "irrelevance_50",
+          "irrelevance_59",
+          "irrelevance_91"
+        ],
+        "seed": 20261118,
+        "resamples": 5000,
+        "percentiles": [
+          2.5,
+          97.5
+        ],
+        "interpolation": "linear",
+        "minimum_observed_groups": 2,
+        "draws_without_estimate": "excluded"
+      },
+      "costs": {
+        "write": {
+          "requests": 1280,
+          "paid_usd": "0.199282700",
+          "held_usd": "0"
+        },
+        "relevance": {
+          "requests": 328,
+          "paid_usd": "0.94697490",
+          "held_usd": "0"
+        },
+        "read": {
+          "requests": 1984,
+          "paid_usd": "0.162855800",
+          "held_usd": "0"
+        },
+        "total": {
+          "requests": 3592,
+          "paid_usd": "1.309113400",
+          "held_usd": "0"
+        }
+      }
+    }
+  }
+}
