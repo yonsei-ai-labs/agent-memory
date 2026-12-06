@@ -4,7 +4,7 @@
 
 | 찾을 내용 | 문서 |
 | --- | --- |
-| 최종 발표와 저장·조회 정책별 성적 | [발표자료 v0.5 (PPTX)](presentations/20261129-memory-policy-v0.5.pptx) · [장표별 발표 가이드](presentations/20261206-final-talk-guide.md) · [실험 개요와 결과표](../README.md) |
+| 최종 발표와 저장·조회 정책별 성적 | [최종 발표자료 (PPTX)](presentations/20261129-memory-policy-final.pptx) · [PDF](presentations/20261129-memory-policy-final.pdf) · [장표별 발표 가이드](presentations/20261206-final-talk-guide.md) · [초안 v0.5 (PPTX)](presentations/20261129-memory-policy-v0.5.pptx) · [실험 개요와 결과표](../README.md) |
 | 공식 리테일·항공의 다섯 기억 형식과 필수 조회 | [과제별 성공·실패, 조회 시점, 토큰·업무 호출](reports/20261129-retail-airline-five-forms.md) |
 | BFCL V4 함수 호출 필요성 판단 256문항 | [전체 결과와 비용](reports/20261129-bfcl-five-forms-256.md) · [먼저 수행한 45문항](reports/20261129-bfcl-five-forms-45.md) |
 | 뱅킹을 포함한 앞선 네 벤치의 사실형·교훈형 및 자기·혼합 기억 비교 | [공식 벤치 회고](reports/20261129-official-benchmark-retrospective.md) · [성패 전환별 분석](reports/20261129-own-mixed-transition-diagnosis.md) |

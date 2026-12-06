@@ -2,7 +2,7 @@
 
 에이전트가 지난 경험을 기억하면 같은 일을 더 잘할 수 있을까? 리테일·항공·BFCL의 **공식 420과제**를 새 세션에서 다시 풀어, 기억을 첫 입력에 주거나 에이전트가 골라 읽을 때의 차이를 측정했다. 이 프레임워크는 과제마다 작성된 기억, 판단 전에 모델이 실제로 받은 내용, 업무 도구 호출, 공식 성패와 토큰 사용량을 연결한다.
 
-[**최종 발표자료 v0.5 (PPTX)**](docs/presentations/20261129-memory-policy-v0.5.pptx) · [리테일·항공 보고서](docs/reports/20261129-retail-airline-five-forms.md) · [BFCL 보고서](docs/reports/20261129-bfcl-five-forms-256.md) · [뱅킹 포함 선행 실험](#뱅킹을-포함한-앞선-실험) · [오프라인 실행 예제](#빠른-확인)
+[**최종 발표자료 (PPTX)**](docs/presentations/20261129-memory-policy-final.pptx) · [PDF](docs/presentations/20261129-memory-policy-final.pdf) · [리테일·항공 보고서](docs/reports/20261129-retail-airline-five-forms.md) · [BFCL 보고서](docs/reports/20261129-bfcl-five-forms-256.md) · [뱅킹 포함 선행 실험](#뱅킹을-포함한-앞선-실험) · [오프라인 실행 예제](#빠른-확인)
 
 ## 주요 결과
 
