@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import math
 import re
 import statistics
 from collections import Counter, defaultdict
@@ -86,9 +87,14 @@ def five_forms() -> dict:
         result[bench] = arms
     by_task = {(r["task"], r["arm"]): outcome(r) for r in rows if r["benchmark"] == "retail"}
     tasks = {task for task, _ in by_task}
+    lesson_only = sum(by_task.get((t, "lesson")) is True and by_task.get((t, "fact")) is False for t in tasks)
+    fact_only = sum(by_task.get((t, "lesson")) is False and by_task.get((t, "fact")) is True for t in tasks)
+    discordant = lesson_only + fact_only
+    tail = sum(math.comb(discordant, i) for i in range(min(lesson_only, fact_only) + 1)) / 2**discordant
     result["retail_lesson_vs_fact"] = {
-        "lesson_only_success": sum(by_task.get((t, "lesson")) is True and by_task.get((t, "fact")) is False for t in tasks),
-        "fact_only_success": sum(by_task.get((t, "lesson")) is False and by_task.get((t, "fact")) is True for t in tasks),
+        "lesson_only_success": lesson_only,
+        "fact_only_success": fact_only,
+        "exact_sign_test_two_sided_p": round(min(1.0, 2 * tail), 4),
     }
     return result
 
@@ -115,6 +121,9 @@ def candidate_relevance() -> dict:
             ),
             "other_candidates": len(others),
             "other_candidates_relevant": sum(c["label"] == "relevant" for c in others),
+            "other_candidates_relevant_in_eligible_lists": sum(
+                c["own"] == "False" and c["label"] == "relevant" for k in eligible for c in groups[k]
+            ),
         }
     return result
 
