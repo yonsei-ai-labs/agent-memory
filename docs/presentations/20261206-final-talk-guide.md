@@ -1,6 +1,6 @@
 # 최종 발표 점검과 장표별 발표 가이드
 
-2026-12-06 · 「15조. LLM 에이전트의 메모리 저장·조회 정책 평가 프레임워크」 최종본(10장, 2026-11-29) · [PPTX](20261129-memory-policy-final.pptx) · [PDF](20261129-memory-policy-final.pdf)
+2026-12-06 · 「15조. LLM 에이전트의 메모리 저장·조회 정책 평가 프레임워크」 최종본(10장, 2026-11-29) · [PPTX](20261129-memory-policy-final.pptx) · [PDF](20261129-memory-policy-final.pdf) · [5분 발표 원고](20261206-final-talk-5min.md)
 
 최종본의 수치는 저장소의 [발표자료 v0.5](20261129-memory-policy-v0.5.pptx)와 같다. 바뀐 것은 문구다. 조회 조건의 이름이 '필수 조회'에서 '선택 조회'로 바뀌었고, 3장에 실험 코드 링크가 들어갔다. 이 문서는 장표를 읽지 않고 실험 내용으로 풀어 말하는 발표를 위해 장마다 강조할 메시지, 함께 말할 실제 사례, 조심할 표현과 예상 질문을 정리한다. 보고서에 없는 파생 수치는 [재계산 스크립트](../../artifacts/presentations/20261206-final-talk-guide/analyze.py)가 [numbers.json](../../artifacts/presentations/20261206-final-talk-guide/numbers.json)으로 다시 만든다.
 
