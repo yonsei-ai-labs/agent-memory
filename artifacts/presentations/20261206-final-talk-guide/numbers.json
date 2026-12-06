@@ -1,0 +1,315 @@
+{
+  "inputs_sha256": {
+    "artifacts/studies/retail-airline-five-forms-01/reader-allocations.csv": "5c75c1ee7e18852d16832eb19a2a916921183dab0b9d4f16d6271c9b77f87abb",
+    "artifacts/studies/retail-airline-five-forms-01/candidate-relevance.csv": "b5f95e64fc38cb7fbbccb0f411d52289049ab3b3ba2f4de6c11068b93a974598",
+    "artifacts/studies/retail-airline-five-forms-01/free-vs-select-pairs.csv": "90de7317e704d17b8da71b0f1aa8e3f35bb188e00e4568e7fa0588760004d2c4",
+    "artifacts/studies/bfcl-five-forms-256-01/allocations.csv": "5b9c5e886b9b0fa2d9494974d5b4bb1fe30ba1a6323716121e5526b0025cb0e8",
+    "artifacts/studies/bfcl-five-forms-256-01/memories.csv": "4b0b06b0f16ff31dea7ea2a142fd1fbad05968ab9697f9e6f3cc8f73fe1b5a81",
+    "artifacts/studies/own-mixed-readers-final-01/reader-allocations.csv": "0c8e7a440deb2f61eab1bda886e913c956916621ffec4f41419a2fd4ac4ee5e5"
+  },
+  "five_forms": {
+    "retail": {
+      "fact": {
+        "success": 79,
+        "graded": 114,
+        "registered_transitions": {
+          "success_to_failure": 18,
+          "success_to_success": 70,
+          "failure_to_failure": 17,
+          "failure_to_success": 9
+        },
+        "first_pass_successes": 88,
+        "success_to_failure": 18,
+        "success_to_failure_first_decision_transfer": 9,
+        "effort_pairs": 114,
+        "business_calls_first_pass": 914,
+        "business_calls_second_pass": 794,
+        "business_calls_change_pct": -13.1,
+        "total_tokens_change_pct": -8.3
+      },
+      "episode": {
+        "success": 84,
+        "graded": 114,
+        "registered_transitions": {
+          "success_to_failure": 14,
+          "success_to_success": 74,
+          "failure_to_failure": 16,
+          "failure_to_success": 10
+        },
+        "first_pass_successes": 88,
+        "success_to_failure": 14,
+        "success_to_failure_first_decision_transfer": 8,
+        "effort_pairs": 114,
+        "business_calls_first_pass": 914,
+        "business_calls_second_pass": 818,
+        "business_calls_change_pct": -10.5,
+        "total_tokens_change_pct": -9.9
+      },
+      "procedure": {
+        "success": 89,
+        "graded": 113,
+        "registered_transitions": {
+          "success_to_failure": 9,
+          "success_to_success": 78,
+          "failure_to_success": 11,
+          "failure_to_failure": 15,
+          "missing": 1
+        },
+        "first_pass_successes": 88,
+        "success_to_failure": 9,
+        "success_to_failure_first_decision_transfer": 6,
+        "effort_pairs": 113,
+        "business_calls_first_pass": 904,
+        "business_calls_second_pass": 825,
+        "business_calls_change_pct": -8.7,
+        "total_tokens_change_pct": -3.4
+      },
+      "lesson": {
+        "success": 93,
+        "graded": 114,
+        "registered_transitions": {
+          "success_to_success": 80,
+          "failure_to_failure": 13,
+          "success_to_failure": 8,
+          "failure_to_success": 13
+        },
+        "first_pass_successes": 88,
+        "success_to_failure": 8,
+        "success_to_failure_first_decision_transfer": 5,
+        "effort_pairs": 114,
+        "business_calls_first_pass": 914,
+        "business_calls_second_pass": 844,
+        "business_calls_change_pct": -7.7,
+        "total_tokens_change_pct": -8.1
+      },
+      "free": {
+        "success": 82,
+        "graded": 114,
+        "registered_transitions": {
+          "success_to_failure": 15,
+          "success_to_success": 72,
+          "failure_to_failure": 17,
+          "failure_to_success": 9,
+          "missing": 1
+        },
+        "first_pass_successes": 88,
+        "success_to_failure": 15,
+        "success_to_failure_first_decision_transfer": 6,
+        "effort_pairs": 113,
+        "business_calls_first_pass": 908,
+        "business_calls_second_pass": 795,
+        "business_calls_change_pct": -12.4,
+        "total_tokens_change_pct": -11.7
+      },
+      "select": {
+        "success": 84,
+        "graded": 114,
+        "registered_transitions": {
+          "success_to_success": 75,
+          "failure_to_success": 9,
+          "failure_to_failure": 17,
+          "success_to_failure": 13
+        },
+        "first_pass_successes": 88,
+        "success_to_failure": 13,
+        "success_to_failure_first_decision_transfer": 1,
+        "effort_pairs": 114,
+        "business_calls_first_pass": 914,
+        "business_calls_second_pass": 867,
+        "business_calls_change_pct": -5.1,
+        "total_tokens_change_pct": 16.7
+      }
+    },
+    "airline": {
+      "fact": {
+        "success": 37,
+        "graded": 50,
+        "registered_transitions": {
+          "success_to_success": 31,
+          "failure_to_success": 6,
+          "failure_to_failure": 13
+        },
+        "first_pass_successes": 31,
+        "success_to_failure": 0,
+        "success_to_failure_first_decision_transfer": 0,
+        "effort_pairs": 50,
+        "business_calls_first_pass": 302,
+        "business_calls_second_pass": 296,
+        "business_calls_change_pct": -2.0,
+        "total_tokens_change_pct": -28.0
+      },
+      "episode": {
+        "success": 37,
+        "graded": 50,
+        "registered_transitions": {
+          "success_to_success": 30,
+          "failure_to_success": 7,
+          "failure_to_failure": 12,
+          "success_to_failure": 1
+        },
+        "first_pass_successes": 31,
+        "success_to_failure": 1,
+        "success_to_failure_first_decision_transfer": 1,
+        "effort_pairs": 50,
+        "business_calls_first_pass": 302,
+        "business_calls_second_pass": 317,
+        "business_calls_change_pct": 5.0,
+        "total_tokens_change_pct": -2.8
+      },
+      "procedure": {
+        "success": 34,
+        "graded": 50,
+        "registered_transitions": {
+          "success_to_success": 29,
+          "failure_to_success": 5,
+          "failure_to_failure": 14,
+          "success_to_failure": 1,
+          "missing": 1
+        },
+        "first_pass_successes": 31,
+        "success_to_failure": 1,
+        "success_to_failure_first_decision_transfer": 0,
+        "effort_pairs": 49,
+        "business_calls_first_pass": 294,
+        "business_calls_second_pass": 282,
+        "business_calls_change_pct": -4.1,
+        "total_tokens_change_pct": -20.1
+      },
+      "lesson": {
+        "success": 36,
+        "graded": 50,
+        "registered_transitions": {
+          "success_to_success": 29,
+          "failure_to_success": 7,
+          "failure_to_failure": 12,
+          "success_to_failure": 2
+        },
+        "first_pass_successes": 31,
+        "success_to_failure": 2,
+        "success_to_failure_first_decision_transfer": 2,
+        "effort_pairs": 50,
+        "business_calls_first_pass": 302,
+        "business_calls_second_pass": 314,
+        "business_calls_change_pct": 4.0,
+        "total_tokens_change_pct": -20.7
+      },
+      "free": {
+        "success": 39,
+        "graded": 50,
+        "registered_transitions": {
+          "success_to_success": 31,
+          "failure_to_success": 8,
+          "failure_to_failure": 11
+        },
+        "first_pass_successes": 31,
+        "success_to_failure": 0,
+        "success_to_failure_first_decision_transfer": 0,
+        "effort_pairs": 50,
+        "business_calls_first_pass": 302,
+        "business_calls_second_pass": 332,
+        "business_calls_change_pct": 9.9,
+        "total_tokens_change_pct": -8.3
+      },
+      "select": {
+        "success": 36,
+        "graded": 50,
+        "registered_transitions": {
+          "success_to_success": 31,
+          "failure_to_success": 5,
+          "failure_to_failure": 14
+        },
+        "first_pass_successes": 31,
+        "success_to_failure": 0,
+        "success_to_failure_first_decision_transfer": 0,
+        "effort_pairs": 50,
+        "business_calls_first_pass": 302,
+        "business_calls_second_pass": 284,
+        "business_calls_change_pct": -6.0,
+        "total_tokens_change_pct": -0.3
+      }
+    },
+    "retail_lesson_vs_fact": {
+      "lesson_only_success": 21,
+      "fact_only_success": 7
+    }
+  },
+  "candidate_relevance": {
+    "retail": {
+      "eligible_tasks": 91,
+      "own_candidate_relevant": 89,
+      "other_candidates": 228,
+      "other_candidates_relevant": 22
+    },
+    "airline": {
+      "eligible_tasks": 40,
+      "own_candidate_relevant": 40,
+      "other_candidates": 100,
+      "other_candidates_relevant": 6
+    }
+  },
+  "select_cost": {
+    "retail": {
+      "pairs": 113,
+      "median_token_difference": 17679.0,
+      "median_request_difference": 3.0
+    },
+    "airline": {
+      "pairs": 50,
+      "median_token_difference": 9419.5,
+      "median_request_difference": 2.0
+    }
+  },
+  "no_memory_reruns": {
+    "graded_lookup_sessions": 4106,
+    "graded_lookup_sessions_with_body_in_input": 0,
+    "benchmarks": {
+      "retail": {
+        "tasks": 114,
+        "sessions": 911,
+        "conditions": 8,
+        "condition_success_pct_min": 71.9,
+        "condition_success_pct_max": 83.3,
+        "first_pass_successes": 88,
+        "first_pass_failures": 26,
+        "expected_successes": 88.2,
+        "expected_success_to_success": 76.6,
+        "expected_failure_to_success": 11.6
+      },
+      "airline": {
+        "tasks": 50,
+        "sessions": 397,
+        "conditions": 8,
+        "condition_success_pct_min": 64.0,
+        "condition_success_pct_max": 74.0,
+        "first_pass_successes": 31,
+        "first_pass_failures": 19,
+        "expected_successes": 34.6,
+        "expected_success_to_success": 27.9,
+        "expected_failure_to_success": 6.8
+      },
+      "bfcl": {
+        "tasks": 256,
+        "sessions": 2045,
+        "conditions": 8,
+        "condition_success_pct_min": 73.8,
+        "condition_success_pct_max": 77.3,
+        "first_pass_successes": 184,
+        "first_pass_failures": 72,
+        "expected_successes": 194.4,
+        "expected_success_to_success": 173.1,
+        "expected_failure_to_success": 21.2,
+        "no_call_tasks": 240,
+        "expected_no_call_successes": 182.6
+      }
+    }
+  },
+  "bfcl_failure_memos": {
+    "lesson_after_first_pass_failure": 72,
+    "repeated_unnecessary_call": 29,
+    "recovered": 38,
+    "memo_says_do_not_call_among_repeated": 1,
+    "memo_says_do_not_call_among_recovered": 1,
+    "example_irrelevance_101_lesson_title": "Hawaii visit-month query: temperature calls were not enough to establish a recommendation",
+    "example_irrelevance_101_repeated": true
+  }
+}
